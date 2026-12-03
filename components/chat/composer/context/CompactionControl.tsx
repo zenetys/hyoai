@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
-import { planCompaction } from "@/lib/compaction";
 import { getPath } from "@/lib/conversations/tree";
+import { planCompaction } from "@/lib/documents/compaction";
 import { settingsStore } from "@/lib/stores/settings";
 
 /**

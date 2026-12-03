@@ -1,4 +1,4 @@
-import { readPlainText } from "@/lib/files";
+import { readPlainText } from "@/lib/documents/files";
 import { newId } from "@/lib/id";
 import { StorageQuotaError } from "@/lib/storage/adapter";
 import {
@@ -184,7 +184,7 @@ export async function addDocument(projectId: string, file: File): Promise<Stored
     let text: string;
     if (kind === "pdf") {
         // The PDF reader is large, so it is only loaded for a PDF.
-        const { pdfToText } = await import("@/lib/pdf");
+        const { pdfToText } = await import("@/lib/documents/pdf");
         text = await pdfToText(file);
     } else {
         try {

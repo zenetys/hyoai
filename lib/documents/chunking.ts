@@ -1,5 +1,5 @@
+import { condenseDocumentText } from "@/lib/documents/tabular";
 import { getTranslator } from "@/lib/i18n";
-import { condenseDocumentText } from "@/lib/tabular";
 import type { ApiContentPart, ApiMessage, ApiToolDefinition } from "@/types/api";
 import type { Attachment } from "@/types/chat";
 import type { ChunkingStrategy } from "@/types/settings";

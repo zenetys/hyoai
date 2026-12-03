@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { estimateMessagesTokens } from "@/lib/chunking";
 import { buildApiMessages } from "@/lib/conversations/conversation";
+import { estimateMessagesTokens } from "@/lib/documents/chunking";
 import type { MessageNode } from "@/types/chat";
 import type { ModelConfig } from "@/types/server";
 

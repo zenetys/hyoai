@@ -1,4 +1,4 @@
-import { CHARS_PER_TOKEN, estimateTokens } from "@/lib/chunking";
+import { CHARS_PER_TOKEN, estimateTokens } from "@/lib/documents/chunking";
 import type { ApiMessage } from "@/types/api";
 import type { OverflowStrategy } from "@/types/projects";
 import type { AppSettings } from "@/types/settings";

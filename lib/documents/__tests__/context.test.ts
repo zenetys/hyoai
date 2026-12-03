@@ -13,7 +13,7 @@ import {
     truncateToTokens,
     windowBudget,
     wrapperTokens,
-} from "@/lib/context";
+} from "@/lib/documents/context";
 import type { ApiMessage } from "@/types/api";
 
 const docs = [

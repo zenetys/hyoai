@@ -21,7 +21,7 @@ import {
 } from "@/components/common/ResponsiveMenu";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { AUDIO_ACCEPT } from "@/lib/files";
+import { AUDIO_ACCEPT } from "@/lib/documents/files";
 import { cn } from "@/lib/utils";
 
 interface MenuEntryProps {

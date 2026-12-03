@@ -10,7 +10,7 @@ import { SettingGroup } from "@/components/settings/fields/SettingGroup";
 import { SettingRow } from "@/components/settings/fields/SettingRow";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/hooks/useStore";
-import { CHARS_PER_TOKEN } from "@/lib/chunking";
+import { CHARS_PER_TOKEN } from "@/lib/documents/chunking";
 import { formatBytes, formatTokens } from "@/lib/format";
 import {
     addDocument,

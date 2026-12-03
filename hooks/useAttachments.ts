@@ -6,9 +6,9 @@ import type { ClipboardEvent, Dispatch, DragEvent, SetStateAction } from "react"
 import { toast } from "sonner";
 
 import { useStore } from "@/hooks/useStore";
-import { isAudioFile, readAudioAttachment, readTextAttachment } from "@/lib/files";
-import { downscaleImage } from "@/lib/image";
-import { pdfToImageAttachments, pdfToTextAttachment } from "@/lib/pdf";
+import { isAudioFile, readAudioAttachment, readTextAttachment } from "@/lib/documents/files";
+import { downscaleImage } from "@/lib/documents/image";
+import { pdfToImageAttachments, pdfToTextAttachment } from "@/lib/documents/pdf";
 import { settingsStore } from "@/lib/stores/settings";
 import type { Attachment } from "@/types/chat";
 

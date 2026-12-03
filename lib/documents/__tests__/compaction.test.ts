@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { summarizeNodes } from "@/lib/compaction";
+import { summarizeNodes } from "@/lib/documents/compaction";
 import type { StreamEvent } from "@/types/api";
 import type { ModelConfig } from "@/types/server";
 

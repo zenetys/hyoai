@@ -1,6 +1,6 @@
 import { measureCharsPerToken } from "@/lib/api/tokenize";
-import { DEFAULT_OUTPUT_RESERVE } from "@/lib/chunking";
 import { getPath } from "@/lib/conversations/tree";
+import { DEFAULT_OUTPUT_RESERVE } from "@/lib/documents/chunking";
 import {
     buildBudget,
     DEFAULT_CHARS_PER_TOKEN,

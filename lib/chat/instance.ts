@@ -8,31 +8,7 @@ import { detectLeakedMarkupBlock } from "@/lib/chat/leakedtoolcall";
 import * as lifecycle from "@/lib/chat/lifecycle";
 import * as modelOps from "@/lib/chat/model";
 import type { ChatModelSelection } from "@/lib/chat/model";
-import {
-    buildChapterMessages,
-    buildSynthesisMessages,
-    corpusForChunking,
-    DEFAULT_OUTPUT_RESERVE,
-    estimateMessagesTokens,
-    estimateTokens,
-    planForcedChunking,
-    planForcedRechunk,
-    planInputChunking,
-} from "@/lib/chunking";
-import {
-    buildCompactedMessages,
-    parseContextOverflow,
-    planCompaction,
-    summarizeNodes,
-} from "@/lib/compaction";
 import { resolveEffortLevel } from "@/lib/config/effort";
-import {
-    appendToSystem,
-    type DocumentWording,
-    planDocuments,
-    renderDocuments,
-    sharedFraction,
-} from "@/lib/context";
 import {
     buildApiMessages,
     currentTurn,
@@ -50,6 +26,30 @@ import {
     navigateSibling,
     updateNode,
 } from "@/lib/conversations/tree";
+import {
+    buildChapterMessages,
+    buildSynthesisMessages,
+    corpusForChunking,
+    DEFAULT_OUTPUT_RESERVE,
+    estimateMessagesTokens,
+    estimateTokens,
+    planForcedChunking,
+    planForcedRechunk,
+    planInputChunking,
+} from "@/lib/documents/chunking";
+import {
+    buildCompactedMessages,
+    parseContextOverflow,
+    planCompaction,
+    summarizeNodes,
+} from "@/lib/documents/compaction";
+import {
+    appendToSystem,
+    type DocumentWording,
+    planDocuments,
+    renderDocuments,
+    sharedFraction,
+} from "@/lib/documents/context";
 import { getTranslator, translateKey } from "@/lib/i18n";
 import { providerIdsOutsideScope } from "@/lib/mcp/registry";
 import { scheduleConversationWrite, writeConversationNow } from "@/lib/storage/persistence";
