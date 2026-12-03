@@ -16,6 +16,7 @@ import { compareStore, paneSelection } from "@/lib/stores/compare";
 import { healthStore } from "@/lib/stores/health";
 import { modelsStore } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";
+import { isMixedContent } from "@/lib/target";
 
 // Render must not read the clock: watchHealth prunes expired passive observations from the store
 const RENDER_CLOCK = 0;
@@ -156,7 +157,9 @@ export function useReasonText(): (
             case "timeout":
                 return t("reasonTimeout");
             case "unreachable":
-                return t("reasonUnreachable");
+                return availability.entry && isMixedContent(availability.entry.baseUrl)
+                    ? t("reasonMixedContent")
+                    : t("reasonUnreachable");
         }
     };
 }
