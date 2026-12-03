@@ -5,7 +5,7 @@ import { useLocale } from "next-intl";
 import { useStore } from "@/hooks/useStore";
 import { modelsStore } from "@/lib/stores/models";
 import { uiStore } from "@/lib/stores/ui";
-import { suggestionsFor } from "@/lib/suggestions";
+import { suggestionsFor } from "@/lib/ui/suggestions";
 import type { SuggestionEntry } from "@/types/server";
 
 // One shared empty list, so a composer with nothing to offer never re-renders over a new array.

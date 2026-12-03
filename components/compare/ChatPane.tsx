@@ -21,11 +21,11 @@ import type { ChatInstance } from "@/lib/chat/instance";
 import { newConversationInPane } from "@/lib/chat/occupants";
 import { removePane } from "@/lib/chat/panes";
 import { ensurePaneRuntime, paneRuntimeStore } from "@/lib/chat/slots";
-import { parseModelName } from "@/lib/format";
 import { compareStore, setFocusedPane } from "@/lib/stores/compare";
 import { conversationsStore } from "@/lib/stores/conversations";
 import { liveStore, stopConversation } from "@/lib/stores/live";
 import { modelsStore } from "@/lib/stores/models";
+import { parseModelName } from "@/lib/ui/format";
 import { cn } from "@/lib/utils";
 
 /**

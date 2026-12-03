@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { SuggestionIcon } from "@/components/chat/composer/suggestions/SuggestionIcon";
 import { Button } from "@/components/ui/button";
-import { directSuggestions, isCategory, type SuggestionsPlacement } from "@/lib/suggestions";
+import { directSuggestions, isCategory, type SuggestionsPlacement } from "@/lib/ui/suggestions";
 import { cn } from "@/lib/utils";
 import type {
     DirectSuggestion,

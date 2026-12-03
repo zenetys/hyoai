@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 
-import { motionReduced } from "@/lib/motion";
+import { motionReduced } from "@/lib/ui/motion";
 import { cn } from "@/lib/utils";
 
 // Time the block takes to open and to close, the same as the other eased changes.

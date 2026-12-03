@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { DEFAULT_OUTPUT_RESERVE } from "@/lib/documents/chunking";
 import { meterLayout } from "@/lib/documents/context";
-import { formatTokens } from "@/lib/format";
+import { formatTokens } from "@/lib/ui/format";
 import { cn } from "@/lib/utils";
 import { DEFAULT_SETTINGS } from "@/types/settings";
 

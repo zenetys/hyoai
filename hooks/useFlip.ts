@@ -2,7 +2,7 @@
 
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 
-import { motionReduced } from "@/lib/motion";
+import { motionReduced } from "@/lib/ui/motion";
 
 interface Snapshot {
     key: unknown;

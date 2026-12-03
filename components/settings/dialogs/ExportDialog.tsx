@@ -35,8 +35,8 @@ import {
     exportConversationsMarkdown,
     exportConversationsOpenAi,
 } from "@/lib/conversations/transfer";
-import { exportFilename } from "@/lib/format";
 import { uiStore } from "@/lib/stores/ui";
+import { exportFilename } from "@/lib/ui/format";
 
 type ExportFormat = "native" | "openai" | "markdown" | "llamacpp";
 

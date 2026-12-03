@@ -1,10 +1,10 @@
-import { fold } from "@/lib/match";
 import {
     flushAll,
     listConversationIds,
     onConversationChange,
     readConversation,
 } from "@/lib/storage/persistence";
+import { fold } from "@/lib/ui/match";
 import type { ConversationData } from "@/types/chat";
 
 // Context around a match; a short lead keeps the term near the snippet start.

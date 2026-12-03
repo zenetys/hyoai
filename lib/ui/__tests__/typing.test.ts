@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { startsTyping, type TypingKey, type TypingTarget } from "@/lib/typing";
+import { startsTyping, type TypingKey, type TypingTarget } from "@/lib/ui/typing";
 
 const key = (extra: Partial<TypingKey> = {}): TypingKey => ({
     key: "a",

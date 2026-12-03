@@ -3,8 +3,8 @@
 import { useTheme } from "next-themes";
 import { useCallback } from "react";
 
-import { motionReduced } from "@/lib/motion";
-import { switchTheme } from "@/lib/theme";
+import { motionReduced } from "@/lib/ui/motion";
+import { switchTheme } from "@/lib/ui/theme";
 
 /**
  * The color theme and a setter that fades from one theme to the next, where the browser can,

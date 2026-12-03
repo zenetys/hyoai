@@ -4,7 +4,6 @@ import { availabilityOf } from "@/lib/chat/broadcast";
 import { ChatInstance } from "@/lib/chat/instance";
 import { attachRuntime, createPaneInstance, peekPaneInstance } from "@/lib/chat/slots";
 import { getPath } from "@/lib/conversations/tree";
-import { parseModelName } from "@/lib/format";
 import { getTranslator } from "@/lib/i18n";
 import {
     addPaneDescriptor,
@@ -14,6 +13,7 @@ import {
     paneSelection,
     setFocusedPane,
 } from "@/lib/stores/compare";
+import { parseModelName } from "@/lib/ui/format";
 
 /**
  * Render the active branch of a pane as a plain transcript, for feeding the

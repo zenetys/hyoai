@@ -4,7 +4,6 @@ import { ModelMenu } from "@/components/common/model/ModelMenu";
 import { ModelTrigger } from "@/components/common/model/ModelTrigger";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance, useChatModel } from "@/lib/chat/context";
-import { parseModelName } from "@/lib/format";
 import {
     modelsStore,
     refreshModelList,
@@ -15,6 +14,7 @@ import {
     setActiveModel,
 } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";
+import { parseModelName } from "@/lib/ui/format";
 
 /**
  * Composer model selector: the active model's base name shown through the shared

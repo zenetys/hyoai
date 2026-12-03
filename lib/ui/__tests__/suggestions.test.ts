@@ -7,7 +7,7 @@ import {
     SUGGESTION_ICONS,
     suggestionsFor,
     suggestionsPlacement,
-} from "@/lib/suggestions";
+} from "@/lib/ui/suggestions";
 import type { SuggestionCategory, SuggestionEntry } from "@/types/server";
 
 // The entries of a test that writes categories only, typed as such to read their label and items.

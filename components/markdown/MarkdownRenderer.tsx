@@ -9,7 +9,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 
 import { CodeBlock } from "@/components/markdown/CodeBlock";
-import { normalizeMathDelimiters } from "@/lib/math";
+import { normalizeMathDelimiters } from "@/lib/ui/math";
 
 const REMARK_PLUGINS = [remarkGfm, remarkMath];
 

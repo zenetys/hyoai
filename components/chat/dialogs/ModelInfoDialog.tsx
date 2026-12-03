@@ -12,7 +12,6 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { useStore } from "@/hooks/useStore";
-import { formatBytes } from "@/lib/format";
 import {
     modelsStore,
     refreshProps,
@@ -22,6 +21,7 @@ import {
 } from "@/lib/stores/models";
 import { setModelInfoOpen, uiStore } from "@/lib/stores/ui";
 import { resolveToolSupport } from "@/lib/tools/support";
+import { formatBytes } from "@/lib/ui/format";
 
 interface InfoRowProps {
     label: string;

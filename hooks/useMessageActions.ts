@@ -6,8 +6,8 @@ import { toast } from "sonner";
 
 import { useChatBusy, useFlowHead, useIsInFlow, useSiblingInfo } from "@/hooks/useActiveChat";
 import { useChatInstance } from "@/lib/chat/context";
-import { renderedMessageText } from "@/lib/quote";
 import { getMeta } from "@/lib/stores/conversations";
+import { renderedMessageText } from "@/lib/ui/quote";
 import type { MessageNode } from "@/types/chat";
 
 // A plain icon action shared verbatim by every surface.

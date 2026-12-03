@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 
 import { useStore } from "@/hooks/useStore";
-import { REDUCED_MOTION_QUERY } from "@/lib/motion";
 import { settingsStore } from "@/lib/stores/settings";
+import { REDUCED_MOTION_QUERY } from "@/lib/ui/motion";
 
 // Cache MediaQueryList objects so we don't create a new one on every render.
 const mediaQueryLists = new Map<string, MediaQueryList>();

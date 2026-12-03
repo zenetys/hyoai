@@ -4,7 +4,7 @@ import { mergeConfig } from "@/lib/config/merge";
 import { normalizeMcpServers } from "@/lib/mcp/config";
 import { getServerType } from "@/lib/plugins/registry";
 import { loadJson } from "@/lib/storage/persistence";
-import { normalizeSuggestions } from "@/lib/suggestions";
+import { normalizeSuggestions } from "@/lib/ui/suggestions";
 import type {
     AppConfig,
     IntegrationConfig,

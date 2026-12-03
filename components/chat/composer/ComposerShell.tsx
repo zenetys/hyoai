@@ -19,7 +19,7 @@ import { useStore } from "@/hooks/useStore";
 import { useTypeToFocus } from "@/hooks/useTypeToFocus";
 import { clearDraft, type ComposerDraft, peekDraft, registerDraftSource } from "@/lib/chat/handoff";
 import { settingsStore } from "@/lib/stores/settings";
-import type { SuggestionsPlacement } from "@/lib/suggestions";
+import type { SuggestionsPlacement } from "@/lib/ui/suggestions";
 import { cn } from "@/lib/utils";
 import type { Attachment, MessageQuote } from "@/types/chat";
 import type { Suggestion, SuggestionEntry } from "@/types/server";

@@ -11,7 +11,6 @@ import { SettingRow } from "@/components/settings/fields/SettingRow";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/hooks/useStore";
 import { CHARS_PER_TOKEN } from "@/lib/documents/chunking";
-import { formatBytes, formatTokens } from "@/lib/format";
 import {
     addDocument,
     DOCUMENT_ACCEPT,
@@ -22,6 +21,7 @@ import {
     MAX_PROJECT_CHARS,
     removeDocument,
 } from "@/lib/stores/documents";
+import { formatBytes, formatTokens } from "@/lib/ui/format";
 import { cn } from "@/lib/utils";
 
 /**

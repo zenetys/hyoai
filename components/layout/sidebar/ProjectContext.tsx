@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { type ProjectContextDraft, useProjectBudget } from "@/hooks/useProjectBudget";
 import { estimateTokens } from "@/lib/documents/chunking";
 import { type FitStatus, OVERFLOW_STRATEGIES } from "@/lib/documents/context";
-import { formatTokens } from "@/lib/format";
+import { formatTokens } from "@/lib/ui/format";
 import { cn } from "@/lib/utils";
 import type { OverflowStrategy } from "@/types/projects";
 

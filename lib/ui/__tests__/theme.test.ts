@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { switchTheme } from "@/lib/theme";
+import { switchTheme } from "@/lib/ui/theme";
 
 describe("switchTheme", () => {
     it("switches at once when the browser has no view transition", () => {

@@ -1,4 +1,4 @@
-import { normalizeEntries } from "@/lib/suggestions";
+import { normalizeEntries } from "@/lib/ui/suggestions";
 import type { PropsState, SuggestionEntry, SuggestionEntryInput } from "@/types/server";
 import type { Locale } from "@/types/settings";
 

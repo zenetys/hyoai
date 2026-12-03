@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { motionReduced } from "@/lib/motion";
+import { motionReduced } from "@/lib/ui/motion";
 
 // A page whose root carries the given motion mark, and whose system asks for reduced motion or not.
 function page(mark: string | undefined, system: boolean): void {

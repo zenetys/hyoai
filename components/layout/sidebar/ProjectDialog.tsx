@@ -30,8 +30,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useProjectBudget } from "@/hooks/useProjectBudget";
 import { useStore } from "@/hooks/useStore";
-import { formatTokens } from "@/lib/format";
 import { modelsStore } from "@/lib/stores/models";
+import { formatTokens } from "@/lib/ui/format";
 import type { Project } from "@/types/projects";
 
 // Fields the form edits; the id and the creation date never change.

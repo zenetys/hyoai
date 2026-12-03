@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { useThemeChoice } from "@/components/layout/palette/PaletteTheme";
 import { CommandGroup, CommandItem, CommandShortcut } from "@/components/ui/command";
 import { startNewChat } from "@/lib/chat/panes";
-import { matchesText } from "@/lib/match";
 import { openSettings } from "@/lib/stores/ui";
+import { matchesText } from "@/lib/ui/match";
 
 /**
  * Which quick actions the palette shows for a search: all of them with an empty

@@ -16,8 +16,8 @@ import { type ReactNode, useState } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useLeaving } from "@/hooks/useLeaving";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
-import { formatSeconds } from "@/lib/format";
 import { hasNoArguments, prettyArguments } from "@/lib/tools/arguments";
+import { formatSeconds } from "@/lib/ui/format";
 import { cn } from "@/lib/utils";
 import type { ActivityStatus, ActivityStep } from "@/types/chat";
 

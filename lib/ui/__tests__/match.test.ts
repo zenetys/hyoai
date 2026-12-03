@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { fold, matchesText, splitMatch } from "@/lib/match";
+import { fold, matchesText, splitMatch } from "@/lib/ui/match";
 
 describe("fold", () => {
     it("lowercases and strips accents", () => {

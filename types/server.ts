@@ -154,7 +154,7 @@ export interface NoticeConfig {
     until?: string;
 }
 
-// Icon names a suggestion entry may use, the short list of lib/suggestions.ts.
+// Icon names a suggestion entry may use, the short list of lib/ui/suggestions.ts.
 export type SuggestionIconName = "pen-line" | "chart-column" | "code" | "arrow-up-right" | "reply";
 
 /**

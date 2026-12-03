@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { startsTyping } from "@/lib/typing";
+import { startsTyping } from "@/lib/ui/typing";
 
 // What counts as an open overlay: the key presses then belong to it.
 const OVERLAY = '[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]';

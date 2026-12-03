@@ -9,11 +9,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useLocalizedText } from "@/hooks/useLocalizedText";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
-import { formatBytes, formatRate, formatSeconds, parseModelName } from "@/lib/format";
 import { modelsStore } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";
 import { storageStore } from "@/lib/stores/storage";
 import { openModelInfo } from "@/lib/stores/ui";
+import { formatBytes, formatRate, formatSeconds, parseModelName } from "@/lib/ui/format";
 import { cn } from "@/lib/utils";
 import type { LocalizedText, MessageNode, MessageStats, StageTiming } from "@/types/chat";
 

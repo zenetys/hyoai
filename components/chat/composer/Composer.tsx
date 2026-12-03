@@ -30,8 +30,8 @@ import { resolveModalityGate } from "@/lib/chat/modalities";
 import { projectInstructions } from "@/lib/conversations/projects";
 import { settingsStore } from "@/lib/stores/settings";
 import { setSystemPromptOpen, uiStore } from "@/lib/stores/ui";
-import { suggestionsPlacement } from "@/lib/suggestions";
 import { isMixedContent } from "@/lib/target";
+import { suggestionsPlacement } from "@/lib/ui/suggestions";
 import { cn } from "@/lib/utils";
 import { CHAT_WIDTH_CLASS } from "@/types/settings";
 
