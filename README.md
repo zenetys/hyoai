@@ -519,11 +519,14 @@ components/     chat/ (view, message, composer/ with attachments, tools, suggest
                 dialogs), settings/ (tabs, fields, editors, dialogs, mcp), layout/ (shells,
                 header, sidebar), compare/,
                 markdown/, common/ (cross-domain), ui/ (shadcn)
-hooks/          useStore (useSyncExternalStore + selectors), useActiveChat, useConversations
-lib/            api/ (SSE, params mapping), plugins/ (registry, SDK), tools/ (catalog, runner),
-                mcp/ (MCP client and server registry), storage/ (compressed
+hooks/          useStore (useSyncExternalStore + selectors), chat/, settings/, ui/ (hooks by area)
+lib/            api/ (SSE, params mapping, request target), plugins/ (registry, SDK), tools/
+                (catalog, runner), mcp/ (MCP client and server registry), storage/ (compressed
                 localStorage, quota), stores/ (settings, models, conversations, chat),
-                chat/ (chat instances, panes, availability), tree, actions
+                chat/ (chat instances, panes, availability), config/ (config.json and the settings
+                form), conversations/ (tree, projects, sidebar, search), documents/ (chunking,
+                context, PDF and table reading), embed/ (widget channel), ui/ (formatting, motion,
+                theme, suggestions), actions
 messages/       next-intl catalogs fr.json / en.json
 plugins/        build-time plugins (git-ignored, see plugins/README.md)
 docs/           guides (models, tools, MCP, compare, features, embed) and images/ (their screenshots)
