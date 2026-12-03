@@ -315,6 +315,7 @@ describe("classifyRunError", () => {
         expect(classifyRunError("x", "http")).toEqual({ code: "http" });
         expect(classifyRunError("x", "auth")).toEqual({ code: "http" });
         expect(classifyRunError("x", "network")).toEqual({ code: "network" });
+        expect(classifyRunError("x", "mixedContent")).toEqual({ code: "network" });
         expect(classifyRunError("x", "timeout")).toEqual({ code: "network" });
         expect(classifyRunError("x", "stream")).toEqual({ code: "network" });
     });

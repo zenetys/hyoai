@@ -276,16 +276,17 @@ export async function* streamOpenAiCompatChat(
     params: ChatRequestParams,
     signal: AbortSignal,
 ): AsyncGenerator<StreamEvent> {
+    const url = buildUrl(endpoint, "/v1/chat/completions");
     let response: Response;
     try {
-        response = await fetch(buildUrl(endpoint, "/v1/chat/completions"), {
+        response = await fetch(url, {
             method: "POST",
             headers: buildHeaders(endpoint),
             body: JSON.stringify(buildChatBody(endpoint, params)),
             signal,
         });
     } catch (err) {
-        throw mapThrownError(err, "network");
+        throw mapThrownError(err, "network", url);
     }
 
     if (!response.ok) {

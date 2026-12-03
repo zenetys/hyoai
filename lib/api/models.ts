@@ -59,15 +59,16 @@ export async function listModels(
     endpoint: ModelConfig,
     signal?: AbortSignal,
 ): Promise<DiscoveredModel[]> {
+    const url = buildUrl(endpoint, "/v1/models");
     let response: Response;
     try {
-        response = await fetch(buildUrl(endpoint, "/v1/models"), {
+        response = await fetch(url, {
             method: "GET",
             headers: buildHeaders(endpoint),
             signal: withTimeout(signal),
         });
     } catch (err) {
-        throw mapThrownError(err, "network");
+        throw mapThrownError(err, "network", url);
     }
 
     if (!response.ok) {
@@ -119,15 +120,16 @@ export async function fetchProps(
     endpoint: ModelConfig,
     signal?: AbortSignal,
 ): Promise<ServerProps> {
+    const url = buildUrl(endpoint, "/props");
     let response: Response;
     try {
-        response = await fetch(buildUrl(endpoint, "/props"), {
+        response = await fetch(url, {
             method: "GET",
             headers: buildHeaders(endpoint),
             signal: withTimeout(signal),
         });
     } catch (err) {
-        throw mapThrownError(err, "network");
+        throw mapThrownError(err, "network", url);
     }
 
     if (!response.ok) {

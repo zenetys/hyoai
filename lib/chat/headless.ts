@@ -65,6 +65,7 @@ export function classifyRunError(message: string, kind?: ApiErrorKind): Headless
         case "auth":
             return { code: "http" };
         case "network":
+        case "mixedContent":
         case "timeout":
         case "stream":
             return { code: "network" };

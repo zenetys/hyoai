@@ -23,6 +23,8 @@ export function errorText(
     switch (node.errorKind) {
         case "network":
             return t("errorNetwork");
+        case "mixedContent":
+            return t("errorMixedContent");
         case "timeout":
             return t("errorTimeout");
         case "auth":

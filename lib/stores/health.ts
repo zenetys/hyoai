@@ -172,7 +172,7 @@ export function reportRequest(entry: ModelConfig, outcome: "answered" | ApiError
         return;
     }
     const gatewayDown = outcome.kind === "http" && [502, 503, 504].includes(outcome.status ?? 0);
-    if (outcome.kind !== "network" && !gatewayDown) return;
+    if (outcome.kind !== "network" && outcome.kind !== "mixedContent" && !gatewayDown) return;
     if (canProbe(entry)) {
         void probeEntry(entry);
     } else {

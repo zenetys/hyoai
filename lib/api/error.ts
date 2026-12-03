@@ -1,15 +1,18 @@
+import { isMixedContent } from "@/lib/target";
 import { ApiError, type ApiErrorKind } from "@/types/api";
 
 /**
  * Map an error thrown by fetch or by a stream read into a typed ApiError.
  * AbortError becomes "aborted", TimeoutError becomes "timeout" and TypeError becomes "network" (the UI turns
- * network failures into a CORS hint); anything else uses the fallback kind.
+ * network failures into a CORS hint), or "mixedContent" when the address is a plain http one reached
+ * from an https page, which the browser blocks before any request; anything else uses the fallback kind.
  *
  * @param err - Value caught from fetch or reader.read()
  * @param fallbackKind - Kind used when the error matches no known shape
+ * @param url - Address the request went to, to tell a blocked http address from a network failure
  * @returns ApiError ready to be thrown or yielded
  */
-export function mapThrownError(err: unknown, fallbackKind: ApiErrorKind): ApiError {
+export function mapThrownError(err: unknown, fallbackKind: ApiErrorKind, url?: string): ApiError {
     if (err instanceof ApiError) {
         return err;
     }
@@ -20,7 +23,8 @@ export function mapThrownError(err: unknown, fallbackKind: ApiErrorKind): ApiErr
         return new ApiError("aborted", "aborted");
     }
     if (err instanceof TypeError) {
-        return new ApiError("network", err.message);
+        const blocked = url !== undefined && isMixedContent(url);
+        return new ApiError(blocked ? "mixedContent" : "network", err.message);
     }
     return new ApiError(fallbackKind, err instanceof Error ? err.message : String(err));
 }
