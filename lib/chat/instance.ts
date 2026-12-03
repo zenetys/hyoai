@@ -25,6 +25,7 @@ import {
     planCompaction,
     summarizeNodes,
 } from "@/lib/compaction";
+import { resolveEffortLevel } from "@/lib/config/effort";
 import {
     appendToSystem,
     type DocumentWording,
@@ -38,7 +39,6 @@ import {
     defaultTitleFromContent,
     stripTrailingAssistant,
 } from "@/lib/conversation";
-import { resolveEffortLevel } from "@/lib/effort";
 import { getTranslator, translateKey } from "@/lib/i18n";
 import { providerIdsOutsideScope } from "@/lib/mcp/registry";
 import { effectiveSystemPrompt, projectInstructions } from "@/lib/projects";

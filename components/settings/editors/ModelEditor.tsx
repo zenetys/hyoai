@@ -16,7 +16,7 @@ import { SettingText } from "@/components/settings/fields/SettingText";
 import { SettingToggle } from "@/components/settings/fields/SettingToggle";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import type { Capability, DraftLevel, DraftModel } from "@/lib/draft";
+import type { Capability, DraftLevel, DraftModel } from "@/lib/config/draft";
 import { listServerTypes } from "@/lib/plugins/registry";
 import { isMixedContent } from "@/lib/target";
 

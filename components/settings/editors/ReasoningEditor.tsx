@@ -25,8 +25,8 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useJsonDraft } from "@/hooks/useJsonDraft";
-import type { Capability } from "@/lib/draft";
-import { checkFragment } from "@/lib/fragment";
+import type { Capability } from "@/lib/config/draft";
+import { checkFragment } from "@/lib/config/fragment";
 import {
     checkThinkingJson,
     inheritedThinking,
@@ -35,7 +35,7 @@ import {
     setReasons,
     type ThinkingDraft,
     writeThinking,
-} from "@/lib/reasoning";
+} from "@/lib/config/reasoning";
 
 // Ready-made fragments: the Qwen3 chat template switch and the llama.cpp reasoning budget.
 const QWEN_ON = JSON.stringify({ chat_template_kwargs: { enable_thinking: true } }, null, 2);

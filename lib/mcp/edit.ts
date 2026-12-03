@@ -1,5 +1,5 @@
-import { loadBaseRaw, loadConfigDraft } from "@/lib/config";
-import { buildConfig, type DraftMcpServer, rawToDraft } from "@/lib/draft";
+import { loadBaseRaw, loadConfigDraft } from "@/lib/config/config";
+import { buildConfig, type DraftMcpServer, rawToDraft } from "@/lib/config/draft";
 import { saveConfigOverride } from "@/lib/stores/models";
 
 /**

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { normalizeConfig } from "@/lib/config";
-import type { Capability } from "@/lib/draft";
-import { checkFragment } from "@/lib/fragment";
+import { normalizeConfig } from "@/lib/config/config";
+import type { Capability } from "@/lib/config/draft";
+import { checkFragment } from "@/lib/config/fragment";
 import {
     checkThinkingJson,
     inheritedThinking,
@@ -12,7 +12,7 @@ import {
     setReasons,
     type ThinkingDraft,
     writeThinking,
-} from "@/lib/reasoning";
+} from "@/lib/config/reasoning";
 
 // The plugin registry needs Next's bundler; the config only needs the server types.
 vi.mock("@/lib/plugins/registry", () => ({

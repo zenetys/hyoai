@@ -1,4 +1,9 @@
-import { buildConfig, type DraftMcpServer, newDraftMcpServer, rawToDraft } from "@/lib/draft";
+import {
+    buildConfig,
+    type DraftMcpServer,
+    newDraftMcpServer,
+    rawToDraft,
+} from "@/lib/config/draft";
 import { isMcpServerUrl, MCP_SERVER_ID, normalizeMcpServers } from "@/lib/mcp/config";
 import type { McpServerConfig } from "@/types/mcp";
 

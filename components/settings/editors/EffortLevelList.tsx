@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useJsonDraft } from "@/hooks/useJsonDraft";
 import { useReorder } from "@/hooks/useReorder";
-import type { DraftLevel } from "@/lib/draft";
+import type { DraftLevel } from "@/lib/config/draft";
 import {
     copyLevels,
     countDuplicateIds,
@@ -25,7 +25,7 @@ import {
     presetLevels,
     readEffort,
     writeEffort,
-} from "@/lib/levels";
+} from "@/lib/config/levels";
 
 /**
  * The structured editor of the effort levels of one model entry (effort.levels and

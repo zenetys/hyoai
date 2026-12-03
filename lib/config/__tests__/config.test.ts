@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { loadAppConfig, normalizeConfig, noticeText, placeholdersFor } from "@/lib/config";
+import { loadAppConfig, normalizeConfig, noticeText, placeholdersFor } from "@/lib/config/config";
 import { readModelScope } from "@/lib/mcp/config";
 import type { AppConfig, SuggestionCategory } from "@/types/server";
 
@@ -376,7 +376,7 @@ describe("isEmbedOriginAllowed", () => {
         vi.doMock("@/lib/plugins/registry", () => ({
             getServerType: () => ({ capabilities: { tools: true } }),
         }));
-        const config = await import("@/lib/config");
+        const config = await import("@/lib/config/config");
         stored.override = null;
         vi.stubGlobal(
             "fetch",

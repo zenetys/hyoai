@@ -15,7 +15,7 @@ import {
     InputGroupButton,
     InputGroupInput,
 } from "@/components/ui/input-group";
-import type { DraftMcpServer } from "@/lib/draft";
+import type { DraftMcpServer } from "@/lib/config/draft";
 
 /**
  * Rows of one MCP server of the catalog: name, address, transport, bearer token and other

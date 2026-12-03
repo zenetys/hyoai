@@ -1,5 +1,5 @@
 import { deepMerge } from "@/lib/api/request";
-import { resolveEffortLevel } from "@/lib/effort";
+import { resolveEffortLevel } from "@/lib/config/effort";
 import type { ChatRequestParams } from "@/types/api";
 import type { ModelConfig } from "@/types/server";
 

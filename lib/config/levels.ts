@@ -1,5 +1,5 @@
-import type { DraftLevel } from "@/lib/draft";
-import { checkFragment } from "@/lib/fragment";
+import type { DraftLevel } from "@/lib/config/draft";
+import { checkFragment } from "@/lib/config/fragment";
 import { moveItem } from "@/lib/reorder";
 
 /**

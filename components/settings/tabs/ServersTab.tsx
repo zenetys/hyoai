@@ -13,7 +13,7 @@ import { McpServerForm } from "@/components/settings/mcp/McpServerForm";
 import { McpServerRow } from "@/components/settings/mcp/McpServerRow";
 import { Button } from "@/components/ui/button";
 import { useMcpServers } from "@/hooks/useMcpServers";
-import { type DraftMcpServer, newDraftMcpServer } from "@/lib/draft";
+import { type DraftMcpServer, newDraftMcpServer } from "@/lib/config/draft";
 import { saveMcpServer } from "@/lib/mcp/edit";
 
 // What the page shows: the list, the form of a new server, or the detail of one server by id.

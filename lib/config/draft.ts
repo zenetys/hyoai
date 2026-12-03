@@ -1,5 +1,5 @@
+import { type ConfigOverride, diffConfig, mergeConfig } from "@/lib/config/merge";
 import { readModelScope } from "@/lib/mcp/config";
-import { type ConfigOverride, diffConfig, mergeConfig } from "@/lib/merge";
 import type { ServerType } from "@/types/server";
 
 /**

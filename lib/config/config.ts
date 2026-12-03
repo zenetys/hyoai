@@ -1,7 +1,7 @@
 import { z } from "zod";
 
+import { mergeConfig } from "@/lib/config/merge";
 import { normalizeMcpServers } from "@/lib/mcp/config";
-import { mergeConfig } from "@/lib/merge";
 import { getServerType } from "@/lib/plugins/registry";
 import { loadJson } from "@/lib/storage/persistence";
 import { normalizeSuggestions } from "@/lib/suggestions";

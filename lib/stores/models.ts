@@ -1,8 +1,8 @@
 import { fetchContextWindow, fetchProps, listModels } from "@/lib/api/models";
-import { loadAppConfig, loadBaseRaw, normalizeConfig } from "@/lib/config";
-import { buildConfig, rawToDraft, settleOverride } from "@/lib/draft";
+import { loadAppConfig, loadBaseRaw, normalizeConfig } from "@/lib/config/config";
+import { buildConfig, rawToDraft, settleOverride } from "@/lib/config/draft";
+import { type ConfigOverride, diffConfig } from "@/lib/config/merge";
 import { applyMcpServers } from "@/lib/mcp/lifecycle";
-import { type ConfigOverride, diffConfig } from "@/lib/merge";
 import { loadJson, removeKey, scheduleJson, writeJsonNow } from "@/lib/storage/persistence";
 import { createStore } from "@/lib/store";
 import { uiStore } from "@/lib/stores/ui";

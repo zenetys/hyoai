@@ -6,7 +6,7 @@ import {
     newDraftModel,
     rawToDraft,
     settleOverride,
-} from "@/lib/draft";
+} from "@/lib/config/draft";
 
 describe("settleOverride", () => {
     const base = {

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { type ComponentProps } from "react";
 
 import { Button } from "@/components/ui/button";
-import { resolveEffortLevel } from "@/lib/effort";
+import { resolveEffortLevel } from "@/lib/config/effort";
 import { cn } from "@/lib/utils";
 import type { ModelConfig } from "@/types/server";
 

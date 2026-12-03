@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { noticeEnd, noticeExpired, noticeKey } from "@/lib/config";
+import { noticeEnd, noticeExpired, noticeKey } from "@/lib/config/config";
 
 describe("notice end and key", () => {
     it("ends a date at the end of that day and a date-time as written", () => {

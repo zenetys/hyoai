@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { newDraftMcpServer } from "@/lib/draft";
+import { newDraftMcpServer } from "@/lib/config/draft";
 import {
     checkMcpServer,
     mcpOrigin,

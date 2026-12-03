@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkFragment } from "@/lib/fragment";
+import { checkFragment } from "@/lib/config/fragment";
 import {
     copyLevels,
     countDuplicateIds,
@@ -14,7 +14,7 @@ import {
     presetLevels,
     readEffort,
     writeEffort,
-} from "@/lib/levels";
+} from "@/lib/config/levels";
 
 /**
  * A level of an effort draft; the label is the id and the body is empty unless told otherwise.

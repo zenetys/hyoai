@@ -8,7 +8,7 @@ import { SettingJson } from "@/components/settings/fields/SettingJson";
 import { SettingSelect } from "@/components/settings/fields/SettingSelect";
 import { SettingText } from "@/components/settings/fields/SettingText";
 import { Button } from "@/components/ui/button";
-import type { DraftIntegration } from "@/lib/draft";
+import type { DraftIntegration } from "@/lib/config/draft";
 
 /**
  * Editor for one side-channel integration, as a titled group of flat rows: its id, kind,

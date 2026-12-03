@@ -15,7 +15,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import type { OverrideItem } from "@/lib/merge";
+import type { OverrideItem } from "@/lib/config/merge";
 
 interface ResetDialogProps {
     open: boolean;

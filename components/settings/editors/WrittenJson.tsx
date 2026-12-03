@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import type { Capability } from "@/lib/draft";
-import { reasoningFields } from "@/lib/reasoning";
+import type { Capability } from "@/lib/config/draft";
+import { reasoningFields } from "@/lib/config/reasoning";
 import { cn } from "@/lib/utils";
 
 /**

@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { newDraftMcpServer } from "@/lib/draft";
+import { newDraftMcpServer } from "@/lib/config/draft";
 import { editMcpServers, patchMcpServer, removeMcpServer, saveMcpServer } from "@/lib/mcp/edit";
 
 // A stored override that every read and write takes a moment to reach, like the real storage.
 const store = vi.hoisted(() => ({ raw: {} as Record<string, unknown> }));
 
-vi.mock("@/lib/config", () => ({
+vi.mock("@/lib/config/config", () => ({
     loadConfigDraft: async () => {
         await new Promise((resolve) => setTimeout(resolve, 5));
         return { raw: structuredClone(store.raw) };

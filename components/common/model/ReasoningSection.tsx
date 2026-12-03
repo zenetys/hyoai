@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
-import { resolveEffortLevel } from "@/lib/effort";
+import { resolveEffortLevel } from "@/lib/config/effort";
 import { settingsStore } from "@/lib/stores/settings";
 import type { ModelConfig } from "@/types/server";
 

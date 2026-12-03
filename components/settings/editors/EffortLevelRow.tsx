@@ -21,8 +21,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { ReorderHandleProps } from "@/hooks/useReorder";
-import { checkFragment } from "@/lib/fragment";
-import type { LevelDraft, LevelProblems } from "@/lib/levels";
+import { checkFragment } from "@/lib/config/fragment";
+import type { LevelDraft, LevelProblems } from "@/lib/config/levels";
 import { cn } from "@/lib/utils";
 
 /**

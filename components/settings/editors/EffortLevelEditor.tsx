@@ -7,7 +7,7 @@ import { SettingGroup } from "@/components/settings/fields/SettingGroup";
 import { SettingJson } from "@/components/settings/fields/SettingJson";
 import { SettingText } from "@/components/settings/fields/SettingText";
 import { Button } from "@/components/ui/button";
-import type { DraftLevel } from "@/lib/draft";
+import type { DraftLevel } from "@/lib/config/draft";
 
 /**
  * Editor for one effort level, as a titled group of flat rows: its id, its label, and the

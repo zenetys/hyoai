@@ -4,7 +4,7 @@ import { CircleAlert, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { SettingFragment } from "@/components/settings/fields/SettingFragment";
-import { checkThinkingJson } from "@/lib/reasoning";
+import { checkThinkingJson } from "@/lib/config/reasoning";
 
 /**
  * The JSON escape hatch of the thinking options: one editor for the whole thinking object (on,

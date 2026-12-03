@@ -1,6 +1,6 @@
-import type { Capability } from "@/lib/draft";
-import { checkFragment } from "@/lib/fragment";
-import { countProblems, levelProblems, readEffort } from "@/lib/levels";
+import type { Capability } from "@/lib/config/draft";
+import { checkFragment } from "@/lib/config/fragment";
+import { countProblems, levelProblems, readEffort } from "@/lib/config/levels";
 
 /**
  * The thinking object of one model entry as edited by the structured controls. The supportsThinking

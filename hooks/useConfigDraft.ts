@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { useStore } from "@/hooks/useStore";
-import { loadBaseRaw, loadConfigDraft, normalizeConfig } from "@/lib/config";
+import { loadBaseRaw, loadConfigDraft, normalizeConfig } from "@/lib/config/config";
 import {
     buildConfig,
     type Draft,
@@ -14,9 +14,9 @@ import {
     type DraftModel,
     newDraftModel,
     rawToDraft,
-} from "@/lib/draft";
+} from "@/lib/config/draft";
+import { describeOverride, diffConfig, pruneOverride } from "@/lib/config/merge";
 import { maskMcpHeaders } from "@/lib/mcp/config";
-import { describeOverride, diffConfig, pruneOverride } from "@/lib/merge";
 import {
     modelsStore,
     saveConfigOverride,

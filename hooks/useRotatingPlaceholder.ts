@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
-import { placeholdersFor } from "@/lib/config";
+import { placeholdersFor } from "@/lib/config/config";
 import { modelsStore } from "@/lib/stores/models";
 
 // Time each placeholder stays, and the roll from one to the next.

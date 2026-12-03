@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { useStore } from "@/hooks/useStore";
-import type { DraftMcpServer } from "@/lib/draft";
+import type { DraftMcpServer } from "@/lib/config/draft";
 import { loadBaseMcpServers } from "@/lib/mcp/edit";
 import { type McpOrigin, mcpOrigin, removedMcpServers, toDraftServer } from "@/lib/mcp/origin";
 import { mcpStore } from "@/lib/mcp/registry";

@@ -8,7 +8,7 @@ import { McpServerEditor } from "@/components/settings/editors/McpServerEditor";
 import { SettingGroup } from "@/components/settings/fields/SettingGroup";
 import { Button } from "@/components/ui/button";
 import { ConfirmHint, confirmProps } from "@/components/ui/confirm";
-import type { DraftMcpServer } from "@/lib/draft";
+import type { DraftMcpServer } from "@/lib/config/draft";
 import { patchMcpServer, saveMcpServer } from "@/lib/mcp/edit";
 import { checkMcpServer } from "@/lib/mcp/origin";
 

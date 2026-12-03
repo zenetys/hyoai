@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { buildConfig, rawToDraft } from "@/lib/draft";
-import { describeOverride, diffConfig, mergeConfig, pruneOverride } from "@/lib/merge";
+import { buildConfig, rawToDraft } from "@/lib/config/draft";
+import { describeOverride, diffConfig, mergeConfig, pruneOverride } from "@/lib/config/merge";
 
 const base = {
     models: [{ id: "m", baseUrl: "http://127.0.0.1:8000/v1", type: "vllm" }],

@@ -6,7 +6,7 @@ import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/hooks/useStore";
-import { noticeExpired, noticeKey, noticeText } from "@/lib/config";
+import { noticeExpired, noticeKey, noticeText } from "@/lib/config/config";
 import { modelsStore } from "@/lib/stores/models";
 import { dismissNotice, hydrateNotice, noticeStore } from "@/lib/stores/notice";
 import { cn } from "@/lib/utils";
