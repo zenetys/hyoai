@@ -3,6 +3,7 @@
 import { ChevronDown, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { MixedContentLink } from "@/components/common/model/MixedContentLink";
 import { EffortLevelList } from "@/components/settings/editors/EffortLevelList";
 import { ReasoningEditor } from "@/components/settings/editors/ReasoningEditor";
 import { WrittenJson } from "@/components/settings/editors/WrittenJson";
@@ -138,7 +139,9 @@ export function ModelEditor({
                                         aria-hidden="true"
                                         className="mt-px size-3.5 shrink-0"
                                     />
-                                    {t("baseUrlMixedContent")}
+                                    <span>
+                                        {t("baseUrlMixedContent")} <MixedContentLink />
+                                    </span>
                                 </span>
                             </>
                         ) : (

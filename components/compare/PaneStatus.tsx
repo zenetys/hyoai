@@ -3,10 +3,15 @@
 import { Ban, LoaderCircle, RotateCw, TriangleAlert, Unplug } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { MixedContentLink } from "@/components/common/model/MixedContentLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useReasonText } from "@/hooks/useAvailability";
-import { isEntryInactive, type PaneAvailability } from "@/lib/chat/availability";
+import {
+    isEntryInactive,
+    isMixedContentReason,
+    type PaneAvailability,
+} from "@/lib/chat/availability";
 
 type Unavailable = Extract<PaneAvailability, { state: "unavailable" }>;
 
@@ -88,6 +93,11 @@ export function PaneStatusBanner({
             <Icon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
             <span className="min-w-0 flex-1">
                 {reasonText(availability)}{" "}
+                {isMixedContentReason(availability) && (
+                    <>
+                        <MixedContentLink />{" "}
+                    </>
+                )}
                 <span className="opacity-80">{skipped ? t("skippedHint") : t("keptHint")}</span>
             </span>
             {canRetry && (

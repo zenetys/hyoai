@@ -3,9 +3,10 @@
 import { Ban, LoaderCircle, RotateCw, Unplug } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { MixedContentLink } from "@/components/common/model/MixedContentLink";
 import { Button } from "@/components/ui/button";
 import { useReasonText } from "@/hooks/useAvailability";
-import type { PaneAvailability } from "@/lib/chat/availability";
+import { isMixedContentReason, type PaneAvailability } from "@/lib/chat/availability";
 import { retryEntry } from "@/lib/stores/health";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +45,12 @@ export function ModelUnavailable({
             />
             <span className="min-w-0 flex-1">
                 {checking ? t("checking") : reasonText(availability)}
+                {!checking && isMixedContentReason(availability) && (
+                    <>
+                        {" "}
+                        <MixedContentLink />
+                    </>
+                )}
             </span>
             {canRetry && entry && (
                 <Button
