@@ -1,4 +1,4 @@
-import type { ContentSearchHit } from "@/hooks/useConversations";
+import type { ContentSearchHit } from "@/hooks/chat/useConversations";
 import type { TextSplit } from "@/lib/ui/match";
 import { cn } from "@/lib/utils";
 

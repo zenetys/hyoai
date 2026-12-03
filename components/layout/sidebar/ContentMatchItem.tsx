@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { SnippetMatch } from "@/components/common/SnippetMatch";
-import type { ContentSearchHit } from "@/hooks/useConversations";
+import type { ContentSearchHit } from "@/hooks/chat/useConversations";
 import { openConversationAtNode } from "@/lib/actions";
 import { setMobileSidebarOpen } from "@/lib/stores/ui";
 

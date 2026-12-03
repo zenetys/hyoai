@@ -9,7 +9,7 @@ import { ComposerAttachments } from "@/components/chat/composer/attachments/Comp
 import { Button } from "@/components/ui/button";
 import { ConfirmHint, confirmOnKey, confirmProps } from "@/components/ui/confirm";
 import { Textarea } from "@/components/ui/textarea";
-import { useAttachments } from "@/hooks/useAttachments";
+import { useAttachments } from "@/hooks/chat/useAttachments";
 import type { Attachment } from "@/types/chat";
 
 interface MessageEditorProps {

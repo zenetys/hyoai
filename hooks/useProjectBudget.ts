@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 
-import { useProject } from "@/hooks/useProjects";
+import { useProject } from "@/hooks/chat/useProjects";
 import { useStore } from "@/hooks/useStore";
 import { projectInstructions } from "@/lib/conversations/projects";
 import { CHARS_PER_TOKEN, DEFAULT_OUTPUT_RESERVE, estimateTokens } from "@/lib/documents/chunking";

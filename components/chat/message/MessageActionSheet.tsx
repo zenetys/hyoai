@@ -8,9 +8,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { Textarea } from "@/components/ui/textarea";
+import { useMessageActions } from "@/hooks/chat/useMessageActions";
+import { useMessageFeedback } from "@/hooks/chat/useMessageFeedback";
 import { useIsMobile, useOnBreakpointCross } from "@/hooks/useMediaQuery";
-import { useMessageActions } from "@/hooks/useMessageActions";
-import { useMessageFeedback } from "@/hooks/useMessageFeedback";
 import { cn } from "@/lib/utils";
 import type { MessageNode } from "@/types/chat";
 

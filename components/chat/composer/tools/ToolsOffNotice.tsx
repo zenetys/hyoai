@@ -4,7 +4,7 @@ import { Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { useHasToolHistory, useToolsEnabled } from "@/hooks/useActiveChat";
+import { useHasToolHistory, useToolsEnabled } from "@/hooks/chat/useActiveChat";
 import { useToolsState } from "@/hooks/useToolsState";
 import { useChatInstance } from "@/lib/chat/context";
 

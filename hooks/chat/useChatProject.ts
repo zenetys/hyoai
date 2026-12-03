@@ -1,6 +1,6 @@
 "use client";
 
-import { useProject } from "@/hooks/useProjects";
+import { useProject } from "@/hooks/chat/useProjects";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { activeChatStore } from "@/lib/chat/foreground";

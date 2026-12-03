@@ -7,8 +7,8 @@ import { ProjectInstructionsText } from "@/components/common/ProjectInstructions
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useActiveProject } from "@/hooks/useChatProject";
-import { useActiveConversationId } from "@/hooks/useConversations";
+import { useActiveProject } from "@/hooks/chat/useChatProject";
+import { useActiveConversationId } from "@/hooks/chat/useConversations";
 import { useStore } from "@/hooks/useStore";
 import { displayName, projectInstructions } from "@/lib/conversations/projects";
 import { compareStore } from "@/lib/stores/compare";

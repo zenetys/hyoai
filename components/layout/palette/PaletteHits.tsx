@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { MatchedText, SnippetMatch } from "@/components/common/SnippetMatch";
 import { CommandGroup, CommandItem } from "@/components/ui/command";
-import type { ContentSearchHit } from "@/hooks/useConversations";
-import { useProjects } from "@/hooks/useProjects";
+import type { ContentSearchHit } from "@/hooks/chat/useConversations";
+import { useProjects } from "@/hooks/chat/useProjects";
 import { openConversationAtNode, openConversationInView } from "@/lib/actions";
 import { displayName } from "@/lib/conversations/projects";
 import { splitMatch } from "@/lib/ui/match";

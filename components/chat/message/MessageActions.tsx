@@ -8,7 +8,7 @@ import { MessageFeedback } from "@/components/chat/message/MessageFeedback";
 import { CopyButton } from "@/components/common/CopyButton";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useMessageActions } from "@/hooks/useMessageActions";
+import { useMessageActions } from "@/hooks/chat/useMessageActions";
 import type { MessageNode } from "@/types/chat";
 
 interface MessageActionsProps {

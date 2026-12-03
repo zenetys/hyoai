@@ -7,7 +7,7 @@ import { MessageRow } from "@/components/chat/message/MessageRow";
 import { ToolApproval } from "@/components/chat/message/ToolApproval";
 import { Button } from "@/components/ui/button";
 import { Presence } from "@/components/ui/presence";
-import { useAgentProgress, useChatBusy } from "@/hooks/useActiveChat";
+import { useAgentProgress, useChatBusy } from "@/hooks/chat/useActiveChat";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { settingsStore } from "@/lib/stores/settings";

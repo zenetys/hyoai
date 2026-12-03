@@ -41,10 +41,10 @@ import { confirmProps } from "@/components/ui/confirm";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useActiveConversationId } from "@/hooks/useConversations";
+import { useActiveConversationId } from "@/hooks/chat/useConversations";
+import { useProjects } from "@/hooks/chat/useProjects";
 import { useLongPress } from "@/hooks/useLongPress";
 import { useIsCoarsePointer, useIsCompact, useIsMobile } from "@/hooks/useMediaQuery";
-import { useProjects } from "@/hooks/useProjects";
 import { useStore } from "@/hooks/useStore";
 import {
     deleteConversationById,

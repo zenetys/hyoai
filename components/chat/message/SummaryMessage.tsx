@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { MarkdownRenderer } from "@/components/markdown/MarkdownRenderer";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useIsRevealTarget } from "@/hooks/useActiveChat";
+import { useIsRevealTarget } from "@/hooks/chat/useActiveChat";
 import { cn } from "@/lib/utils";
 import type { MessageNode } from "@/types/chat";
 

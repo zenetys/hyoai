@@ -4,7 +4,7 @@ import { GitBranch, type LucideIcon, Pencil, RefreshCw, Reply, Trash2 } from "lu
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { useChatBusy, useFlowHead, useIsInFlow, useSiblingInfo } from "@/hooks/useActiveChat";
+import { useChatBusy, useFlowHead, useIsInFlow, useSiblingInfo } from "@/hooks/chat/useActiveChat";
 import { useChatInstance } from "@/lib/chat/context";
 import { getMeta } from "@/lib/stores/conversations";
 import { renderedMessageText } from "@/lib/ui/quote";

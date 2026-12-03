@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { usePendingApproval, useToolsEnabled } from "@/hooks/useActiveChat";
+import { usePendingApproval, useToolsEnabled } from "@/hooks/chat/useActiveChat";
 import { useIsCompact } from "@/hooks/useMediaQuery";
 import { useToolsState } from "@/hooks/useToolsState";
 import { cn } from "@/lib/utils";

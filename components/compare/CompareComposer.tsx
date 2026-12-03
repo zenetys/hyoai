@@ -7,7 +7,7 @@ import { ComposerShell } from "@/components/chat/composer/ComposerShell";
 import { BroadcastSummary } from "@/components/compare/BroadcastSummary";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useBroadcastPlan, usePaneAvailability } from "@/hooks/useAvailability";
+import { useBroadcastPlan, usePaneAvailability } from "@/hooks/chat/useAvailability";
 import { useStore } from "@/hooks/useStore";
 import { analyzePanes } from "@/lib/chat/analysis";
 import { sendToPanes, stopPanes } from "@/lib/chat/broadcast";

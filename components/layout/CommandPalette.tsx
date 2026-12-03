@@ -9,7 +9,7 @@ import { PaletteMessages, PaletteTitles } from "@/components/layout/palette/Pale
 import { PaletteTheme } from "@/components/layout/palette/PaletteTheme";
 import { Button } from "@/components/ui/button";
 import { CommandDialog, CommandInput, CommandList } from "@/components/ui/command";
-import { useConversationSearch } from "@/hooks/useConversations";
+import { useConversationSearch } from "@/hooks/chat/useConversations";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { usePaletteSelection } from "@/hooks/usePaletteSelection";
 import { useStore } from "@/hooks/useStore";

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { MixedContentLink } from "@/components/common/model/MixedContentLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useReasonText } from "@/hooks/useAvailability";
+import { useReasonText } from "@/hooks/chat/useAvailability";
 import {
     isEntryInactive,
     isMixedContentReason,

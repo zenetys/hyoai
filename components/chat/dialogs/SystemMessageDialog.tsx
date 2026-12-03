@@ -14,7 +14,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { useActiveConversationId } from "@/hooks/useConversations";
+import { useActiveConversationId } from "@/hooks/chat/useConversations";
 import { useStore } from "@/hooks/useStore";
 import { setConversationSystemPrompt } from "@/lib/actions";
 import { conversationsStore } from "@/lib/stores/conversations";

@@ -25,7 +25,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { useConversationList } from "@/hooks/useConversations";
+import { useConversationList } from "@/hooks/chat/useConversations";
 import { useStore } from "@/hooks/useStore";
 import {
     downloadJson,

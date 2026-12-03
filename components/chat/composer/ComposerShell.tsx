@@ -11,8 +11,8 @@ import { Suggestions } from "@/components/chat/composer/suggestions/Suggestions"
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useAttachments } from "@/hooks/useAttachments";
-import { useCompactFit } from "@/hooks/useCompactFit";
+import { useAttachments } from "@/hooks/chat/useAttachments";
+import { useCompactFit } from "@/hooks/chat/useCompactFit";
 import { useFlip } from "@/hooks/useFlip";
 import { useIsNarrow } from "@/hooks/useMediaQuery";
 import { useStore } from "@/hooks/useStore";

@@ -9,7 +9,7 @@ import { ModelRow } from "@/components/common/model/ModelRow";
 import { useResponsiveMenuSurface } from "@/components/common/ResponsiveMenu";
 import { DropdownMenuLabel } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useAutoDisable, useEntryAvailability, useReasonText } from "@/hooks/useAvailability";
+import { useAutoDisable, useEntryAvailability, useReasonText } from "@/hooks/chat/useAvailability";
 import { isEntryInactive, type PaneAvailability } from "@/lib/chat/availability";
 import { retryEntry } from "@/lib/stores/health";
 import type { ModelConfig, ModelListState } from "@/types/server";

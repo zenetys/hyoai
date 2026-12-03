@@ -17,13 +17,13 @@ import {
     useChatBusy,
     usePendingReply,
     useUserHistory,
-} from "@/hooks/useActiveChat";
-import { useAutoDisable, useModelAvailability, useReasonText } from "@/hooks/useAvailability";
-import { useChatProject } from "@/hooks/useChatProject";
-import { useResolvedModel } from "@/hooks/useResolvedModel";
+} from "@/hooks/chat/useActiveChat";
+import { useAutoDisable, useModelAvailability, useReasonText } from "@/hooks/chat/useAvailability";
+import { useChatProject } from "@/hooks/chat/useChatProject";
+import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
+import { useSuggestions } from "@/hooks/chat/useSuggestions";
 import { useRotatingPlaceholder } from "@/hooks/useRotatingPlaceholder";
 import { useStore } from "@/hooks/useStore";
-import { useSuggestions } from "@/hooks/useSuggestions";
 import { isMixedContent } from "@/lib/api/target";
 import { isEntryInactive } from "@/lib/chat/availability";
 import { useChatInstance } from "@/lib/chat/context";

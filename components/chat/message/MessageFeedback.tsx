@@ -8,7 +8,7 @@ import { ConfirmHint, confirmOnKey, confirmProps } from "@/components/ui/confirm
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useMessageFeedback } from "@/hooks/useMessageFeedback";
+import { useMessageFeedback } from "@/hooks/chat/useMessageFeedback";
 import type { MessageNode } from "@/types/chat";
 
 /**

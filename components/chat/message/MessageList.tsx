@@ -8,7 +8,7 @@ import { ChapterGroup } from "@/components/chat/message/ChapterGroup";
 import { MessageRow } from "@/components/chat/message/MessageRow";
 import { ToolFlow } from "@/components/chat/message/ToolFlow";
 import { Button } from "@/components/ui/button";
-import { useActivePathIds, useMessageNode } from "@/hooks/useActiveChat";
+import { useActivePathIds, useMessageNode } from "@/hooks/chat/useActiveChat";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { isToolCallNode } from "@/lib/tools/flow";

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { MixedContentLink } from "@/components/common/model/MixedContentLink";
 import { Button } from "@/components/ui/button";
-import { useReasonText } from "@/hooks/useAvailability";
+import { useReasonText } from "@/hooks/chat/useAvailability";
 import { isMixedContentReason, type PaneAvailability } from "@/lib/chat/availability";
 import { retryEntry } from "@/lib/stores/health";
 import { cn } from "@/lib/utils";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useResolvedModel } from "@/hooks/useResolvedModel";
+import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
 import { useStore } from "@/hooks/useStore";
 import { uiStore } from "@/lib/stores/ui";
 import { listToolProviders } from "@/lib/tools/catalog";

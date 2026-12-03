@@ -8,7 +8,7 @@ import { ReasoningBlock } from "@/components/chat/message/ReasoningBlock";
 import { MarkdownRenderer } from "@/components/markdown/MarkdownRenderer";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useIsRevealTarget } from "@/hooks/useActiveChat";
+import { useIsRevealTarget } from "@/hooks/chat/useActiveChat";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { errorText } from "@/lib/chat/errors";

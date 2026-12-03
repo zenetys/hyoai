@@ -27,7 +27,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import { useConversationList } from "@/hooks/useConversations";
+import { useConversationList } from "@/hooks/chat/useConversations";
 import { deleteConversationsById } from "@/lib/actions";
 
 interface DeleteConversationsDialogProps {

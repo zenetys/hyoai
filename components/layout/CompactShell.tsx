@@ -13,7 +13,7 @@ import { SettingsDialog } from "@/components/settings/SettingsDialog";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useActivePathIds, useChatBusy } from "@/hooks/useActiveChat";
+import { useActivePathIds, useChatBusy } from "@/hooks/chat/useActiveChat";
 import { useStore } from "@/hooks/useStore";
 import { sendMessage, startNewConversation } from "@/lib/actions";
 import { ChatInstanceProvider, ForegroundChatProvider, useChatInstance } from "@/lib/chat/context";

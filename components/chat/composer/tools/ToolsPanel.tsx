@@ -8,9 +8,9 @@ import { ToolsProviderRow } from "@/components/chat/composer/tools/ToolsProvider
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
-import { usePendingApproval, useToolsEnabled } from "@/hooks/useActiveChat";
+import { usePendingApproval, useToolsEnabled } from "@/hooks/chat/useActiveChat";
+import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
-import { useResolvedModel } from "@/hooks/useResolvedModel";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { patchMcpServer } from "@/lib/mcp/edit";

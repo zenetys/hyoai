@@ -7,7 +7,7 @@ import { SelectionReply } from "@/components/chat/composer/context/SelectionRepl
 import { MessageList } from "@/components/chat/message/MessageList";
 import { ChatEmptyState } from "@/components/chat/view/ChatEmptyState";
 import { ContextBar } from "@/components/chat/view/ContextBar";
-import { useActivePathIds } from "@/hooks/useActiveChat";
+import { useActivePathIds } from "@/hooks/chat/useActiveChat";
 import { useStore } from "@/hooks/useStore";
 import { settingsStore } from "@/lib/stores/settings";
 import { setComposerHovered } from "@/lib/stores/ui";

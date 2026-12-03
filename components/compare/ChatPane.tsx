@@ -12,7 +12,7 @@ import { PaneModelSelector } from "@/components/common/model/ModelSelector";
 import { PaneStatusBadge, PaneStatusBanner } from "@/components/compare/PaneStatus";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useAutoDisable, usePaneAvailability } from "@/hooks/useAvailability";
+import { useAutoDisable, usePaneAvailability } from "@/hooks/chat/useAvailability";
 import { useStore } from "@/hooks/useStore";
 import { isEntryInactive } from "@/lib/chat/availability";
 import { retryPane } from "@/lib/chat/broadcast";
