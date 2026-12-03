@@ -4,6 +4,7 @@
  * as a secure context, forwards every request to the target and adds the CORS headers.
  *
  * Run: `node scripts/proxy.mjs --target http://192.168.1.50:8080 [--port 8787] [--origin <url>]`
+ * The file has no dependency: it also runs on its own, downloaded from the repository.
  *
  * Then use `http://127.0.0.1:8787/v1` as the `baseUrl` of the model. `--origin` can be repeated
  * to allow only the listed page origins (default: any origin, `*`). The proxy never reads or
@@ -11,6 +12,7 @@
  */
 import { createServer, request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
+import { relative } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const DEFAULT_PORT = 8787;
@@ -181,8 +183,10 @@ export function createProxy({ target, origins = [] }) {
 function main() {
     const options = parseArgs(process.argv.slice(2));
     if (!options.target || !Number.isInteger(options.port)) {
+        // The path as the person typed it, so the usage fits a copy run from any folder
+        const script = relative(process.cwd(), process.argv[1] ?? "proxy.mjs");
         console.error(
-            "Usage: node scripts/proxy.mjs --target http://host:port [--port 8787] [--origin url]",
+            `Usage: node ${script} --target http://host:port [--port 8787] [--origin url]`,
         );
         process.exit(1);
     }
