@@ -21,8 +21,18 @@ import { activeChatStore } from "@/lib/chat/foreground";
 import { parseRunOptions, runHeadless } from "@/lib/chat/headless";
 import { ChatInstance } from "@/lib/chat/instance";
 import { getEmbedOrigins, isEmbedOriginAllowed } from "@/lib/config/config";
-import { buildUsage, EMBED_CAPABILITIES, EMBED_CHANNEL, type EmbedOutbound } from "@/lib/embed";
-import { createBudgetPublisher, currentWindow, lastUsage, readBudget } from "@/lib/embedBudget";
+import {
+    buildUsage,
+    EMBED_CAPABILITIES,
+    EMBED_CHANNEL,
+    type EmbedOutbound,
+} from "@/lib/embed/embed";
+import {
+    createBudgetPublisher,
+    currentWindow,
+    lastUsage,
+    readBudget,
+} from "@/lib/embed/embedBudget";
 import { setLocale } from "@/lib/stores/locale";
 import { modelsStore } from "@/lib/stores/models";
 import { settingsStore, updateSettings } from "@/lib/stores/settings";

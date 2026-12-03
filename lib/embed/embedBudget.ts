@@ -6,7 +6,7 @@ import {
     DEFAULT_CHARS_PER_TOKEN,
     type EmbedBudget,
     resolveContextWindow,
-} from "@/lib/embed";
+} from "@/lib/embed/embed";
 import { endpointKey, getActiveEntry, getUpstreamModel, modelsStore } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";
 import type { MessageNode } from "@/types/chat";

@@ -1,7 +1,7 @@
 import { streamChatCompletion } from "@/lib/api/chat";
 import { endingMessage } from "@/lib/chat/endings";
 import { parseContextOverflow } from "@/lib/documents/compaction";
-import type { EmbedErrorCode } from "@/lib/embed";
+import type { EmbedErrorCode } from "@/lib/embed/embed";
 import { getActiveEntry, getUpstreamModel, modelsStore } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";
 import { ApiError, type ApiErrorKind, type ApiMessage, type ChatRequestParams } from "@/types/api";

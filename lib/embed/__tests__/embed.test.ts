@@ -9,7 +9,7 @@ import {
     inputBudget,
     parseHostSuggestions,
     resolveContextWindow,
-} from "@/lib/embed";
+} from "@/lib/embed/embed";
 import type { PropsState } from "@/types/server";
 import type { SuggestionCategory } from "@/types/server";
 

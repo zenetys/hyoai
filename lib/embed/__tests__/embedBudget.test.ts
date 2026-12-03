@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { EmbedBudget } from "@/lib/embed";
-import { createBudgetPublisher, lastUsage } from "@/lib/embedBudget";
+import type { EmbedBudget } from "@/lib/embed/embed";
+import { createBudgetPublisher, lastUsage } from "@/lib/embed/embedBudget";
 import type { MessageNode } from "@/types/chat";
 
 vi.mock("@/lib/stores/models", () => ({

@@ -1,4 +1,4 @@
-import { parseHostSuggestions } from "@/lib/embed";
+import { parseHostSuggestions } from "@/lib/embed/embed";
 import { createStore } from "@/lib/store";
 import { type EmbedTheme, getSettingsFromUrl, setSettingsInUrl } from "@/lib/url";
 import type { SuggestionEntry } from "@/types/server";
