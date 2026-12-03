@@ -24,7 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useJsonDraft } from "@/hooks/useJsonDraft";
+import { useJsonDraft } from "@/hooks/settings/useJsonDraft";
 import type { Capability } from "@/lib/config/draft";
 import { checkFragment } from "@/lib/config/fragment";
 import {

@@ -10,7 +10,7 @@ import { SettingFragment } from "@/components/settings/fields/SettingFragment";
 import { SettingGroup } from "@/components/settings/fields/SettingGroup";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useJsonDraft } from "@/hooks/useJsonDraft";
+import { useJsonDraft } from "@/hooks/settings/useJsonDraft";
 import { useReorder } from "@/hooks/useReorder";
 import type { DraftLevel } from "@/lib/config/draft";
 import {

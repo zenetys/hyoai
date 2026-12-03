@@ -12,7 +12,7 @@ import { McpServerDetail } from "@/components/settings/mcp/McpServerDetail";
 import { McpServerForm } from "@/components/settings/mcp/McpServerForm";
 import { McpServerRow } from "@/components/settings/mcp/McpServerRow";
 import { Button } from "@/components/ui/button";
-import { useMcpServers } from "@/hooks/useMcpServers";
+import { useMcpServers } from "@/hooks/settings/useMcpServers";
 import { type DraftMcpServer, newDraftMcpServer } from "@/lib/config/draft";
 import { saveMcpServer } from "@/lib/mcp/edit";
 

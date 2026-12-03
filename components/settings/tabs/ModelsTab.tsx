@@ -14,7 +14,7 @@ import { AvailabilityTab } from "@/components/settings/tabs/AvailabilityTab";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { useConfigDraft } from "@/hooks/useConfigDraft";
+import { useConfigDraft } from "@/hooks/settings/useConfigDraft";
 import { useStore } from "@/hooks/useStore";
 import { setConfigResetOpen, uiStore } from "@/lib/stores/ui";
 

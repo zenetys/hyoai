@@ -28,7 +28,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { useProjectBudget } from "@/hooks/useProjectBudget";
+import { useProjectBudget } from "@/hooks/settings/useProjectBudget";
 import { useStore } from "@/hooks/useStore";
 import { modelsStore } from "@/lib/stores/models";
 import { formatTokens } from "@/lib/ui/format";

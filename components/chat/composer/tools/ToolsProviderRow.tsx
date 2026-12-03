@@ -8,7 +8,7 @@ import { McpStatusPill } from "@/components/settings/fields/McpStatusPill";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { useToolCount } from "@/hooks/useToolCount";
+import { useToolCount } from "@/hooks/settings/useToolCount";
 import { reconnectMcpServer } from "@/lib/mcp/registry";
 import { pillFor } from "@/lib/mcp/status";
 import type { RegisteredToolProvider } from "@/lib/plugins/registry";

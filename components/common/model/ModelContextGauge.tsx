@@ -7,7 +7,7 @@ import { useResponsiveMenuSurface } from "@/components/common/ResponsiveMenu";
 import { DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { useChatProject } from "@/hooks/chat/useChatProject";
 import { useConversationTokens } from "@/hooks/chat/useConversationTokens";
-import { useProjectBudget } from "@/hooks/useProjectBudget";
+import { useProjectBudget } from "@/hooks/settings/useProjectBudget";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { settingsStore } from "@/lib/stores/settings";

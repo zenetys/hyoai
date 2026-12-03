@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { useHasToolHistory, useToolsEnabled } from "@/hooks/chat/useActiveChat";
-import { useToolsState } from "@/hooks/useToolsState";
+import { useToolsState } from "@/hooks/settings/useToolsState";
 import { useChatInstance } from "@/lib/chat/context";
 
 /**

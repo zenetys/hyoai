@@ -13,7 +13,7 @@ import { SettingJson } from "@/components/settings/fields/SettingJson";
 import { SettingSelect } from "@/components/settings/fields/SettingSelect";
 import { SettingText } from "@/components/settings/fields/SettingText";
 import { Button } from "@/components/ui/button";
-import { useConfigDraft } from "@/hooks/useConfigDraft";
+import { useConfigDraft } from "@/hooks/settings/useConfigDraft";
 import { useStore } from "@/hooks/useStore";
 import { setConfigResetOpen, uiStore } from "@/lib/stores/ui";
 

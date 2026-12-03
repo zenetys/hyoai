@@ -10,7 +10,7 @@ import { SettingLink } from "@/components/settings/fields/SettingLink";
 import { SettingSelect } from "@/components/settings/fields/SettingSelect";
 import { SettingToggle } from "@/components/settings/fields/SettingToggle";
 import { Badge } from "@/components/ui/badge";
-import { type ProjectContextDraft, useProjectBudget } from "@/hooks/useProjectBudget";
+import { type ProjectContextDraft, useProjectBudget } from "@/hooks/settings/useProjectBudget";
 import { estimateTokens } from "@/lib/documents/chunking";
 import { type FitStatus, OVERFLOW_STRATEGIES } from "@/lib/documents/context";
 import { formatTokens } from "@/lib/ui/format";
