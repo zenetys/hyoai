@@ -1,5 +1,5 @@
-import { buildApiMessages } from "@/lib/conversation";
-import { getPath } from "@/lib/tree";
+import { buildApiMessages } from "@/lib/conversations/conversation";
+import { getPath } from "@/lib/conversations/tree";
 import type { Conversation } from "@/types/chat";
 
 /**

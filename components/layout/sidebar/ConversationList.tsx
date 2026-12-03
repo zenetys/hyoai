@@ -14,7 +14,7 @@ import { useProjects } from "@/hooks/useProjects";
 import { useStore } from "@/hooks/useStore";
 import { deleteProjectById } from "@/lib/actions";
 import { startNewChatInProject } from "@/lib/chat/panes";
-import { buildSections } from "@/lib/sidebar";
+import { buildSections } from "@/lib/conversations/sidebar";
 import { conversationsStore } from "@/lib/stores/conversations";
 import { createProject, updateProject } from "@/lib/stores/projects";
 import { setMobileSidebarOpen, toggleProjectFold, uiStore } from "@/lib/stores/ui";

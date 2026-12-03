@@ -10,7 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useActiveProject } from "@/hooks/useChatProject";
 import { useActiveConversationId } from "@/hooks/useConversations";
 import { useStore } from "@/hooks/useStore";
-import { displayName, projectInstructions } from "@/lib/projects";
+import { displayName, projectInstructions } from "@/lib/conversations/projects";
 import { compareStore } from "@/lib/stores/compare";
 import { conversationsStore, patchMeta } from "@/lib/stores/conversations";
 import { focusComposer } from "@/lib/stores/ui";

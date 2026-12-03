@@ -2,12 +2,12 @@
 
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
+import { getPath, getSiblingInfo } from "@/lib/conversations/tree";
 import { type AgentProgress, type StreamingState } from "@/lib/stores/chat";
 import { modelsStore } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";
 import { resolveToolsDefault } from "@/lib/tools/default";
 import { flowHeadOf, flowRootOf } from "@/lib/tools/flow";
-import { getPath, getSiblingInfo } from "@/lib/tree";
 import type { MessageNode, MessageQuote } from "@/types/chat";
 
 /**

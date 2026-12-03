@@ -1,6 +1,6 @@
 import type { DraftLevel } from "@/lib/config/draft";
 import { checkFragment } from "@/lib/config/fragment";
-import { moveItem } from "@/lib/reorder";
+import { moveItem } from "@/lib/conversations/reorder";
 
 /**
  * One effort level as edited. The key is a stable identity inside the editor that survives edits

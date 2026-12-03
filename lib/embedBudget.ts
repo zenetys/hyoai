@@ -1,5 +1,6 @@
 import { measureCharsPerToken } from "@/lib/api/tokenize";
 import { DEFAULT_OUTPUT_RESERVE } from "@/lib/chunking";
+import { getPath } from "@/lib/conversations/tree";
 import {
     buildBudget,
     DEFAULT_CHARS_PER_TOKEN,
@@ -8,7 +9,6 @@ import {
 } from "@/lib/embed";
 import { endpointKey, getActiveEntry, getUpstreamModel, modelsStore } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";
-import { getPath } from "@/lib/tree";
 import type { MessageNode } from "@/types/chat";
 
 // A short sample of prose, in French and English, sent to the server tokenizer to size a token.

@@ -1,7 +1,8 @@
 import type { ChatModelSelection } from "@/lib/chat/model";
-import { createConversation } from "@/lib/conversation";
+import { createConversation } from "@/lib/conversations/conversation";
+import { usableDefaultModel } from "@/lib/conversations/projects";
+import { cloneBranch } from "@/lib/conversations/tree";
 import { newId } from "@/lib/id";
-import { usableDefaultModel } from "@/lib/projects";
 import {
     flushAll,
     flushKey,
@@ -13,7 +14,6 @@ import { type ChatState, IDLE_STREAMING } from "@/lib/stores/chat";
 import { getMeta, patchMeta, upsertMeta } from "@/lib/stores/conversations";
 import { modelsStore, setActiveModel } from "@/lib/stores/models";
 import { getProject } from "@/lib/stores/projects";
-import { cloneBranch } from "@/lib/tree";
 import type { ConversationData } from "@/types/chat";
 import { STORAGE_KEYS } from "@/types/storage";
 

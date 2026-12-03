@@ -6,9 +6,9 @@ import { toast } from "sonner";
 
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
+import { getPath } from "@/lib/conversations/tree";
 import { type FeedbackPayload, sendIntegration } from "@/lib/integrations";
 import { modelsStore, selectIntegrationForModel } from "@/lib/stores/models";
-import { getPath } from "@/lib/tree";
 import type { MessageNode } from "@/types/chat";
 
 export interface MessageFeedbackState {

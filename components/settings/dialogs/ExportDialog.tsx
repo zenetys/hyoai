@@ -27,8 +27,6 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { useConversationList } from "@/hooks/useConversations";
 import { useStore } from "@/hooks/useStore";
-import { exportFilename } from "@/lib/format";
-import { uiStore } from "@/lib/stores/ui";
 import {
     downloadJson,
     downloadText,
@@ -36,7 +34,9 @@ import {
     exportConversationsLlamaCpp,
     exportConversationsMarkdown,
     exportConversationsOpenAi,
-} from "@/lib/transfer";
+} from "@/lib/conversations/transfer";
+import { exportFilename } from "@/lib/format";
+import { uiStore } from "@/lib/stores/ui";
 
 type ExportFormat = "native" | "openai" | "markdown" | "llamacpp";
 

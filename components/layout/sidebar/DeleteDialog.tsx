@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { confirmProps } from "@/components/ui/confirm";
-import { displayName } from "@/lib/projects";
+import { displayName } from "@/lib/conversations/projects";
 import type { Project } from "@/types/projects";
 
 /**

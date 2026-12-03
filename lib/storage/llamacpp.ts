@@ -1,5 +1,5 @@
+import { findLeaf } from "@/lib/conversations/tree";
 import { newId } from "@/lib/id";
-import { findLeaf } from "@/lib/tree";
 import type { Attachment, Conversation, MessageNode, MessageRole, ToolCall } from "@/types/chat";
 
 /**

@@ -4,7 +4,7 @@ import { Check, ChevronLeft, FolderPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { ResponsiveMenuItem, ResponsiveMenuSeparator } from "@/components/common/ResponsiveMenu";
-import { displayName } from "@/lib/projects";
+import { displayName } from "@/lib/conversations/projects";
 import type { Project } from "@/types/projects";
 
 /**

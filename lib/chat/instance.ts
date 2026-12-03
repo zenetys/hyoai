@@ -38,10 +38,20 @@ import {
     currentTurn,
     defaultTitleFromContent,
     stripTrailingAssistant,
-} from "@/lib/conversation";
+} from "@/lib/conversations/conversation";
+import { effectiveSystemPrompt, projectInstructions } from "@/lib/conversations/projects";
+import {
+    addSibling,
+    appendNode,
+    createRoot,
+    deleteBranch,
+    findLeaf,
+    getPath,
+    navigateSibling,
+    updateNode,
+} from "@/lib/conversations/tree";
 import { getTranslator, translateKey } from "@/lib/i18n";
 import { providerIdsOutsideScope } from "@/lib/mcp/registry";
-import { effectiveSystemPrompt, projectInstructions } from "@/lib/projects";
 import { scheduleConversationWrite, writeConversationNow } from "@/lib/storage/persistence";
 import { createStore, type Store } from "@/lib/store";
 import {
@@ -66,16 +76,6 @@ import { toolsEnabledByDefault } from "@/lib/tools/default";
 import { flowHeadOf, flowRootOf, flowStages, unansweredCalls } from "@/lib/tools/flow";
 import { MAX_CALLS_PER_STEP, parseToolArguments, runToolCall } from "@/lib/tools/runner";
 import { resolveToolSupport } from "@/lib/tools/support";
-import {
-    addSibling,
-    appendNode,
-    createRoot,
-    deleteBranch,
-    findLeaf,
-    getPath,
-    navigateSibling,
-    updateNode,
-} from "@/lib/tree";
 import { setChatIdInUrl } from "@/lib/url";
 import {
     ApiError,

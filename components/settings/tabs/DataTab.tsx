@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
+import { applyImport } from "@/lib/conversations/transfer";
 import { formatBytes } from "@/lib/format";
 import { buildExport, parseImport } from "@/lib/storage/io";
 import { parseLlamaCppExport } from "@/lib/storage/llamacpp";
@@ -27,7 +28,6 @@ import {
     usageRatio,
 } from "@/lib/stores/storage";
 import { uiStore } from "@/lib/stores/ui";
-import { applyImport } from "@/lib/transfer";
 import { cn } from "@/lib/utils";
 import type { ExportFile } from "@/types/storage";
 

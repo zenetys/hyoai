@@ -21,7 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { displayName } from "@/lib/projects";
+import { displayName } from "@/lib/conversations/projects";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/projects";
 

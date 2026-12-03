@@ -8,8 +8,8 @@ import { CommandGroup, CommandItem } from "@/components/ui/command";
 import type { ContentSearchHit } from "@/hooks/useConversations";
 import { useProjects } from "@/hooks/useProjects";
 import { openConversationAtNode, openConversationInView } from "@/lib/actions";
+import { displayName } from "@/lib/conversations/projects";
 import { splitMatch } from "@/lib/match";
-import { displayName } from "@/lib/projects";
 import type { ConversationMeta } from "@/types/chat";
 
 /**

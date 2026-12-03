@@ -1,4 +1,4 @@
-import { getPath } from "@/lib/tree";
+import { getPath } from "@/lib/conversations/tree";
 import type { Attachment, Conversation, MessageNode } from "@/types/chat";
 
 /**

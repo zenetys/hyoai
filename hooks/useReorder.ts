@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { indexAtPoint } from "@/lib/reorder";
+import { indexAtPoint } from "@/lib/conversations/reorder";
 
 /**
  * Props to spread on the drag handle of one row.

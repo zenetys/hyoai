@@ -53,7 +53,8 @@ import {
     openConversationInView,
 } from "@/lib/actions";
 import { compareConversation } from "@/lib/chat/panes";
-import { displayName } from "@/lib/projects";
+import { displayName } from "@/lib/conversations/projects";
+import { downloadJson, exportOneConversation } from "@/lib/conversations/transfer";
 import { compareStore } from "@/lib/stores/compare";
 import { patchMeta } from "@/lib/stores/conversations";
 import {
@@ -63,7 +64,6 @@ import {
     stopConversation,
 } from "@/lib/stores/live";
 import { focusComposer, setMobileSidebarOpen, uiStore } from "@/lib/stores/ui";
-import { downloadJson, exportOneConversation } from "@/lib/transfer";
 import { conversationShareUrl } from "@/lib/url";
 import { cn } from "@/lib/utils";
 import type { ConversationMeta } from "@/types/chat";

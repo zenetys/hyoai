@@ -3,8 +3,8 @@
 import { useStore } from "@/hooks/useStore";
 import type { ChatInstance } from "@/lib/chat/instance";
 import { estimateMessagesTokens } from "@/lib/chunking";
-import { buildApiMessages } from "@/lib/conversation";
-import { getPath } from "@/lib/tree";
+import { buildApiMessages } from "@/lib/conversations/conversation";
+import { getPath } from "@/lib/conversations/tree";
 
 /**
  * Estimated tokens of the branch a chat instance shows, as it would be sent without the

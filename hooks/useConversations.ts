@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import { useStore } from "@/hooks/useStore";
 import { activeChatStore } from "@/lib/chat/foreground";
-import { searchContent } from "@/lib/search";
-import { inScope } from "@/lib/sidebar";
+import { searchContent } from "@/lib/conversations/search";
+import { inScope } from "@/lib/conversations/sidebar";
 import { conversationsStore, sortMetas } from "@/lib/stores/conversations";
 import type { ConversationMeta } from "@/types/chat";
 

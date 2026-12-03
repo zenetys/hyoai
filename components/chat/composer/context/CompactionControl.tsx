@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { planCompaction } from "@/lib/compaction";
+import { getPath } from "@/lib/conversations/tree";
 import { settingsStore } from "@/lib/stores/settings";
-import { getPath } from "@/lib/tree";
 
 /**
  * Conversation compaction actions, surfaced inside the context bar hover card.

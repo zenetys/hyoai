@@ -27,7 +27,7 @@ import { useSuggestions } from "@/hooks/useSuggestions";
 import { isEntryInactive } from "@/lib/chat/availability";
 import { useChatInstance } from "@/lib/chat/context";
 import { resolveModalityGate } from "@/lib/chat/modalities";
-import { projectInstructions } from "@/lib/projects";
+import { projectInstructions } from "@/lib/conversations/projects";
 import { settingsStore } from "@/lib/stores/settings";
 import { setSystemPromptOpen, uiStore } from "@/lib/stores/ui";
 import { suggestionsPlacement } from "@/lib/suggestions";

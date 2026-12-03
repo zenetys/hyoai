@@ -10,11 +10,11 @@ import { useIsCoarsePointer } from "@/hooks/useMediaQuery";
 import { useResolvedModel } from "@/hooks/useResolvedModel";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
+import { getPath } from "@/lib/conversations/tree";
 import { formatRate } from "@/lib/format";
 import type { StreamingUsage } from "@/lib/stores/chat";
 import { settingsStore } from "@/lib/stores/settings";
 import { uiStore } from "@/lib/stores/ui";
-import { getPath } from "@/lib/tree";
 import { cn } from "@/lib/utils";
 
 /**

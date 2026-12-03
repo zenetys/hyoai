@@ -1,5 +1,5 @@
+import { stripProject } from "@/lib/conversations/projects";
 import { getTranslator } from "@/lib/i18n";
-import { stripProject } from "@/lib/projects";
 import { buildExport, remapConversationIds } from "@/lib/storage/io";
 import { toLlamaCppExport } from "@/lib/storage/llamacpp";
 import { toMarkdownExport } from "@/lib/storage/markdown";

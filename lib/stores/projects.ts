@@ -1,5 +1,5 @@
+import { sanitizeProject, sanitizeProjects } from "@/lib/conversations/projects";
 import { newId } from "@/lib/id";
-import { sanitizeProject, sanitizeProjects } from "@/lib/projects";
 import { hasPendingWrite, loadJson, scheduleJson } from "@/lib/storage/persistence";
 import { createStore } from "@/lib/store";
 import type { Project } from "@/types/projects";

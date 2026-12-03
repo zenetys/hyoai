@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Shortcut } from "@/components/ui/shortcut";
 import { startNewChat, startNewChatInProject } from "@/lib/chat/panes";
-import { displayName } from "@/lib/projects";
+import { displayName } from "@/lib/conversations/projects";
 import { setMobileSidebarOpen } from "@/lib/stores/ui";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/projects";

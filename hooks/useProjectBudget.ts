@@ -6,7 +6,7 @@ import { useProject } from "@/hooks/useProjects";
 import { useStore } from "@/hooks/useStore";
 import { CHARS_PER_TOKEN, DEFAULT_OUTPUT_RESERVE, estimateTokens } from "@/lib/chunking";
 import { sharedFraction, windowBudget, type WindowBudget } from "@/lib/context";
-import { projectInstructions } from "@/lib/projects";
+import { projectInstructions } from "@/lib/conversations/projects";
 import { documentsOf, documentsStore } from "@/lib/stores/documents";
 import { modelsStore, refreshProps } from "@/lib/stores/models";
 import { settingsStore } from "@/lib/stores/settings";

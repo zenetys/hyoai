@@ -12,7 +12,7 @@ import {
     CommandList,
     CommandSeparator,
 } from "@/components/ui/command";
-import { displayName } from "@/lib/projects";
+import { displayName } from "@/lib/conversations/projects";
 import type { Project } from "@/types/projects";
 
 /**

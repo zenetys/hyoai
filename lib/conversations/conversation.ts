@@ -1,7 +1,7 @@
+import { createRoot } from "@/lib/conversations/tree";
 import { getTranslator } from "@/lib/i18n";
 import { newId } from "@/lib/id";
 import { condenseDocumentText } from "@/lib/tabular";
-import { createRoot } from "@/lib/tree";
 import type { ApiContentPart, ApiMessage, ApiToolCall } from "@/types/api";
 import type {
     Attachment,

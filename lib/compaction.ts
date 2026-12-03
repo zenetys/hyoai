@@ -1,5 +1,9 @@
 import { streamChatCompletion } from "@/lib/api/chat";
-import { buildApiMessages, type BuildMessagesOptions, chunkSourceIds } from "@/lib/conversation";
+import {
+    buildApiMessages,
+    type BuildMessagesOptions,
+    chunkSourceIds,
+} from "@/lib/conversations/conversation";
 import { getTranslator } from "@/lib/i18n";
 import { ApiError, type ApiMessage, type ChatRequestParams } from "@/types/api";
 import type { CompactionState, MessageNode } from "@/types/chat";

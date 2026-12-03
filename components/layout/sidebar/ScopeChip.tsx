@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { displayName } from "@/lib/projects";
+import { displayName } from "@/lib/conversations/projects";
 import type { Project } from "@/types/projects";
 
 /**
