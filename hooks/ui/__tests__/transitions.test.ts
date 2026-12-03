@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { expireFresh, trackFresh } from "@/hooks/useFreshIds";
-import { nextLeaving } from "@/hooks/useLeaving";
+import { expireFresh, trackFresh } from "@/hooks/ui/useFreshIds";
+import { nextLeaving } from "@/hooks/ui/useLeaving";
 
 describe("nextLeaving", () => {
     it("keeps the state while the value is the same", () => {

@@ -43,8 +43,8 @@ import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useActiveConversationId } from "@/hooks/chat/useConversations";
 import { useProjects } from "@/hooks/chat/useProjects";
-import { useLongPress } from "@/hooks/useLongPress";
-import { useIsCoarsePointer, useIsCompact, useIsMobile } from "@/hooks/useMediaQuery";
+import { useLongPress } from "@/hooks/ui/useLongPress";
+import { useIsCoarsePointer, useIsCompact, useIsMobile } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import {
     deleteConversationById,

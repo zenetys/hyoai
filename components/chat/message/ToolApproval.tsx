@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useLocalizedText } from "@/hooks/useLocalizedText";
+import { useLocalizedText } from "@/hooks/ui/useLocalizedText";
 import type { PendingToolCall } from "@/lib/stores/chat";
 import { hasNoArguments, prettyArguments } from "@/lib/tools/arguments";
 

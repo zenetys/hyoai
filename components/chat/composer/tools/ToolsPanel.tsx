@@ -10,7 +10,7 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { usePendingApproval, useToolsEnabled } from "@/hooks/chat/useActiveChat";
 import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
-import { useLocalizedText } from "@/hooks/useLocalizedText";
+import { useLocalizedText } from "@/hooks/ui/useLocalizedText";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { patchMcpServer } from "@/lib/mcp/edit";

@@ -4,7 +4,7 @@ import { ChevronLeft, Monitor, Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { CommandGroup, CommandItem } from "@/components/ui/command";
-import { useThemeSwitch } from "@/hooks/useThemeSwitch";
+import { useThemeSwitch } from "@/hooks/ui/useThemeSwitch";
 
 const THEMES = [
     { id: "light", Icon: Sun },

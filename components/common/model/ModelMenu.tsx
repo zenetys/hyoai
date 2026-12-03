@@ -8,7 +8,7 @@ import { ModelEntryList } from "@/components/common/model/ModelEntryList";
 import { ModelMenuProvider, type ModelMenuState } from "@/components/common/model/ModelMenuContext";
 import { ReasoningSection } from "@/components/common/model/ReasoningSection";
 import { ResponsiveMenu } from "@/components/common/ResponsiveMenu";
-import { useIsCompact } from "@/hooks/useMediaQuery";
+import { useIsCompact } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { modelsStore, refreshAllModelLists } from "@/lib/stores/models";
 import { focusComposer } from "@/lib/stores/ui";

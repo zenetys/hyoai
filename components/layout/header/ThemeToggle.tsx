@@ -12,7 +12,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useThemeSwitch } from "@/hooks/useThemeSwitch";
+import { useThemeSwitch } from "@/hooks/ui/useThemeSwitch";
 
 /**
  * Light / dark / system theme picker backed by next-themes.

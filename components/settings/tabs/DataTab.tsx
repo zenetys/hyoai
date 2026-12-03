@@ -11,7 +11,7 @@ import { SettingGroup } from "@/components/settings/fields/SettingGroup";
 import { SettingRow } from "@/components/settings/fields/SettingRow";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { useIsMobile } from "@/hooks/useMediaQuery";
+import { useIsMobile } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { applyImport } from "@/lib/conversations/transfer";
 import { buildExport, parseImport } from "@/lib/storage/io";

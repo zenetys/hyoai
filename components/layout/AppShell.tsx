@@ -14,7 +14,7 @@ import { NoticeBar } from "@/components/layout/NoticeBar";
 import { AppSidebar } from "@/components/layout/sidebar/AppSidebar";
 import { SettingsDialog } from "@/components/settings/SettingsDialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useIsMobile, useOnBreakpointCross } from "@/hooks/useMediaQuery";
+import { useIsMobile, useOnBreakpointCross } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { paneEntries } from "@/lib/chat/broadcast";
 import { ForegroundChatProvider } from "@/lib/chat/context";

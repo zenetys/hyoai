@@ -15,7 +15,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Shortcut } from "@/components/ui/shortcut";
 import { useConversationSearch } from "@/hooks/chat/useConversations";
 import { useProjects } from "@/hooks/chat/useProjects";
-import { useIsCoarsePointer } from "@/hooks/useMediaQuery";
+import { useIsCoarsePointer } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { startNewChatInProject } from "@/lib/chat/panes";
 import { setCommandOpen, setMobileSidebarOpen, uiStore } from "@/lib/stores/ui";

@@ -18,7 +18,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { useLocalizedText } from "@/hooks/useLocalizedText";
+import { useLocalizedText } from "@/hooks/ui/useLocalizedText";
 import { useStore } from "@/hooks/useStore";
 import { mcpStore } from "@/lib/mcp/registry";
 import { modelsStore } from "@/lib/stores/models";

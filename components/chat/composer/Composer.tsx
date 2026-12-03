@@ -22,7 +22,7 @@ import { useAutoDisable, useModelAvailability, useReasonText } from "@/hooks/cha
 import { useChatProject } from "@/hooks/chat/useChatProject";
 import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
 import { useSuggestions } from "@/hooks/chat/useSuggestions";
-import { useRotatingPlaceholder } from "@/hooks/useRotatingPlaceholder";
+import { useRotatingPlaceholder } from "@/hooks/ui/useRotatingPlaceholder";
 import { useStore } from "@/hooks/useStore";
 import { isMixedContent } from "@/lib/api/target";
 import { isEntryInactive } from "@/lib/chat/availability";

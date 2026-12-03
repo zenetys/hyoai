@@ -12,7 +12,7 @@ import { SettingsSearchInput, SettingsSearchResults } from "@/components/setting
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useIsMobile } from "@/hooks/useMediaQuery";
+import { useIsMobile } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { modelsStore, selectConfigHealth } from "@/lib/stores/models";
 import { setSettingsOpen, setSettingsPage, type SettingsPage, uiStore } from "@/lib/stores/ui";

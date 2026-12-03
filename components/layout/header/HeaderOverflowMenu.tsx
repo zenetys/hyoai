@@ -12,9 +12,9 @@ import {
     ResponsiveMenuSeparator,
 } from "@/components/common/ResponsiveMenu";
 import { Button } from "@/components/ui/button";
-import { useIsMobile, useOnBreakpointCross } from "@/hooks/useMediaQuery";
+import { useIsMobile, useOnBreakpointCross } from "@/hooks/ui/useMediaQuery";
+import { useThemeSwitch } from "@/hooks/ui/useThemeSwitch";
 import { useStore } from "@/hooks/useStore";
-import { useThemeSwitch } from "@/hooks/useThemeSwitch";
 import { closeCompare } from "@/lib/chat/panes";
 import { compareStore } from "@/lib/stores/compare";
 import { localeStore, setLocale } from "@/lib/stores/locale";

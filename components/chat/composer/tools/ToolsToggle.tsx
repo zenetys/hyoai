@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { usePendingApproval, useToolsEnabled } from "@/hooks/chat/useActiveChat";
 import { useToolsState } from "@/hooks/settings/useToolsState";
-import { useIsCompact } from "@/hooks/useMediaQuery";
+import { useIsCompact } from "@/hooks/ui/useMediaQuery";
 import { cn } from "@/lib/utils";
 
 /**

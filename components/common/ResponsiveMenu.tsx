@@ -11,7 +11,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useIsCompact } from "@/hooks/useMediaQuery";
+import { useIsCompact } from "@/hooks/ui/useMediaQuery";
 import { cn } from "@/lib/utils";
 
 interface MenuSurface {

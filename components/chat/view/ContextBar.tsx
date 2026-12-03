@@ -7,7 +7,7 @@ import { CompactionControl } from "@/components/chat/composer/context/Compaction
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { Progress } from "@/components/ui/progress";
 import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
-import { useIsCoarsePointer } from "@/hooks/useMediaQuery";
+import { useIsCoarsePointer } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { getPath } from "@/lib/conversations/tree";

@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
 import { Textarea } from "@/components/ui/textarea";
 import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
-import { useIsCoarsePointer, useIsMobile } from "@/hooks/useMediaQuery";
+import { useIsCoarsePointer, useIsMobile } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { resolveModalityGate } from "@/lib/chat/modalities";
 import { settingsStore, updateSettings } from "@/lib/stores/settings";

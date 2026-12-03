@@ -8,7 +8,7 @@ import { ToolPolicySelect } from "@/components/settings/fields/ToolPolicySelect"
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useLocalizedText } from "@/hooks/useLocalizedText";
+import { useLocalizedText } from "@/hooks/ui/useLocalizedText";
 import { useStore } from "@/hooks/useStore";
 import { settingsStore, setToolPolicy } from "@/lib/stores/settings";
 import { policyFor, toolPolicyKey } from "@/lib/tools/catalog";

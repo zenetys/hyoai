@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { SettingRow } from "@/components/settings/fields/SettingRow";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { useIsMobile } from "@/hooks/useMediaQuery";
+import { useIsMobile } from "@/hooks/ui/useMediaQuery";
 
 /**
  * A text setting: a flat row with the input on the right, or under the text for a long value

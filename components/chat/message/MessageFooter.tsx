@@ -6,7 +6,7 @@ import { Fragment, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useLocalizedText } from "@/hooks/useLocalizedText";
+import { useLocalizedText } from "@/hooks/ui/useLocalizedText";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { modelsStore } from "@/lib/stores/models";

@@ -17,7 +17,7 @@ import { SummaryMessage } from "@/components/chat/message/SummaryMessage";
 import { MarkdownRenderer } from "@/components/markdown/MarkdownRenderer";
 import { useMessageNode, useStreamingFor } from "@/hooks/chat/useActiveChat";
 import { useResolvedModel } from "@/hooks/chat/useResolvedModel";
-import { useLongPress } from "@/hooks/useLongPress";
+import { useLongPress } from "@/hooks/ui/useLongPress";
 import { useStore } from "@/hooks/useStore";
 import { useChatInstance } from "@/lib/chat/context";
 import { errorText } from "@/lib/chat/errors";

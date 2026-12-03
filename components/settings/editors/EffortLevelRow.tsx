@@ -20,7 +20,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import type { ReorderHandleProps } from "@/hooks/useReorder";
+import type { ReorderHandleProps } from "@/hooks/ui/useReorder";
 import { checkFragment } from "@/lib/config/fragment";
 import type { LevelDraft, LevelProblems } from "@/lib/config/levels";
 import { cn } from "@/lib/utils";

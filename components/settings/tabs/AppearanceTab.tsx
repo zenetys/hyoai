@@ -12,9 +12,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { useIsCoarsePointer, useIsMobile, useIsNarrow } from "@/hooks/useMediaQuery";
+import { useIsCoarsePointer, useIsMobile, useIsNarrow } from "@/hooks/ui/useMediaQuery";
+import { useThemeSwitch } from "@/hooks/ui/useThemeSwitch";
 import { useStore } from "@/hooks/useStore";
-import { useThemeSwitch } from "@/hooks/useThemeSwitch";
 import { localeStore, setLocale } from "@/lib/stores/locale";
 import { setSkin, settingsStore, updateSettings } from "@/lib/stores/settings";
 import { uiStore } from "@/lib/stores/ui";

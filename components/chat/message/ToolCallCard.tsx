@@ -14,8 +14,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useLeaving } from "@/hooks/useLeaving";
-import { useLocalizedText } from "@/hooks/useLocalizedText";
+import { useLeaving } from "@/hooks/ui/useLeaving";
+import { useLocalizedText } from "@/hooks/ui/useLocalizedText";
 import { hasNoArguments, prettyArguments } from "@/lib/tools/arguments";
 import { formatSeconds } from "@/lib/ui/format";
 import { cn } from "@/lib/utils";

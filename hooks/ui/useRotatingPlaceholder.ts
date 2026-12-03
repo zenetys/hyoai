@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 
-import { useReducedMotion } from "@/hooks/useMediaQuery";
+import { useReducedMotion } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import { placeholdersFor } from "@/lib/config/config";
 import { modelsStore } from "@/lib/stores/models";
