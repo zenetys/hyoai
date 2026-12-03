@@ -1,5 +1,6 @@
 import { errorFromResponse, mapThrownError } from "@/lib/api/error";
 import { buildHeaders, buildUrl } from "@/lib/api/request";
+import { withAddressSpace } from "@/lib/target";
 import { ApiError } from "@/types/api";
 import type {
     DiscoveredModel,
@@ -62,11 +63,14 @@ export async function listModels(
     const url = buildUrl(endpoint, "/v1/models");
     let response: Response;
     try {
-        response = await fetch(url, {
-            method: "GET",
-            headers: buildHeaders(endpoint),
-            signal: withTimeout(signal),
-        });
+        response = await fetch(
+            url,
+            withAddressSpace(url, {
+                method: "GET",
+                headers: buildHeaders(endpoint),
+                signal: withTimeout(signal),
+            }),
+        );
     } catch (err) {
         throw mapThrownError(err, "network", url);
     }
@@ -123,11 +127,14 @@ export async function fetchProps(
     const url = buildUrl(endpoint, "/props");
     let response: Response;
     try {
-        response = await fetch(url, {
-            method: "GET",
-            headers: buildHeaders(endpoint),
-            signal: withTimeout(signal),
-        });
+        response = await fetch(
+            url,
+            withAddressSpace(url, {
+                method: "GET",
+                headers: buildHeaders(endpoint),
+                signal: withTimeout(signal),
+            }),
+        );
     } catch (err) {
         throw mapThrownError(err, "network", url);
     }
@@ -234,11 +241,15 @@ export async function fetchContextWindow(
         const timeout = AbortSignal.timeout(CONTEXT_PROBE_TIMEOUT_MS);
 
         try {
-            const response = await fetch(buildUrl(endpoint, path), {
-                method: "GET",
-                headers: buildHeaders(endpoint),
-                signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-            });
+            const url = buildUrl(endpoint, path);
+            const response = await fetch(
+                url,
+                withAddressSpace(url, {
+                    method: "GET",
+                    headers: buildHeaders(endpoint),
+                    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+                }),
+            );
 
             if (!response.ok) continue;
 
@@ -286,11 +297,15 @@ export function canProbe(endpoint: ModelConfig): boolean {
  */
 export async function probeEndpoint(endpoint: ModelConfig): Promise<ProbeResult> {
     try {
-        const response = await fetch(buildUrl(endpoint, "/v1/models"), {
-            method: "GET",
-            headers: buildHeaders(endpoint),
-            signal: withTimeout(),
-        });
+        const url = buildUrl(endpoint, "/v1/models");
+        const response = await fetch(
+            url,
+            withAddressSpace(url, {
+                method: "GET",
+                headers: buildHeaders(endpoint),
+                signal: withTimeout(),
+            }),
+        );
         void response.body?.cancel();
         if (response.status === 502 || response.status === 503 || response.status === 504) {
             return { up: false, reason: "unreachable" };

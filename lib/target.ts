@@ -50,6 +50,16 @@ function isLoopbackHost(hostname: string): boolean {
 }
 
 /**
+ * Tell whether a host is an IP address, which Chrome places on the local network by itself.
+ *
+ * @param hostname - Host of a URL, with the brackets of an IPv6 address allowed
+ * @returns Whether the host is an IPv4 or IPv6 address
+ */
+function isIpHost(hostname: string): boolean {
+    return hostname.startsWith("[") || /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname);
+}
+
+/**
  * Compare a server address with the page that talks to it.
  *
  * @param url - Resolved address of the server
@@ -85,4 +95,27 @@ export function isMixedContent(
     } catch {
         return false;
     }
+}
+
+/**
+ * Complete the options of a request to a model server, so that Chrome can send it from an https
+ * page to a plain http name on the local network. The mixed content block is checked before the
+ * name resolves, and `targetAddressSpace` tells Chrome beforehand that the server is local: once
+ * the person has given the local network permission, which Chrome 142 and later ask for, the
+ * request goes through. An IP address needs nothing, since Chrome places it by itself, and a
+ * browser that does not know the option ignores it.
+ *
+ * @param url - Resolved address of the request
+ * @param init - Options of the request
+ * @param page - Page that sends it, the current one by default
+ * @returns The options, with the address space when the request needs it
+ */
+export function withAddressSpace(
+    url: string,
+    init: RequestInit,
+    page: URL | null = typeof window === "undefined" ? null : new URL(window.location.href),
+): RequestInit {
+    if (!page || !isMixedContent(url, page)) return init;
+    if (isIpHost(new URL(url, page).hostname)) return init;
+    return { ...init, targetAddressSpace: "local" } as RequestInit;
 }

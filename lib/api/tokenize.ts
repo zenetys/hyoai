@@ -1,4 +1,5 @@
 import { buildHeaders, buildUrl } from "@/lib/api/request";
+import { withAddressSpace } from "@/lib/target";
 import type { ModelConfig } from "@/types/server";
 
 /**
@@ -32,12 +33,16 @@ export async function tokenizeCount(
     const timer = setTimeout(() => controller.abort(), TOKENIZE_TIMEOUT_MS);
     if (signal) signal.addEventListener("abort", () => controller.abort(), { once: true });
     try {
-        const response = await fetch(buildUrl(endpoint, "/tokenize"), {
-            method: "POST",
-            headers: buildHeaders(endpoint),
-            body: JSON.stringify({ content: text, add_special: false }),
-            signal: controller.signal,
-        });
+        const url = buildUrl(endpoint, "/tokenize");
+        const response = await fetch(
+            url,
+            withAddressSpace(url, {
+                method: "POST",
+                headers: buildHeaders(endpoint),
+                body: JSON.stringify({ content: text, add_special: false }),
+                signal: controller.signal,
+            }),
+        );
         if (!response.ok) return null;
         const body = (await response.json()) as { tokens?: unknown; count?: unknown };
         if (typeof body.count === "number") return body.count;

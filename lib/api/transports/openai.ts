@@ -3,6 +3,7 @@ import { buildHeaders, buildUrl, stripUndefined } from "@/lib/api/request";
 import { parseSseStream } from "@/lib/api/sse";
 import { applyThinkingConfig, preservesThinking } from "@/lib/api/thinking";
 import { newCallId } from "@/lib/id";
+import { withAddressSpace } from "@/lib/target";
 import {
     ApiError,
     type ApiStreamChunk,
@@ -279,12 +280,15 @@ export async function* streamOpenAiCompatChat(
     const url = buildUrl(endpoint, "/v1/chat/completions");
     let response: Response;
     try {
-        response = await fetch(url, {
-            method: "POST",
-            headers: buildHeaders(endpoint),
-            body: JSON.stringify(buildChatBody(endpoint, params)),
-            signal,
-        });
+        response = await fetch(
+            url,
+            withAddressSpace(url, {
+                method: "POST",
+                headers: buildHeaders(endpoint),
+                body: JSON.stringify(buildChatBody(endpoint, params)),
+                signal,
+            }),
+        );
     } catch (err) {
         throw mapThrownError(err, "network", url);
     }
