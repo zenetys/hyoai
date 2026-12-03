@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { EffortLevelList } from "@/components/settings/editors/EffortLevelList";
@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import type { Capability, DraftLevel, DraftModel } from "@/lib/draft";
 import { listServerTypes } from "@/lib/plugins/registry";
+import { isMixedContent } from "@/lib/target";
 
 /**
  * Detail of one model entry as flat rows: the enabled switch, identity and endpoint fields, the
@@ -128,7 +129,22 @@ export function ModelEditor({
                 <SettingText
                     id={`${prefix}-base-url`}
                     label={t("baseUrl")}
-                    description={t("baseUrlHint")}
+                    description={
+                        isMixedContent(model.baseUrl) ? (
+                            <>
+                                {t("baseUrlHint")}
+                                <span className="mt-1 flex items-start gap-1.5 text-amber-700 dark:text-amber-400">
+                                    <TriangleAlert
+                                        aria-hidden="true"
+                                        className="mt-px size-3.5 shrink-0"
+                                    />
+                                    {t("baseUrlMixedContent")}
+                                </span>
+                            </>
+                        ) : (
+                            t("baseUrlHint")
+                        )
+                    }
                     placeholder="https://api.mistral.ai/v1"
                     value={model.baseUrl}
                     onChange={(value) => onChange({ baseUrl: value })}

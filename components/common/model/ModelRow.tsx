@@ -9,6 +9,7 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { refreshProps } from "@/lib/stores/models";
 import { openModelInfo } from "@/lib/stores/ui";
+import { isMixedContent } from "@/lib/target";
 import { cn } from "@/lib/utils";
 import type { ModelConfig } from "@/types/server";
 
@@ -36,6 +37,9 @@ export function ModelRow({ entry, modelId, label, isActive, error }: ModelRowPro
     const t = useTranslations("header");
     const { close, isMobile } = useResponsiveMenuSurface();
     const { enableModelInfo, errorShownFor, onSelect, setErrorShownFor } = useModelMenu();
+    const unavailable = isMixedContent(entry.baseUrl)
+        ? t("modelMixedContent")
+        : t("modelUnavailable");
 
     /**
      * Info button next to a model row, opening the model info sheet. On mobile it
@@ -74,7 +78,7 @@ export function ModelRow({ entry, modelId, label, isActive, error }: ModelRowPro
      */
     const errorDetail = (error: string) => (
         <span className="flex flex-col gap-1">
-            <span>{t("modelUnavailable")}</span>
+            <span>{unavailable}</span>
             {error && <span className="break-words opacity-70">{error}</span>}
         </span>
     );
@@ -98,7 +102,7 @@ export function ModelRow({ entry, modelId, label, isActive, error }: ModelRowPro
                     {error !== undefined && (
                         <button
                             type="button"
-                            aria-label={t("modelUnavailable")}
+                            aria-label={unavailable}
                             aria-expanded={shown}
                             className="shrink-0 rounded p-0.5 text-destructive"
                             onClick={(event) => {
@@ -140,7 +144,7 @@ export function ModelRow({ entry, modelId, label, isActive, error }: ModelRowPro
                     <TooltipTrigger asChild>
                         <span
                             role="img"
-                            aria-label={t("modelUnavailable")}
+                            aria-label={unavailable}
                             className="flex shrink-0 items-center text-destructive [&_svg]:text-destructive!"
                             onClick={(event) => {
                                 event.preventDefault();

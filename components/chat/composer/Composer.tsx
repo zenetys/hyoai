@@ -31,6 +31,7 @@ import { projectInstructions } from "@/lib/projects";
 import { settingsStore } from "@/lib/stores/settings";
 import { setSystemPromptOpen, uiStore } from "@/lib/stores/ui";
 import { suggestionsPlacement } from "@/lib/suggestions";
+import { isMixedContent } from "@/lib/target";
 import { cn } from "@/lib/utils";
 import { CHAT_WIDTH_CLASS } from "@/types/settings";
 
@@ -100,7 +101,9 @@ export function Composer({
         ? t("disabledNoModel")
         : !hasModel
           ? resolveFailed
-              ? th("modelUnavailable")
+              ? isMixedContent(entry.baseUrl)
+                  ? th("modelMixedContent")
+                  : th("modelUnavailable")
               : tc("loading")
           : blocked
             ? reasonText(blocked)
