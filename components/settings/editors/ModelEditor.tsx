@@ -16,9 +16,9 @@ import { SettingText } from "@/components/settings/fields/SettingText";
 import { SettingToggle } from "@/components/settings/fields/SettingToggle";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { isMixedContent } from "@/lib/api/target";
 import type { Capability, DraftLevel, DraftModel } from "@/lib/config/draft";
 import { listServerTypes } from "@/lib/plugins/registry";
-import { isMixedContent } from "@/lib/target";
 
 /**
  * Detail of one model entry as flat rows: the enabled switch, identity and endpoint fields, the

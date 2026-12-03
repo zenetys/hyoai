@@ -7,9 +7,9 @@ import { useModelMenu } from "@/components/common/model/ModelMenuContext";
 import { useResponsiveMenuSurface } from "@/components/common/ResponsiveMenu";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { isMixedContent } from "@/lib/api/target";
 import { refreshProps } from "@/lib/stores/models";
 import { openModelInfo } from "@/lib/stores/ui";
-import { isMixedContent } from "@/lib/target";
 import { cn } from "@/lib/utils";
 import type { ModelConfig } from "@/types/server";
 

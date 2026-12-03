@@ -1,4 +1,4 @@
-import { isMixedContent } from "@/lib/target";
+import { isMixedContent } from "@/lib/api/target";
 import { ApiError, type ApiErrorKind } from "@/types/api";
 
 /**

@@ -3,7 +3,7 @@ import { SseError } from "@modelcontextprotocol/sdk/client/sse.js";
 import { StreamableHTTPError } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 
-import { describeTarget, type RequestTarget } from "@/lib/target";
+import { describeTarget, type RequestTarget } from "@/lib/api/target";
 import type { McpErrorInfo } from "@/types/mcp";
 
 // The target of an MCP request, shared with the model requests.

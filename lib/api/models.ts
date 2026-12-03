@@ -1,6 +1,6 @@
 import { errorFromResponse, mapThrownError } from "@/lib/api/error";
 import { buildHeaders, buildUrl } from "@/lib/api/request";
-import { withAddressSpace } from "@/lib/target";
+import { withAddressSpace } from "@/lib/api/target";
 import { ApiError } from "@/types/api";
 import type {
     DiscoveredModel,

@@ -1,9 +1,9 @@
 import { errorFromResponse, mapThrownError } from "@/lib/api/error";
 import { buildHeaders, buildUrl, stripUndefined } from "@/lib/api/request";
 import { parseSseStream } from "@/lib/api/sse";
+import { withAddressSpace } from "@/lib/api/target";
 import { applyThinkingConfig, preservesThinking } from "@/lib/api/thinking";
 import { newCallId } from "@/lib/id";
-import { withAddressSpace } from "@/lib/target";
 import {
     ApiError,
     type ApiStreamChunk,

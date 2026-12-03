@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { describeTarget, isMixedContent, withAddressSpace } from "@/lib/target";
+import { describeTarget, isMixedContent, withAddressSpace } from "@/lib/api/target";
 
 describe("describeTarget", () => {
     const page = new URL("https://chat.example.com/app");

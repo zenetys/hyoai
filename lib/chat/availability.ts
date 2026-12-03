@@ -1,3 +1,4 @@
+import { isMixedContent } from "@/lib/api/target";
 import type { ChatModelSelection } from "@/lib/chat/model";
 import type { PaneDescriptor } from "@/lib/stores/compare";
 import { type EntryHealth, selectEntryHealth } from "@/lib/stores/health";
@@ -6,7 +7,6 @@ import {
     resolveUpstreamModelFor,
     resolveUsableEntry,
 } from "@/lib/stores/models";
-import { isMixedContent } from "@/lib/target";
 import type { ConfigStatus, ModelConfig, ModelListState } from "@/types/server";
 import type { BroadcastTarget } from "@/types/storage";
 

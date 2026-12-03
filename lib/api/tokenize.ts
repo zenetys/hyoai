@@ -1,5 +1,5 @@
 import { buildHeaders, buildUrl } from "@/lib/api/request";
-import { withAddressSpace } from "@/lib/target";
+import { withAddressSpace } from "@/lib/api/target";
 import type { ModelConfig } from "@/types/server";
 
 /**
