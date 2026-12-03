@@ -7,6 +7,7 @@
         "prebuild": "node scripts/changelog.mjs --from CHANGELOG.md",
         "build": "next build",
         "start": "npx serve out -p 4118",
+        "proxy": "node scripts/proxy.mjs",
         "predev": "node scripts/changelog.mjs --from CHANGELOG.md",
         "dev": "next dev -H 127.0.0.1 -p 4117",
         "precheck": "node scripts/changelog.mjs --from CHANGELOG.md",
