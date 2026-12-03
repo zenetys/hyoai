@@ -198,18 +198,40 @@ settings (see [Adding or editing a model in the app](#adding-or-editing-a-model-
 ## A plain http server behind an https page
 
 A page served over **https** cannot freely call an `http://` address: the browser blocks the
-request as mixed content before it leaves, so CORS flags on the server change nothing. The loopback
-(`http://127.0.0.1`, `http://localhost`) is allowed in Chrome and Firefox, so the local entries
-above work from a hosted app. A model on another machine of your network, such as
-`http://192.168.1.50:8080`, stays blocked in Firefox and Safari. Chrome 142 and later let it
-through once you accept the local network permission, and then only CORS is left to fix on the
-server (a hostname such as `http://llm.lan` is still blocked).
+request as mixed content before it leaves, so CORS flags on the server change nothing at that stage.
+What happens next depends on where the server is.
 
-The app recognises this case. The unavailable banner, the model menu and the composer say the
-model's address is http on an https page, the chat shows the same when a request fails, and the
-**Base URL** field of the model warns as soon as it holds an http address on an https page (the
-loopback excepted). The warning does not prevent saving: you may have allowed insecure content for
-the site, or open the app over http.
+| Server address                                     | From an https page                                                                                        |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `http://127.0.0.1`, `http://localhost`             | Allowed in Chrome and Firefox. Chrome 142 and later ask for the local network permission once.            |
+| `http://192.168.1.50:8080` (an IP of your network) | Chrome 142 and later: allowed after the local network permission. Firefox and Safari: blocked.            |
+| `http://llm.lan:8080` (a name on your network)     | Chrome 142 and later: allowed after the permission, the app sends the hint Chrome needs. Others: blocked. |
+| `http://203.0.113.10:8080` (a public http server)  | Blocked in every browser. Put it behind https, or use the proxy below.                                    |
+
+In every allowed case the server still has to accept the page: CORS applies as for any other model.
+
+### A concrete case: Ollama on your own machine
+
+You use the hosted app at `https://hyoai.example.com` and Ollama runs on your computer. Start Ollama
+with the origin of the page allowed, and nothing else:
+
+```bash
+OLLAMA_ORIGINS=https://hyoai.example.com ollama serve
+```
+
+Then add the model with `http://127.0.0.1:11434/v1` as its **Base URL**. On the first request Chrome
+asks whether the site may access devices on your local network: accept it. No proxy and no
+certificate are needed. If Ollama runs on another computer of your network, use its address instead
+(`http://192.168.1.50:11434/v1` or `http://ollama.lan:11434/v1`) and start it with
+`OLLAMA_HOST=0.0.0.0` so that it listens beyond its own machine.
+
+### In the app
+
+The app recognises the case. The unavailable banner, the model menu and the composer say the model's
+address is http on an https page, with a link to this section, the chat shows the same when a
+request fails, and the **Base URL** field of the model warns as soon as it holds an http address on
+an https page (the loopback excepted). The warning does not prevent saving: you may have allowed
+insecure content for the site, or open the app over http.
 
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/dark/mixed-content.png">
@@ -218,11 +240,19 @@ the site, or open the app over http.
 
 ### The local proxy
 
-`scripts/proxy.mjs` is a small forwarding proxy with no dependency, for Node 20 or later. Run it on
-the machine where the browser runs:
+When the browser refuses (Firefox, Safari, an older Chrome) or the permission is not an option, run
+`scripts/proxy.mjs`: a small forwarding proxy with no dependency, for Node 20 or later. It runs on
+the machine where the browser runs. From a copy of the repository:
 
 ```bash
 npm run proxy -- --target http://192.168.1.50:8080 --origin https://hyoai.example.com
+```
+
+Without the repository, download the file and run it:
+
+```bash
+curl -O https://raw.githubusercontent.com/zenetys/hyoai/master/scripts/proxy.mjs
+node proxy.mjs --target http://192.168.1.50:8080 --origin https://hyoai.example.com
 ```
 
 | Option     | What it does                                                                                                |
@@ -266,7 +296,8 @@ still block the loopback from an https page.
 
 - **Serve the model over https**: a reverse proxy with a certificate the browser trusts, or a
   tunnel such as `tailscale serve`, with the CORS headers of [CORS](../README.md#cors). It suits a
-  model shared by several people, which the proxy above does not.
+  model shared by several people, which the proxy above does not, and it is the only way for a
+  public server.
 - **Serve the app and the model from one origin**, with a relative `baseUrl`: see
   [OpenAI](#openai).
 - **Open the app over http** (`npm run start`, or a static host on your network). This is not mixed

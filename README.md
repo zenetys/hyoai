@@ -446,40 +446,37 @@ then stay on the same origin and no CORS configuration is needed. A `./llm`
 
 A page served over **https** cannot freely call an `http://` address: the browser blocks the request
 as mixed content before it leaves, whatever the CORS headers say, and the failure looks like any
-other network error. The loopback (`http://127.0.0.1`, `http://localhost`) is the exception in Chrome
-and Firefox. A LAN address such as `http://192.168.1.50:8080` stays blocked in Firefox and Safari; in
-Chrome 142 and later it goes through once you accept the local network permission, and the server
-must then allow CORS. The app flags the case: the unavailable banner, the model menu, the composer
-and the chat name the http address, and the Base URL field of a model warns before the first
-request.
+other network error. The app flags the case: the unavailable banner, the model menu, the composer
+and the chat name the http address and link to the guide, and the Base URL field of a model warns
+before the first request.
 
-Ways out, from the simplest to the most robust:
+Where the server is decides what works:
 
-- **Run the local proxy.** `scripts/proxy.mjs` listens on the loopback, forwards every request to
-  the server and adds the CORS headers, streaming the answer as it comes. It has no dependency, only
-  Node 20 or later:
+- **Your own machine or your network**, with the CORS origin allowed on the server (see above).
+  `http://127.0.0.1` works in Chrome and Firefox. In Chrome 142 and later, an IP (`http://192.168.1.50:8080`)
+  or a name (`http://llm.lan:8080`) of your network works too, once you accept the local network
+  permission Chrome asks for. Ollama, for instance, only needs
+  `OLLAMA_ORIGINS=https://hyoai.example.com` and `http://127.0.0.1:11434/v1` as the Base URL.
+- **Firefox, Safari, or no permission**: run the local proxy. `scripts/proxy.mjs` listens on the
+  loopback, forwards every request to the server and adds the CORS headers, streaming the answer as
+  it comes. It has no dependency, only Node 20 or later:
 
     ```bash
     npm run proxy -- --target http://192.168.1.50:8080 --origin https://hyoai.example.com
     ```
 
-    Then use `http://127.0.0.1:8787/v1` as the `baseUrl` of the model. `--origin` is the origin of
-    the page and can be repeated; without it any page of the browser can use the proxy, and it says
-    so at start. `--port` and `--host` change where it listens. It runs on the machine of the person
-    who uses the browser, and one instance serves one server.
+    Without the repository: `curl -O https://raw.githubusercontent.com/zenetys/hyoai/master/scripts/proxy.mjs`
+    then `node proxy.mjs --target ...`. Use `http://127.0.0.1:8787/v1` as the `baseUrl` of the
+    model. `--origin` is the origin of the page and can be repeated; without it any page of the
+    browser can use the proxy, and it says so at start.
 
-- **Put the server behind https**: a reverse proxy with a certificate the browser trusts, or a
-  tunnel such as `tailscale serve`, with the CORS headers above.
-- **Serve the app and the server from one origin** behind a reverse proxy (a relative `baseUrl`,
-  see above): no mixed content and no CORS.
-- **Serve the app itself over http** (`npm run start`, or any static host on your network): a
-  plain http page calling a plain http server is not mixed content, but CORS still applies, the page
-  is no longer a secure context (the copy buttons stop working) and Chrome denies its access to the
-  local network. Prefer one of the options above.
+- **A public http server**: no browser allows it. Put it behind https (a reverse proxy with a
+  certificate, or a tunnel such as `tailscale serve`).
+- **Same origin**: serve the app and the server behind one reverse proxy (a relative `baseUrl`, see
+  above): no mixed content and no CORS.
 
-Chrome 142 and later ask once, per site, for the permission to reach the local network, including
-the loopback: accept it. Safari may still block the loopback from an https page; use https on the
-server there.
+The [models guide](docs/models.md#a-plain-http-server-behind-an-https-page) has the full table, the
+Ollama example step by step and the options of the proxy.
 
 ## Related projects
 
