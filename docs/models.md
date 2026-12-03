@@ -16,6 +16,8 @@ This page walks through, in order:
 
 - [Local models](#local-models): Ollama, llama.cpp and vLLM.
 - [Remote models](#remote-models): OpenRouter, OpenAI through a proxy and Anthropic.
+- [A plain http server behind an https page](#a-plain-http-server-behind-an-https-page): the local
+  proxy and the other ways out.
 - [Choosing the server type](#choosing-the-server-type).
 - [The `config.json` reference](#the-configjson-reference): every key, base URLs, model lists and
   probing, entries that cannot be used.
@@ -28,8 +30,10 @@ This page walks through, in order:
 ## Local models
 
 Run a model on your own hardware. The browser talks directly to the server, so the server must allow
-the origin the app is served from (CORS). The examples below use the dev server,
-`http://127.0.0.1:4117`; the [CORS](../README.md#cors) section of the README lists the per-backend
+the origin the app is served from (CORS), and a hosted app on https cannot call an http server of
+your network (see
+[A plain http server behind an https page](#a-plain-http-server-behind-an-https-page)). The examples
+below use the dev server, `http://127.0.0.1:4117`; the [CORS](../README.md#cors) section of the README lists the per-backend
 origin flags and a CORS-free alternative with a reverse proxy.
 
 The entries below go in `public/config.json`. To get started, copy `public/config.example.json` to
@@ -190,6 +194,86 @@ matches the server behind the proxy (`openai` for the OpenAI API).
 
 The same header can be typed in the app, in the **Headers (JSON)** field of the entry's advanced
 settings (see [Adding or editing a model in the app](#adding-or-editing-a-model-in-the-app)).
+
+## A plain http server behind an https page
+
+A page served over **https** cannot freely call an `http://` address: the browser blocks the
+request as mixed content before it leaves, so CORS flags on the server change nothing. The loopback
+(`http://127.0.0.1`, `http://localhost`) is allowed in Chrome and Firefox, so the local entries
+above work from a hosted app. A model on another machine of your network, such as
+`http://192.168.1.50:8080`, stays blocked in Firefox and Safari. Chrome 142 and later let it
+through once you accept the local network permission, and then only CORS is left to fix on the
+server (a hostname such as `http://llm.lan` is still blocked).
+
+The app recognises this case. The unavailable banner, the model menu and the composer say the
+model's address is http on an https page, the chat shows the same when a request fails, and the
+**Base URL** field of the model warns as soon as it holds an http address on an https page (the
+loopback excepted). The warning does not prevent saving: you may have allowed insecure content for
+the site, or open the app over http.
+
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/dark/mixed-content.png">
+    <img alt="The Base URL field of a model in Settings holding http://192.168.1.20:8080, with an amber warning above it: This page is served over https, the browser may block a plain http address, use https or the local proxy shipped with HYOAI" src="images/light/mixed-content.png" width="632">
+</picture>
+
+### The local proxy
+
+`scripts/proxy.mjs` is a small forwarding proxy with no dependency, for Node 20 or later. Run it on
+the machine where the browser runs:
+
+```bash
+npm run proxy -- --target http://192.168.1.50:8080 --origin https://hyoai.example.com
+```
+
+| Option     | What it does                                                                                                |
+| ---------- | ----------------------------------------------------------------------------------------------------------- |
+| `--target` | Base address of the server, required. It may carry a path prefix.                                           |
+| `--port`   | Port to listen on. Default `8787`.                                                                          |
+| `--host`   | Address to listen on. Default `127.0.0.1`: leave it, since the loopback is what a browser lets through.     |
+| `--origin` | Origin of the page whose script may read the answers, repeatable. Without it every page may, with a notice. |
+
+Then point the model at the proxy:
+
+```json
+{
+    "id": "lan",
+    "name": "LAN model (through the proxy)",
+    "baseUrl": "http://127.0.0.1:8787/v1",
+    "type": "openai",
+    "streaming": true
+}
+```
+
+What it does:
+
+- It answers the CORS preflight itself, with the headers the page asks for, and adds
+  `Access-Control-Allow-Origin` to every answer for an allowed origin, errors included.
+- It forwards the method, the path, the body and the headers, the `Authorization` key too (`Host`
+  becomes the one of the server). It removes `Origin` and `Referer`, so a server that restricts
+  origins (`OLLAMA_ORIGINS`, `--http-cors-origin`) needs no setting for it.
+- It passes the answer on chunk by chunk, so the stream shows as it is written, and it closes its
+  connection to the server when you stop the generation in the app, so a server that notices the
+  disconnect stops generating.
+- It answers `502` with a JSON message when it cannot reach the server.
+
+What it does not do: it has no TLS, no authentication, no WebSocket and follows one server per
+instance. Anyone who can reach its port can use the model, which is why it listens on the loopback
+by default and why `--origin` should name your page. Chrome 142 and later ask once for the
+permission to reach the local network, including the loopback: accept it for the site. Safari may
+still block the loopback from an https page.
+
+### Other ways
+
+- **Serve the model over https**: a reverse proxy with a certificate the browser trusts, or a
+  tunnel such as `tailscale serve`, with the CORS headers of [CORS](../README.md#cors). It suits a
+  model shared by several people, which the proxy above does not.
+- **Serve the app and the model from one origin**, with a relative `baseUrl`: see
+  [OpenAI](#openai).
+- **Open the app over http** (`npm run start`, or a static host on your network). This is not mixed
+  content, but CORS still applies, the page is no longer a secure context (the copy buttons stop
+  working), and Chrome denies a public http page its access to the local network.
+- **Allow insecure content for the site** in the browser (the lock icon, Site settings in Chrome;
+  the shield in Firefox). It is a manual setting per person and browser.
 
 ## Choosing the server type
 

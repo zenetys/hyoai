@@ -442,6 +442,45 @@ exposes the inference endpoint, and use a relative `baseUrl` (`/llm`). Requests
 then stay on the same origin and no CORS configuration is needed. A `./llm`
 `baseUrl` resolves against the page directory (useful under a sub-path).
 
+### A plain http server behind an https page
+
+A page served over **https** cannot freely call an `http://` address: the browser blocks the request
+as mixed content before it leaves, whatever the CORS headers say, and the failure looks like any
+other network error. The loopback (`http://127.0.0.1`, `http://localhost`) is the exception in Chrome
+and Firefox. A LAN address such as `http://192.168.1.50:8080` stays blocked in Firefox and Safari; in
+Chrome 142 and later it goes through once you accept the local network permission, and the server
+must then allow CORS. The app flags the case: the unavailable banner, the model menu, the composer
+and the chat name the http address, and the Base URL field of a model warns before the first
+request.
+
+Ways out, from the simplest to the most robust:
+
+- **Run the local proxy.** `scripts/proxy.mjs` listens on the loopback, forwards every request to
+  the server and adds the CORS headers, streaming the answer as it comes. It has no dependency, only
+  Node 20 or later:
+
+    ```bash
+    npm run proxy -- --target http://192.168.1.50:8080 --origin https://hyoai.example.com
+    ```
+
+    Then use `http://127.0.0.1:8787/v1` as the `baseUrl` of the model. `--origin` is the origin of
+    the page and can be repeated; without it any page of the browser can use the proxy, and it says
+    so at start. `--port` and `--host` change where it listens. It runs on the machine of the person
+    who uses the browser, and one instance serves one server.
+
+- **Put the server behind https**: a reverse proxy with a certificate the browser trusts, or a
+  tunnel such as `tailscale serve`, with the CORS headers above.
+- **Serve the app and the server from one origin** behind a reverse proxy (a relative `baseUrl`,
+  see above): no mixed content and no CORS.
+- **Serve the app itself over http** (`npm run start`, or any static host on your network): a
+  plain http page calling a plain http server is not mixed content, but CORS still applies, the page
+  is no longer a secure context (the copy buttons stop working) and Chrome denies its access to the
+  local network. Prefer one of the options above.
+
+Chrome 142 and later ask once, per site, for the permission to reach the local network, including
+the loopback: accept it. Safari may still block the loopback from an https page; use https on the
+server there.
+
 ## Related projects
 
 HYOAI's niche is the **pure-client, static** end of the spectrum: no backend, no
@@ -492,7 +531,8 @@ messages/       next-intl catalogs fr.json / en.json
 plugins/        build-time plugins (git-ignored, see plugins/README.md)
 docs/           guides (models, tools, MCP, compare, features, embed) and images/ (their screenshots)
 data/           changelog.json, written from CHANGELOG.md for the Changelog page (git-ignored)
-scripts/        changelog.mjs, which writes CHANGELOG.md from the release notes, and data/changelog.json from it
+scripts/        changelog.mjs, which writes CHANGELOG.md from the release notes, and data/changelog.json from it;
+                proxy.mjs, a local proxy for an http server behind an https page
 public/         config.example.json (sample) and config.json (your models, git-ignored)
 types/          shared types (chat, server, settings, api, storage, tools, mcp, plugin)
 ```
