@@ -6,6 +6,7 @@ import {
     resolveUpstreamModelFor,
     resolveUsableEntry,
 } from "@/lib/stores/models";
+import { isMixedContent } from "@/lib/target";
 import type { ConfigStatus, ModelConfig, ModelListState } from "@/types/server";
 import type { BroadcastTarget } from "@/types/storage";
 
@@ -37,6 +38,23 @@ export type PaneAvailability =
           checking: boolean;
           entry: ModelConfig | null;
       };
+
+/**
+ * Whether a model cannot be reached because its address is plain http on an https page, which
+ * the browser may block.
+ *
+ * @param availability - Unavailable result
+ * @returns Whether the server is unreachable at an address of that kind
+ */
+export function isMixedContentReason(
+    availability: Extract<PaneAvailability, { state: "unavailable" }>,
+): boolean {
+    return (
+        availability.reason === "unreachable" &&
+        availability.entry !== null &&
+        isMixedContent(availability.entry.baseUrl)
+    );
+}
 
 /**
  * The slice of the models store that decides availability.
