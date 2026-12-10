@@ -33,8 +33,9 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
  * screen, so the on-screen keyboard does not cover its bottom. The remaining props go to the
  * Dialog root.
  *
- * @param title - Accessible title of the dialog, hidden from sight
- * @param description - Accessible description of the dialog, hidden from sight
+ * @param title - Accessible title of the dialog, hidden from sight unless showHeader
+ * @param description - Accessible description of the dialog, hidden from sight unless showHeader
+ * @param showHeader - Show the title and the description above the search field
  * @param children - Content of the Command: the input, the list and its groups
  * @param className - Extra classes of the dialog content
  * @param showCloseButton - Show the close button of the dialog, false by default
@@ -49,6 +50,7 @@ function CommandDialog({
     description = "Search for a command to run...",
     children,
     className,
+    showHeader = false,
     showCloseButton = false,
     shouldFilter,
     filter,
@@ -59,6 +61,7 @@ function CommandDialog({
     title?: string;
     description?: string;
     className?: string;
+    showHeader?: boolean;
     showCloseButton?: boolean;
     shouldFilter?: boolean;
     filter?: React.ComponentProps<typeof CommandPrimitive>["filter"];
@@ -70,6 +73,14 @@ function CommandDialog({
 }) {
     const area = useVisualViewport();
     const followed = props.open && area;
+    const header = (
+        <DialogHeader
+            className={showHeader ? "px-3 pt-3 pb-2 max-md:pt-4 max-md:pb-2.5" : "sr-only"}
+        >
+            <DialogTitle>{title}</DialogTitle>
+            <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+    );
     return (
         <Dialog {...props}>
             <DialogContent
@@ -90,11 +101,9 @@ function CommandDialog({
                 showCloseButton={showCloseButton}
                 scrollable={false}
             >
-                <DialogHeader className="sr-only">
-                    <DialogTitle>{title}</DialogTitle>
-                    <DialogDescription>{description}</DialogDescription>
-                </DialogHeader>
+                {!showHeader && header}
                 <Command {...commandProps} shouldFilter={shouldFilter} filter={filter}>
+                    {showHeader && header}
                     {children}
                 </Command>
             </DialogContent>
