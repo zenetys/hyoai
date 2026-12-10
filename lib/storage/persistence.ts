@@ -16,6 +16,7 @@ const QUOTA_BYTES = 5 * 1024 * 1024;
 interface PendingWrite {
     produce: () => string | null;
     codec: Codec;
+    onWritten?: () => void;
     debounceTimer: ReturnType<typeof setTimeout> | null;
     maxWaitTimer: ReturnType<typeof setTimeout> | null;
 }
@@ -109,13 +110,20 @@ function cancelPending(key: string): void {
  * @param key - Storage key to write
  * @param produce - Called at flush time to build the value; null cancels
  * @param codec - Codec applied to the produced value before storing
+ * @param onWritten - Called once the value has reached storage; the latest schedule's wins
  */
-function schedule(key: string, produce: () => string | null, codec: Codec): void {
+function schedule(
+    key: string,
+    produce: () => string | null,
+    codec: Codec,
+    onWritten?: () => void,
+): void {
     if (!isPersistenceAllowed(key)) return;
     const existing = pendingWrites.get(key);
     if (existing) {
         existing.produce = produce;
         existing.codec = codec;
+        existing.onWritten = onWritten;
         if (existing.debounceTimer !== null) {
             clearTimeout(existing.debounceTimer);
         }
@@ -128,6 +136,7 @@ function schedule(key: string, produce: () => string | null, codec: Codec): void
     pendingWrites.set(key, {
         produce,
         codec,
+        onWritten,
         debounceTimer: setTimeout(() => safeFlush(key), DEBOUNCE_MS),
         maxWaitTimer: setTimeout(() => safeFlush(key), MAX_WAIT_MS),
     });
@@ -164,6 +173,7 @@ export async function flushKey(key: string): Promise<void> {
     }
     try {
         await localStorageAdapter.set(key, entry.codec.encode(value));
+        entry.onWritten?.();
     } catch (error) {
         if (error instanceof StorageQuotaError) {
             if (!pendingWrites.has(key)) {
@@ -266,11 +276,13 @@ export async function loadJson<T>(key: string, codec: Codec = identityCodec): Pr
  * @param key - Storage key to write
  * @param produce - Called at flush time to build the value; null cancels
  * @param codec - Codec applied before storing, identity by default
+ * @param onWritten - Called once the value has reached storage, never after a failed write
  */
 export function scheduleJson(
     key: string,
     produce: () => unknown | null,
     codec: Codec = identityCodec,
+    onWritten?: () => void,
 ): void {
     schedule(
         key,
@@ -279,6 +291,7 @@ export function scheduleJson(
             return value === null ? null : JSON.stringify(value);
         },
         codec,
+        onWritten,
     );
 }
 
