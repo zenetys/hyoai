@@ -4,6 +4,7 @@ import {
     createProjectAndMove,
     deleteConversationsById,
     deleteProjectById,
+    moveConversationsToProject,
     moveConversationToProject,
 } from "../actions";
 import { conversationsStore, getMeta, upsertMeta } from "../stores/conversations";
@@ -123,6 +124,34 @@ describe("conversation and project actions", () => {
             moveConversationToProject("draft", project.id);
 
             expect(ids()).toEqual([]);
+        });
+    });
+
+    describe("moveConversationsToProject", () => {
+        it("moves the indexed conversations into a known project", () => {
+            const project = newProject("A");
+            upsertMeta(meta("a"));
+            upsertMeta(meta("b", "other"));
+
+            expect(moveConversationsToProject(["a", "b", "draft"], project.id)).toBe(2);
+
+            expect(getMeta("a")?.projectId).toBe(project.id);
+            expect(getMeta("b")?.projectId).toBe(project.id);
+            expect(ids()).toEqual(["a", "b"]);
+        });
+
+        it("moves nothing into an unknown project", () => {
+            upsertMeta(meta("a"));
+
+            expect(moveConversationsToProject(["a"], "gone")).toBe(0);
+
+            expect(getMeta("a")?.projectId).toBeUndefined();
+        });
+
+        it("does nothing without conversations", () => {
+            const project = newProject("A");
+
+            expect(moveConversationsToProject([], project.id)).toBe(0);
         });
     });
 

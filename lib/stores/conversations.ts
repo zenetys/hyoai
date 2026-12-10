@@ -198,6 +198,29 @@ export function detachProject(projectId: string): void {
 }
 
 /**
+ * Put several conversations into a project with a single write. The pin and the modification
+ * date stay; ids missing from the index and conversations already in the project are skipped.
+ *
+ * @param ids - Conversation ids
+ * @param projectId - Target project
+ * @returns How many conversations changed project
+ */
+export function assignProject(ids: string[], projectId: string): number {
+    const wanted = new Set(ids);
+    let moved = 0;
+    const index = conversationsStore.getState().index.map((entry) => {
+        if (!wanted.has(entry.id) || entry.projectId === projectId) return entry;
+        moved++;
+        recordPatch(entry.id, { projectId });
+        return { ...entry, projectId };
+    });
+    if (moved === 0) return 0;
+    conversationsStore.setState({ index });
+    persistIndex();
+    return moved;
+}
+
+/**
  * Read a meta from the index.
  *
  * @param id - Conversation id

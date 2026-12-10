@@ -15,6 +15,7 @@ import { peekPaneInstance } from "@/lib/chat/slots";
 import { deleteConversation as deleteConversationPayload } from "@/lib/storage/persistence";
 import { compareStore } from "@/lib/stores/compare";
 import {
+    assignProject,
     conversationsStore,
     detachProject,
     getMeta,
@@ -147,6 +148,19 @@ export function moveConversationToProject(id: string, projectId: string | null):
     }
     if (!getProject(projectId)) return;
     patchMeta(id, { projectId });
+}
+
+/**
+ * Move several conversations into a project with one write, keeping their pin and their
+ * modification date. Ids no longer in the index are skipped.
+ *
+ * @param ids - Conversation ids
+ * @param projectId - Target project
+ * @returns How many conversations moved; 0 when the project is gone
+ */
+export function moveConversationsToProject(ids: string[], projectId: string): number {
+    if (ids.length === 0 || !getProject(projectId)) return 0;
+    return assignProject(ids, projectId);
 }
 
 /**

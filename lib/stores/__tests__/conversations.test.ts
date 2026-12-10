@@ -4,6 +4,7 @@ import { StorageQuotaError } from "../../storage/adapter";
 import { localStorageAdapter } from "../../storage/local";
 import { flushKey, hasPendingWrite, loadJson } from "../../storage/persistence";
 import {
+    assignProject,
     conversationsStore,
     detachProject,
     hydrateConversations,
@@ -54,6 +55,31 @@ describe("conversations store", () => {
         const index = conversationsStore.getState().index;
         expect(index.map((entry) => entry.projectId)).toEqual([undefined, "q", undefined]);
         expect(JSON.stringify(index[0])).not.toContain("projectId");
+    });
+
+    it("puts several conversations into a project and counts those that moved", () => {
+        upsertMeta({ ...meta("a"), pinned: true, lastModified: 7 });
+        upsertMeta(meta("b", "q"));
+        upsertMeta(meta("c", "p"));
+        upsertMeta(meta("d"));
+
+        const moved = assignProject(["a", "b", "c", "missing"], "p");
+
+        expect(moved).toBe(2);
+        const index = conversationsStore.getState().index;
+        expect(index.map((entry) => entry.projectId)).toEqual(["p", "p", "p", undefined]);
+        expect(index[0]).toMatchObject({ pinned: true, lastModified: 7 });
+    });
+
+    it("writes nothing when no conversation changes project", async () => {
+        upsertMeta(meta("a", "p"));
+        await flushKey("lc:convs");
+        const before = conversationsStore.getState().index;
+
+        expect(assignProject(["a", "missing"], "p")).toBe(0);
+
+        expect(conversationsStore.getState().index).toBe(before);
+        expect(hasPendingWrite("lc:convs")).toBe(false);
     });
 });
 
@@ -144,6 +170,16 @@ describe("hydrateConversations", () => {
         await hydrateConversations();
 
         expect(shown()).toEqual(["a:-", "n:-", "c:-"]);
+    });
+
+    it("keeps conversations put into a project here", async () => {
+        conversationsStore.setState({ index: [meta("a"), meta("b")], hydrated: true });
+        assignProject(["a", "b"], "p");
+        stored([meta("a"), meta("b"), meta("n")]);
+
+        await hydrateConversations();
+
+        expect(shown()).toEqual(["a:p", "b:p", "n:-"]);
     });
 
     it("keeps a project detached here", async () => {
