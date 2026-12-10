@@ -43,6 +43,7 @@ import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useActiveConversationId } from "@/hooks/chat/useConversations";
 import { useProjects } from "@/hooks/chat/useProjects";
+import { useConversationDragContext } from "@/hooks/ui/useConversationDrag";
 import { useLongPress } from "@/hooks/ui/useLongPress";
 import { useIsCoarsePointer, useIsCompact, useIsMobile } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
@@ -78,6 +79,9 @@ import type { Project } from "@/types/projects";
  * confirmation dialog. The finished mark pops in only on the render where the row finishes:
  * playing the animation from the class alone would restart it whenever React moves the row, for
  * instance when another row finishes and the list is reordered.
+ * In the grouped list of a wide window, pressing the title with the mouse and moving starts a
+ * drag onto a project: the row fades while it is dragged, no hover card opens meanwhile, and
+ * the row where the conversation lands is tinted for a moment.
  *
  * @param meta - Conversation metadata from the index
  * @param project - Project whose name follows the title, for the lists that mix projects
@@ -123,6 +127,8 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
         setMenuOpen(open);
     };
     const longPress = useLongPress({ onLongPress: () => changeMenu(true), contextMenu: true });
+    const drag = useConversationDragContext();
+    const dragging = Boolean(drag?.draggingId);
     const active = compare.enabled ? compare.inPane : activeId === meta.id;
     const dateFormat = useMemo(
         () => new Intl.DateTimeFormat(locale, { dateStyle: "medium" }),
@@ -197,6 +203,10 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
                 handleOpen();
             }}
             {...longPress.handlers}
+            onPointerDown={(event) => {
+                longPress.handlers.onPointerDown(event);
+                if (!menuOpen) drag?.begin(meta, event);
+            }}
         >
             <span className="min-w-0 truncate">{meta.title || t("untitled")}</span>
             {project && (
@@ -212,6 +222,8 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
             className={cn(
                 "group/item flex items-center gap-1 rounded-lg pr-1 transition-colors hover:bg-sidebar-accent",
                 active && "bg-sidebar-accent text-sidebar-accent-foreground",
+                drag?.landedId === meta.id && "bg-primary/10",
+                drag?.draggingId === meta.id && "opacity-50",
             )}
         >
             {generating && (
@@ -259,7 +271,7 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
                 titleButton
             ) : (
                 <HoverCard
-                    open={cardOpen}
+                    open={cardOpen && !dragging}
                     onOpenChange={setCardOpen}
                     openDelay={300}
                     closeDelay={100}
