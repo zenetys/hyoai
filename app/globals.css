@@ -178,6 +178,20 @@
     --hl-meta: oklch(0.72 0.07 280);
 }
 
+/*
+ * While a conversation of the sidebar is dragged, the cursor stays a closed hand and no text gets
+ * selected on the way. The rows of the list let the pointer through, so no hover tint, tooltip or
+ * hover card wakes up under it, while the list itself still scrolls with the wheel.
+ */
+html[data-dragging],
+html[data-dragging] * {
+    cursor: grabbing !important;
+    user-select: none !important;
+}
+html[data-dragging] [data-drag-root] * {
+    pointer-events: none;
+}
+
 /* Hide the body until the embed root is present, to avoid a flash of unstyled content. */
 html[data-embed] body {
     visibility: hidden;
