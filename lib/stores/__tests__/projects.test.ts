@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Project } from "../../../types/projects";
+import { StorageQuotaError } from "../../storage/adapter";
+import { localStorageAdapter } from "../../storage/local";
 import { flushKey, hasPendingWrite, loadJson } from "../../storage/persistence";
 import {
     createProject,
@@ -119,15 +121,14 @@ describe("hydrateProjects", () => {
         expect(projectsStore.getState().hydrated).toBe(true);
     });
 
-    it("keeps a local change that is still waiting for its write", async () => {
+    it("keeps a project created here and those of another tab", async () => {
         const project = createProject({ name: "Local" });
         expect(hasPendingWrite("lc:projects")).toBe(true);
 
         await hydrateProjects();
 
-        expect(projectsStore.getState().projects).toEqual([project]);
+        expect(projectsStore.getState().projects).toEqual([...stored, project]);
         expect(projectsStore.getState().hydrated).toBe(true);
-        expect(loadJson).not.toHaveBeenCalled();
     });
 
     it("keeps a local delete that is still waiting for its write", async () => {
@@ -139,7 +140,95 @@ describe("hydrateProjects", () => {
         expect(projectsStore.getState().projects).toEqual([]);
     });
 
-    it("drops a read that a local change overtook", async () => {
+    it("keeps a name changed here and the fields another tab changed", async () => {
+        projectsStore.setState({ projects: stored });
+        updateProject("s", { name: "Here" });
+        vi.mocked(loadJson).mockResolvedValue([{ ...stored[0], systemPrompt: "There" }]);
+
+        await hydrateProjects();
+
+        expect(projectsStore.getState().projects).toEqual([
+            { id: "s", name: "Here", createdAt: 1, systemPrompt: "There" },
+        ]);
+    });
+
+    it("empties a field emptied here even when another tab still has it", async () => {
+        const full = { ...stored[0], systemPrompt: "x", defaultModelId: "m" };
+        const other = { id: "o", name: "Other", createdAt: 2 };
+        projectsStore.setState({ projects: [full] });
+        updateProject("s", { systemPrompt: "", defaultModelId: undefined });
+        vi.mocked(loadJson).mockResolvedValue([full, other]);
+
+        await hydrateProjects();
+
+        expect(projectsStore.getState().projects).toEqual([...stored, other]);
+    });
+
+    it("leaves alone the fields a saved draft does not change", async () => {
+        projectsStore.setState({ projects: stored });
+        updateProject("s", {
+            name: "Here",
+            systemPrompt: undefined,
+            defaultModelId: undefined,
+            contextInstructions: undefined,
+            overflowStrategy: undefined,
+        });
+        vi.mocked(loadJson).mockResolvedValue([
+            { ...stored[0], systemPrompt: "There", contextInstructions: false },
+        ]);
+
+        await hydrateProjects();
+
+        expect(projectsStore.getState().projects).toEqual([
+            {
+                id: "s",
+                name: "Here",
+                createdAt: 1,
+                systemPrompt: "There",
+                contextInstructions: false,
+            },
+        ]);
+    });
+
+    it("keeps a project created here while its write waits for room in a full storage", async () => {
+        const full = vi
+            .spyOn(localStorageAdapter, "set")
+            .mockRejectedValue(new StorageQuotaError("full"));
+        const project = createProject({ name: "Local" });
+        await flushKey("lc:projects");
+        expect(hasPendingWrite("lc:projects")).toBe(true);
+        vi.mocked(loadJson).mockResolvedValue([{ id: "o", name: "Other", createdAt: 2 }]);
+
+        await hydrateProjects();
+
+        expect(projectsStore.getState().projects.map((entry) => entry.id)).toEqual([
+            "o",
+            project?.id,
+        ]);
+        full.mockRestore();
+    });
+
+    it("drops a project another tab removed, even one renamed here", async () => {
+        projectsStore.setState({ projects: stored });
+        updateProject("s", { name: "Here" });
+        vi.mocked(loadJson).mockResolvedValue([]);
+
+        await hydrateProjects();
+
+        expect(projectsStore.getState().projects).toEqual([]);
+    });
+
+    it("keeps the changes made to a project created here", async () => {
+        const project = createProject({ name: "A" });
+        if (!project) throw new Error("project not created");
+        updateProject(project.id, { name: "B" });
+
+        await hydrateProjects();
+
+        expect(projectsStore.getState().projects).toEqual([...stored, { ...project, name: "B" }]);
+    });
+
+    it("keeps a project created while the read was running", async () => {
         let project: ReturnType<typeof createProject> = null;
         vi.mocked(loadJson).mockImplementation(async () => {
             project = createProject({ name: "Local" });
@@ -148,7 +237,7 @@ describe("hydrateProjects", () => {
 
         await hydrateProjects();
 
-        expect(projectsStore.getState().projects).toEqual([project]);
+        expect(projectsStore.getState().projects).toEqual([...stored, project]);
     });
 
     it("follows another tab once the local write has reached storage", async () => {
