@@ -51,6 +51,15 @@ export interface ModelInfoTarget {
     model: string | null;
 }
 
+/**
+ * A request for the dialog that names a new project.
+ *
+ * @param moveId - Conversation to move into the project once it is created
+ */
+export interface NewProjectRequest {
+    moveId?: string;
+}
+
 // Cross-component UI state: dialogs, palette and sidebar visibility.
 interface UiState {
     settingsOpen: boolean;
@@ -61,6 +70,7 @@ interface UiState {
     modelInfoTarget: ModelInfoTarget | null;
     systemPromptOpen: boolean;
     configResetOpen: boolean;
+    newProject: NewProjectRequest | null;
     composerHovered: boolean;
     composerFocusNonce: number;
     sidebarOpen: boolean;
@@ -83,6 +93,7 @@ export const uiStore = createStore<UiState>({
     modelInfoTarget: null,
     systemPromptOpen: false,
     configResetOpen: false,
+    newProject: null,
     composerHovered: false,
     composerFocusNonce: 0,
     sidebarOpen: true,
@@ -232,6 +243,25 @@ export function setSystemPromptOpen(open: boolean): void {
  */
 export function setConfigResetOpen(open: boolean): void {
     uiStore.setState({ configResetOpen: open });
+}
+
+/**
+ * Open the dialog that names a new project. It can be asked for from the
+ * sidebar, the move picker and the command palette. An embed has no projects,
+ * so the request is ignored there.
+ *
+ * @param moveId - Conversation to move into the project once it is created
+ */
+export function openNewProject(moveId?: string): void {
+    if (uiStore.getState().embed) return;
+    uiStore.setState({ newProject: moveId ? { moveId } : {} });
+}
+
+/**
+ * Close the dialog that names a new project.
+ */
+export function closeNewProject(): void {
+    uiStore.setState({ newProject: null });
 }
 
 /**

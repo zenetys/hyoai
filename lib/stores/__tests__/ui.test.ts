@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+    closeNewProject,
+    openNewProject,
     setEmbedPlaceholder,
     setEmbedSuggestions,
     toggleProjectFold,
@@ -24,6 +26,34 @@ describe("toggleProjectFold", () => {
         toggleProjectFold("b");
         toggleProjectFold("a");
         expect(uiStore.getState().foldedProjects).toEqual(["b"]);
+    });
+});
+
+describe("openNewProject", () => {
+    beforeEach(() => {
+        uiStore.setState({ newProject: null, embed: false });
+    });
+
+    it("asks for a project alone", () => {
+        openNewProject();
+        expect(uiStore.getState().newProject).toEqual({});
+    });
+
+    it("asks for a project that receives a conversation", () => {
+        openNewProject("c");
+        expect(uiStore.getState().newProject).toEqual({ moveId: "c" });
+    });
+
+    it("drops the request on close", () => {
+        openNewProject("c");
+        closeNewProject();
+        expect(uiStore.getState().newProject).toBeNull();
+    });
+
+    it("ignores the request in an embed", () => {
+        uiStore.setState({ embed: true });
+        openNewProject();
+        expect(uiStore.getState().newProject).toBeNull();
     });
 });
 
