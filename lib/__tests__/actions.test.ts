@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+    createProjectAndMove,
     deleteConversationsById,
     deleteProjectById,
-    moveConversationToNewProject,
     moveConversationToProject,
 } from "../actions";
 import { conversationsStore, getMeta, upsertMeta } from "../stores/conversations";
@@ -126,25 +126,49 @@ describe("conversation and project actions", () => {
         });
     });
 
-    describe("moveConversationToNewProject", () => {
+    describe("createProjectAndMove", () => {
+        beforeEach(() => {
+            projectsStore.setState({ hydrated: true });
+        });
+
         it("creates the project and moves the conversation into it", () => {
             upsertMeta(meta("c"));
 
-            const project = moveConversationToNewProject("c", " New ");
+            const project = createProjectAndMove(" New ", "c");
 
             expect(project?.name).toBe("New");
             expect(getMeta("c")?.projectId).toBe(project?.id);
         });
 
-        it("creates nothing for a conversation without a meta", () => {
-            expect(moveConversationToNewProject("draft", "New")).toBeNull();
-            expect(projectsStore.getState().projects).toEqual([]);
+        it("creates the project alone without a conversation", () => {
+            upsertMeta(meta("c"));
+
+            const project = createProjectAndMove("New");
+
+            expect(projectsStore.getState().projects).toEqual([project]);
+            expect(getMeta("c")?.projectId).toBeUndefined();
+        });
+
+        it("still creates the project when the conversation is gone", () => {
+            const project = createProjectAndMove("New", "draft");
+
+            expect(project?.name).toBe("New");
+            expect(ids()).toEqual([]);
         });
 
         it("creates nothing for a blank name", () => {
             upsertMeta(meta("c"));
 
-            expect(moveConversationToNewProject("c", "  ")).toBeNull();
+            expect(createProjectAndMove("  ", "c")).toBeNull();
+            expect(projectsStore.getState().projects).toEqual([]);
+            expect(getMeta("c")?.projectId).toBeUndefined();
+        });
+
+        it("creates nothing before the projects are read from storage", () => {
+            projectsStore.setState({ hydrated: false });
+            upsertMeta(meta("c"));
+
+            expect(createProjectAndMove("New", "c")).toBeNull();
             expect(projectsStore.getState().projects).toEqual([]);
             expect(getMeta("c")?.projectId).toBeUndefined();
         });

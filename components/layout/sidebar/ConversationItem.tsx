@@ -47,8 +47,8 @@ import { useLongPress } from "@/hooks/ui/useLongPress";
 import { useIsCoarsePointer, useIsCompact, useIsMobile } from "@/hooks/ui/useMediaQuery";
 import { useStore } from "@/hooks/useStore";
 import {
+    createProjectAndMove,
     deleteConversationById,
-    moveConversationToNewProject,
     moveConversationToProject,
     openConversationInView,
 } from "@/lib/actions";
@@ -176,8 +176,8 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
         refocusRow(meta.id, projectId);
     };
 
-    const createProjectAndMove = () => {
-        const created = moveConversationToNewProject(meta.id, t("newProjectName"));
+    const moveToNewProject = () => {
+        const created = createProjectAndMove(t("newProjectName"), meta.id);
         refocusRow(meta.id, created?.id);
     };
 
@@ -344,7 +344,7 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
                         currentId={meta.projectId}
                         onBack={() => setDrilled(false)}
                         onPick={pickProject}
-                        onCreate={createProjectAndMove}
+                        onCreate={moveToNewProject}
                     />
                 ) : (
                     <>
@@ -417,7 +417,7 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
                     projects={projects}
                     currentId={meta.projectId}
                     onPick={pickProject}
-                    onCreate={createProjectAndMove}
+                    onCreate={moveToNewProject}
                     onClose={() => setMoveOpen(false)}
                 />
             )}
