@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { FolderPlus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 
@@ -9,6 +9,7 @@ import { DeleteDialog } from "@/components/layout/sidebar/DeleteDialog";
 import { ProjectDialog, type ProjectSettings } from "@/components/layout/sidebar/ProjectDialog";
 import { ProjectSection } from "@/components/layout/sidebar/ProjectSection";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useConversationList } from "@/hooks/chat/useConversations";
 import { useProjects } from "@/hooks/chat/useProjects";
 import { useStore } from "@/hooks/useStore";
@@ -21,7 +22,8 @@ import { openNewProject, setMobileSidebarOpen, toggleProjectFold, uiStore } from
 
 /**
  * The sidebar list when nothing is searched: the pinned conversations on top, one
- * collapsible section per project, then the conversations that belong to no project.
+ * collapsible section per project under a Projects heading whose button creates a new
+ * one, then the conversations that belong to no project.
  * It owns the settings and deletion dialogs of the projects. The "no project yet" box
  * waits until both the conversations and the projects are read from storage, so a
  * reload does not tell someone who has projects that they have none.
@@ -117,24 +119,50 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
                             />
                         )),
                     )}
-                {sections.projects.map((section) => {
-                    const project = byId.get(section.projectId);
-                    if (!project) return null;
-                    return (
-                        <ProjectSection
-                            key={project.id}
-                            project={project}
-                            section={section}
-                            collapsed={folded.includes(project.id)}
-                            onToggle={() => toggleProjectFold(project.id)}
-                            onNewChat={() => newChat(project.id)}
-                            onSearch={onScope ? () => onScope(project.id) : undefined}
-                            onSettings={() => setSettingsId(project.id)}
-                            onRename={(name) => updateProject(project.id, { name })}
-                            onDelete={() => setDeleteId(project.id)}
-                        />
-                    );
-                })}
+                {projects.length > 0 && (
+                    <section aria-label={t("projects")} className="pt-3 first:pt-1">
+                        <div className="-mt-1 -mb-0.5 flex items-center justify-between pr-1 pb-0.5">
+                            <h3 className="px-2 text-xs font-medium text-muted-foreground">
+                                {t("projects")}
+                            </h3>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon-xs"
+                                        aria-label={t("newProject.title")}
+                                        className="text-muted-foreground pointer-coarse:size-9"
+                                        onClick={() => openNewProject()}
+                                    >
+                                        <FolderPlus className="size-3.5" aria-hidden="true" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>{t("newProject.title")}</TooltipContent>
+                            </Tooltip>
+                        </div>
+                        <div>
+                            {sections.projects.map((section) => {
+                                const project = byId.get(section.projectId);
+                                if (!project) return null;
+                                return (
+                                    <ProjectSection
+                                        key={project.id}
+                                        project={project}
+                                        section={section}
+                                        collapsed={folded.includes(project.id)}
+                                        onToggle={() => toggleProjectFold(project.id)}
+                                        onNewChat={() => newChat(project.id)}
+                                        onSearch={onScope ? () => onScope(project.id) : undefined}
+                                        onSettings={() => setSettingsId(project.id)}
+                                        onRename={(name) => updateProject(project.id, { name })}
+                                        onDelete={() => setDeleteId(project.id)}
+                                    />
+                                );
+                            })}
+                        </div>
+                    </section>
+                )}
                 {sections.loose.length > 0 &&
                     group(
                         projects.length > 0 ? t("otherSection") : t("recent"),
