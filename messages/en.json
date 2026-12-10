@@ -94,6 +94,19 @@
             "moved": "Moved to “{name}”",
             "takenOut": "Taken out of “{name}”"
         },
+        "add": {
+            "menu": "Add conversations…",
+            "title": "Add to “{name}”",
+            "description": "Check the conversations to put in this project.",
+            "search": "Search for a conversation...",
+            "loose": "No project",
+            "elsewhere": "In another project",
+            "empty": "No conversation found.",
+            "none": "Every conversation is already in this project.",
+            "submit": "Add ({count})",
+            "done": "{count, plural, one {# conversation added} other {# conversations added}} to “{name}”",
+            "checked": "checked"
+        },
         "settings": {
             "title": "Project settings",
             "description": "These settings apply to every conversation of the project, unless a conversation does otherwise.",

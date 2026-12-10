@@ -94,6 +94,19 @@
             "moved": "Déplacée vers « {name} »",
             "takenOut": "Retirée de « {name} »"
         },
+        "add": {
+            "menu": "Ajouter des conversations…",
+            "title": "Ajouter à « {name} »",
+            "description": "Coche les conversations à ranger dans ce projet.",
+            "search": "Chercher une conversation...",
+            "loose": "Sans projet",
+            "elsewhere": "Dans un autre projet",
+            "empty": "Aucune conversation trouvée.",
+            "none": "Toutes les conversations sont déjà dans ce projet.",
+            "submit": "Ajouter ({count})",
+            "done": "{count, plural, one {# conversation ajoutée} other {# conversations ajoutées}} à « {name} »",
+            "checked": "cochée"
+        },
         "settings": {
             "title": "Réglages du projet",
             "description": "Ces réglages valent pour toutes les conversations du projet, sauf si une conversation fait autrement.",
