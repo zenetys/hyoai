@@ -12,6 +12,7 @@ import { CommandPalette } from "@/components/layout/CommandPalette";
 import { AppHeader } from "@/components/layout/header/AppHeader";
 import { NoticeBar } from "@/components/layout/NoticeBar";
 import { AppSidebar } from "@/components/layout/sidebar/AppSidebar";
+import { NewProjectDialog } from "@/components/layout/sidebar/NewProjectDialog";
 import { SettingsDialog } from "@/components/settings/SettingsDialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useIsMobile, useOnBreakpointCross } from "@/hooks/ui/useMediaQuery";
@@ -129,6 +130,7 @@ export function AppShell() {
                 </main>
                 <SettingsDialog />
                 <CommandPalette />
+                <NewProjectDialog />
                 <ModelInfoDialog />
                 <SystemMessageDialog />
                 <StorageWatcher />

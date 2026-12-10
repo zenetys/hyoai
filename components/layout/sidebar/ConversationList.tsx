@@ -16,8 +16,8 @@ import { deleteProjectById } from "@/lib/actions";
 import { startNewChatInProject } from "@/lib/chat/panes";
 import { buildSections } from "@/lib/conversations/sidebar";
 import { conversationsStore } from "@/lib/stores/conversations";
-import { createProject, updateProject } from "@/lib/stores/projects";
-import { setMobileSidebarOpen, toggleProjectFold, uiStore } from "@/lib/stores/ui";
+import { updateProject } from "@/lib/stores/projects";
+import { openNewProject, setMobileSidebarOpen, toggleProjectFold, uiStore } from "@/lib/stores/ui";
 
 /**
  * The sidebar list when nothing is searched: the pinned conversations on top, one
@@ -99,7 +99,7 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
                             type="button"
                             variant="outline"
                             size="sm"
-                            onClick={() => createProject({ name: t("newProjectName") })}
+                            onClick={() => openNewProject()}
                         >
                             <Plus aria-hidden="true" />
                             {t("createProject")}
