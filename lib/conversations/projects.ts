@@ -1,3 +1,4 @@
+import { fold } from "@/lib/ui/match";
 import type { ConversationMeta } from "@/types/chat";
 import type { Project } from "@/types/projects";
 import type { ModelConfig } from "@/types/server";
@@ -55,6 +56,40 @@ export function sanitizeProject(raw: unknown): Project | null {
  */
 export function displayName(project: Pick<Project, "name">, fallback: string): string {
     return project.name.trim() === "" ? fallback : project.name;
+}
+
+/**
+ * Tell whether a project already carries a name. Case, accents and surrounding
+ * spaces are ignored, and a blank name is never taken.
+ *
+ * @param projects - Projects to look into
+ * @param name - Name to check
+ * @returns True when a project has the same name
+ */
+export function isProjectNameTaken(projects: Pick<Project, "name">[], name: string): boolean {
+    const wanted = fold(name.trim());
+    if (wanted === "") return false;
+    return projects.some((project) => fold(project.name.trim()) === wanted);
+}
+
+/**
+ * Pick a name no project carries yet: the base name, else the first free
+ * numbered name, starting at 2.
+ *
+ * @param projects - Existing projects
+ * @param base - Name to use when it is free
+ * @param numbered - Builds the numbered name for a count
+ * @returns A free name
+ */
+export function freeProjectName(
+    projects: Pick<Project, "name">[],
+    base: string,
+    numbered: (count: number) => string,
+): string {
+    if (!isProjectNameTaken(projects, base)) return base;
+    let count = 2;
+    while (isProjectNameTaken(projects, numbered(count))) count++;
+    return numbered(count);
 }
 
 /**

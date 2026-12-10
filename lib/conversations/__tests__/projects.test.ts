@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
     displayName,
     effectiveSystemPrompt,
+    freeProjectName,
+    isProjectNameTaken,
     projectInstructions,
     sanitizeProjects,
     stripProject,
@@ -17,6 +19,52 @@ describe("displayName", () => {
     it("falls back when the name is empty or only spaces", () => {
         expect(displayName({ name: "" }, "Nouveau projet")).toBe("Nouveau projet");
         expect(displayName({ name: "  " }, "Nouveau projet")).toBe("Nouveau projet");
+    });
+});
+
+describe("isProjectNameTaken", () => {
+    const projects = [{ name: "Contrats" }, { name: "Été 2026" }];
+
+    it("finds a name whatever its case, accents and spaces", () => {
+        expect(isProjectNameTaken(projects, "Contrats")).toBe(true);
+        expect(isProjectNameTaken(projects, "  contrats ")).toBe(true);
+        expect(isProjectNameTaken(projects, "ete 2026")).toBe(true);
+    });
+
+    it("tells a free name", () => {
+        expect(isProjectNameTaken(projects, "Contrat")).toBe(false);
+        expect(isProjectNameTaken([], "Contrats")).toBe(false);
+    });
+
+    it("never takes a blank name", () => {
+        expect(isProjectNameTaken([{ name: "" }], "")).toBe(false);
+        expect(isProjectNameTaken([{ name: "" }], "   ")).toBe(false);
+    });
+});
+
+describe("freeProjectName", () => {
+    const numbered = (count: number) => `Nouveau projet ${count}`;
+
+    it("keeps the base name while it is free", () => {
+        expect(freeProjectName([{ name: "Contrats" }], "Nouveau projet", numbered)).toBe(
+            "Nouveau projet",
+        );
+    });
+
+    it("numbers the name from 2 when the base is taken", () => {
+        expect(freeProjectName([{ name: "nouveau projet" }], "Nouveau projet", numbered)).toBe(
+            "Nouveau projet 2",
+        );
+    });
+
+    it("skips the numbers already taken", () => {
+        const projects = [
+            { name: "Nouveau projet" },
+            { name: "Nouveau projet 2" },
+            { name: "Nouveau projet 3" },
+        ];
+
+        expect(freeProjectName(projects, "Nouveau projet", numbered)).toBe("Nouveau projet 4");
     });
 });
 
