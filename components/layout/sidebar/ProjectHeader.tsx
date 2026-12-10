@@ -2,6 +2,7 @@
 
 import {
     ChevronRight,
+    ListPlus,
     MoreHorizontal,
     Pencil,
     PenLine,
@@ -43,6 +44,7 @@ export type ProjectActivity = "approval" | "generating" | null;
  * @param activity - Live state worth signalling while folded
  * @param onToggle - Fold or unfold the section
  * @param onNewChat - Start a conversation in the project
+ * @param onAdd - Pick existing conversations to put into the project
  * @param onSearch - Limit the search to the project; the menu entry is hidden without it
  * @param onSettings - Open the project settings
  * @param onRename - Commit a new, non-empty name typed in the inline field
@@ -55,6 +57,7 @@ export function ProjectHeader({
     activity,
     onToggle,
     onNewChat,
+    onAdd,
     onSearch,
     onSettings,
     onRename,
@@ -66,6 +69,7 @@ export function ProjectHeader({
     activity: ProjectActivity;
     onToggle: () => void;
     onNewChat: () => void;
+    onAdd: () => void;
     onSearch?: () => void;
     onSettings: () => void;
     onRename: (name: string) => void;
@@ -170,6 +174,10 @@ export function ProjectHeader({
                 <ResponsiveMenuItem onSelect={onNewChat}>
                     <PenLine aria-hidden="true" />
                     {t("projectMenu.newChat")}
+                </ResponsiveMenuItem>
+                <ResponsiveMenuItem onSelect={onAdd}>
+                    <ListPlus aria-hidden="true" />
+                    {t("add.menu")}
                 </ResponsiveMenuItem>
                 {onSearch && (
                     <ResponsiveMenuItem onSelect={onSearch}>

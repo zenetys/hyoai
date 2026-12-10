@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { AddConversationsDialog } from "@/components/layout/sidebar/AddConversationsDialog";
 import { ConversationItem } from "@/components/layout/sidebar/ConversationItem";
 import { DeleteDialog } from "@/components/layout/sidebar/DeleteDialog";
 import { DragGhost, DropOutZone, LIT_TARGET } from "@/components/layout/sidebar/DragGhost";
@@ -25,6 +26,7 @@ import { buildSections } from "@/lib/conversations/sidebar";
 import { conversationsStore, getMeta } from "@/lib/stores/conversations";
 import { getProject, updateProject } from "@/lib/stores/projects";
 import { openNewProject, setMobileSidebarOpen, toggleProjectFold, uiStore } from "@/lib/stores/ui";
+import { refocusSidebarItem } from "@/lib/ui/focus";
 import { cn } from "@/lib/utils";
 import type { ConversationMeta } from "@/types/chat";
 
@@ -35,9 +37,9 @@ const LANDED_MS = 1200;
  * The sidebar list when nothing is searched: the pinned conversations on top, one
  * collapsible section per project under a Projects heading whose button creates a new
  * one, then the conversations that belong to no project.
- * It owns the settings and deletion dialogs of the projects. The "no project yet" box
- * waits until both the conversations and the projects are read from storage, so a
- * reload does not tell someone who has projects that they have none.
+ * It owns the settings, deletion and "add conversations" dialogs of the projects. The "no
+ * project yet" box waits until both the conversations and the projects are read from storage,
+ * so a reload does not tell someone who has projects that they have none.
  *
  * In a wide window, a conversation dragged with the mouse drops onto a project, or onto
  * "Other conversations" to leave its project; a dashed place stands in for that group while
@@ -59,6 +61,7 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
     const tc = useTranslations("common");
     const [settingsId, setSettingsId] = useState<string | null>(null);
     const [deleteId, setDeleteId] = useState<string | null>(null);
+    const [addId, setAddId] = useState<string | null>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const projectIds = useMemo(() => projects.map((project) => project.id), [projects]);
     const sections = useMemo(() => buildSections(metas, projectIds), [metas, projectIds]);
@@ -68,6 +71,7 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
     );
     const settingsProject = settingsId ? (byId.get(settingsId) ?? null) : null;
     const deleteProject = deleteId ? (byId.get(deleteId) ?? null) : null;
+    const addProject = addId ? (byId.get(addId) ?? null) : null;
     const deleteCount = deleteId ? metas.filter((meta) => meta.projectId === deleteId).length : 0;
     const nothing = projects.length === 0 && metas.length === 0;
     const noProject =
@@ -275,6 +279,7 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
                                         }
                                         onToggle={() => toggleProjectFold(project.id)}
                                         onNewChat={() => newChat(project.id)}
+                                        onAdd={() => setAddId(project.id)}
                                         onSearch={onScope ? () => onScope(project.id) : undefined}
                                         onSettings={() => setSettingsId(project.id)}
                                         onRename={(name) => updateProject(project.id, { name })}
@@ -308,6 +313,17 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
                     keepFocus();
                 }}
             />
+            {addProject && (
+                <AddConversationsDialog
+                    project={addProject}
+                    metas={metas}
+                    projects={byId}
+                    onClose={() => {
+                        setAddId(null);
+                        refocusSidebarItem({ projectId: addProject.id });
+                    }}
+                />
+            )}
             <DeleteDialog
                 project={deleteProject}
                 count={deleteCount}
