@@ -37,6 +37,8 @@
         "awaitingApproval": "En attente de ton approbation",
         "runningTool": "Exécution d'un outil…",
         "newProjectName": "Nouveau projet",
+        "newProjectNumbered": "Nouveau projet {count}",
+        "projects": "Projets",
         "searchIn": "Rechercher dans le projet...",
         "scopeChip": "Projet : {name}",
         "clearScope": "Chercher dans toutes les conversations",
@@ -49,6 +51,17 @@
         "newChatInProject": "Nouvelle conversation dans {name}",
         "newChatIn": "dans {name}",
         "pinnedAbove": "Ses conversations épinglées sont en haut de la liste.",
+        "newProject": {
+            "title": "Nouveau projet",
+            "description": "Choisis son nom. Les consignes et le modèle se règlent ensuite dans les réglages du projet.",
+            "descriptionMove": "« {title} » sera déplacée dans ce projet.",
+            "name": "Nom",
+            "placeholder": "Nom du projet",
+            "create": "Créer",
+            "createAndMove": "Créer et déplacer",
+            "duplicate": "Un projet porte déjà ce nom.",
+            "created": "Projet « {name} » créé"
+        },
         "conversationMenu": {
             "move": "Déplacer vers un projet"
         },
@@ -66,7 +79,8 @@
             "search": "Chercher un projet...",
             "heading": "Projets",
             "none": "Aucun projet",
-            "create": "Nouveau projet",
+            "create": "Nouveau projet…",
+            "createNamed": "Créer « {name} »",
             "empty": "Aucun projet trouvé.",
             "submenu": "Déplacer vers",
             "back": "{label}, retour"
