@@ -2,6 +2,7 @@
     "common": {
         "appName": "HYOAI",
         "cancel": "Cancel",
+        "undo": "Undo",
         "save": "Save",
         "close": "Close",
         "learnMore": "Learn more",
@@ -84,6 +85,14 @@
             "empty": "No project found.",
             "submenu": "Move to",
             "back": "{label}, back"
+        },
+        "drag": {
+            "moveTo": "Move to “{name}”",
+            "takeOut": "Take out of the project",
+            "create": "New project…",
+            "dropOut": "Drop here to take it out of the project",
+            "moved": "Moved to “{name}”",
+            "takenOut": "Taken out of “{name}”"
         },
         "settings": {
             "title": "Project settings",
