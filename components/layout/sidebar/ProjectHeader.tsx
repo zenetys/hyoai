@@ -87,7 +87,9 @@ export function ProjectHeader({
                 <Input
                     autoFocus
                     defaultValue={project.name}
+                    placeholder={t("newProject.placeholder")}
                     className="h-8"
+                    onFocus={(event) => event.currentTarget.select()}
                     onBlur={(event) => commitRename(event.target.value)}
                     onKeyDown={(event) => {
                         if (event.key === "Enter") commitRename(event.currentTarget.value);

@@ -176,6 +176,7 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
                     autoFocus
                     defaultValue={meta.title}
                     className="h-8"
+                    onFocus={(event) => event.currentTarget.select()}
                     onBlur={(event) => commitRename(event.target.value)}
                     onKeyDown={(event) => {
                         if (event.key === "Enter") commitRename(event.currentTarget.value);
