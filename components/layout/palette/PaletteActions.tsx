@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, PenLine, Settings, SunMoon } from "lucide-react";
+import { ChevronRight, FolderPlus, PenLine, Settings, SunMoon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useThemeChoice } from "@/components/layout/palette/PaletteTheme";
@@ -18,6 +18,7 @@ import { matchesText } from "@/lib/ui/match";
  */
 export function useVisibleActions(query: string): {
     newChat: boolean;
+    newProject: boolean;
     settings: boolean;
     theme: boolean;
 } {
@@ -25,29 +26,33 @@ export function useVisibleActions(query: string): {
     const needle = query.trim();
     return {
         newChat: matchesText(t("sidebar.newChat"), needle),
+        newProject: matchesText(t("sidebar.newProject.title"), needle),
         settings: matchesText(t("header.settings"), needle),
         theme: matchesText(t("palette.themeAction"), needle),
     };
 }
 
 /**
- * The quick actions of the palette: start a conversation, open the settings, change
- * the theme. All of them show with an empty field; while typing, the ones whose name
- * matches stay.
+ * The quick actions of the palette: start a conversation, create a project, open the
+ * settings, change the theme. All of them show with an empty field; while typing, the
+ * ones whose name matches stay.
  *
  * @param query - The search, ignoring case and accents
  * @param onRun - Closes the palette, then runs the action it receives
+ * @param onNewProject - Closes the palette and asks for the name of a new project
  * @param onOpenTheme - Opens the page of the themes, in the palette
  * @param upward - List the actions from the last to the first, for a list that reads bottom-up
  */
 export function PaletteActions({
     query,
     onRun,
+    onNewProject,
     onOpenTheme,
     upward = false,
 }: {
     query: string;
     onRun: (action: () => void) => void;
+    onNewProject: () => void;
     onOpenTheme: () => void;
     upward?: boolean;
 }) {
@@ -55,15 +60,22 @@ export function PaletteActions({
     const { theme } = useThemeChoice();
     const shown = useVisibleActions(query);
     const newChat = t("sidebar.newChat");
+    const newProject = t("sidebar.newProject.title");
     const settings = t("header.settings");
     const changeTheme = t("palette.themeAction");
-    if (!shown.newChat && !shown.settings && !shown.theme) return null;
+    if (!shown.newChat && !shown.newProject && !shown.settings && !shown.theme) return null;
 
     const rows = [
         shown.newChat && (
             <CommandItem key="new-chat" value="new-chat" onSelect={() => onRun(startNewChat)}>
                 <PenLine aria-hidden="true" />
                 {newChat}
+            </CommandItem>
+        ),
+        shown.newProject && (
+            <CommandItem key="new-project" value="new-project" onSelect={onNewProject}>
+                <FolderPlus aria-hidden="true" />
+                {newProject}
             </CommandItem>
         ),
         shown.settings && (

@@ -15,12 +15,12 @@ import { usePaletteSelection } from "@/hooks/ui/usePaletteSelection";
 import { useStore } from "@/hooks/useStore";
 import { stashText } from "@/lib/chat/handoff";
 import { startNewChat } from "@/lib/chat/panes";
-import { setCommandOpen, setMobileSidebarOpen, uiStore } from "@/lib/stores/ui";
+import { openNewProject, setCommandOpen, setMobileSidebarOpen, uiStore } from "@/lib/stores/ui";
 import { cn } from "@/lib/utils";
 
 /**
  * Ctrl/Cmd+K palette: jump to a conversation (by title or message content) or
- * trigger the main actions (new chat, settings, a page to pick the theme). Filtering is
+ * trigger the main actions (new chat, new project, settings, a page to pick the theme). Filtering is
  * driven by useConversationSearch rather than cmdk's built-in matcher, so message-body
  * hits surface alongside titles. When nothing matches, it offers to start a conversation
  * about the search. Below md the field sits at the bottom, over the keyboard, with a Cancel
@@ -41,6 +41,7 @@ export function CommandPalette() {
         needle !== "" &&
         !pending &&
         !actions.newChat &&
+        !actions.newProject &&
         !actions.settings &&
         !actions.theme &&
         titleMatches.length === 0 &&
@@ -51,15 +52,17 @@ export function CommandPalette() {
         ? "theme-back"
         : actions.newChat
           ? "new-chat"
-          : actions.settings
-            ? "settings"
-            : actions.theme
-              ? "theme"
-              : titleMatches[0]
-                ? titleMatches[0].id
-                : contentMatches[0]
-                  ? `msg-${contentMatches[0].meta.id}`
-                  : "start-chat";
+          : actions.newProject
+            ? "new-project"
+            : actions.settings
+              ? "settings"
+              : actions.theme
+                ? "theme"
+                : titleMatches[0]
+                  ? titleMatches[0].id
+                  : contentMatches[0]
+                    ? `msg-${contentMatches[0].meta.id}`
+                    : "start-chat";
 
     // The theme page is its own list, so it starts over like a new query; closing forgets the pick
     const selection = usePaletteSelection(
@@ -96,6 +99,12 @@ export function CommandPalette() {
         action();
     };
 
+    // The dialog that opens takes the focus, so closing the palette must not take it back
+    const newProject = () => {
+        keepFocus.current = true;
+        runAndClose(() => openNewProject());
+    };
+
     const startAboutQuery = () => {
         keepFocus.current = true;
         runAndClose(() => {
@@ -123,7 +132,13 @@ export function CommandPalette() {
     );
 
     const actionsGroup = (
-        <PaletteActions query={query} onRun={runAndClose} onOpenTheme={openTheme} upward={bottom} />
+        <PaletteActions
+            query={query}
+            onRun={runAndClose}
+            onNewProject={newProject}
+            onOpenTheme={openTheme}
+            upward={bottom}
+        />
     );
     const titlesGroup = (
         <PaletteTitles metas={upward(titleMatches)} query={query} onRun={runAndClose} />
