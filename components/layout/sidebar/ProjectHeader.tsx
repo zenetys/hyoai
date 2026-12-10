@@ -5,7 +5,6 @@ import {
     MoreHorizontal,
     Pencil,
     PenLine,
-    Plus,
     Search,
     Settings2,
     Trash2,
@@ -32,7 +31,8 @@ export type ProjectActivity = "approval" | "generating" | null;
 
 /**
  * Header of one project section: a toggle with chevron, name and count, a
- * hover-revealed "new conversation" button and the "..." menu of the project. A
+ * hover-revealed "new conversation" button with the pen of the main "new
+ * conversation" button, and the "..." menu of the project. A
  * folded project shows a dot while one of its conversations generates (pulsing)
  * or waits for approval (amber), so nothing is missed behind the fold. Purely
  * presentational: the caller owns the store and every action.
@@ -147,7 +147,7 @@ export function ProjectHeader({
                         className="max-w-0 overflow-hidden opacity-0 duration-200 group-hover/project:max-w-7 group-hover/project:opacity-100 group-focus-within/project:max-w-7 group-focus-within/project:opacity-100 pointer-coarse:hidden"
                         onClick={onNewChat}
                     >
-                        <Plus aria-hidden="true" />
+                        <PenLine aria-hidden="true" />
                     </Button>
                 </TooltipTrigger>
                 <TooltipContent>{t("newChatInProject", { name: label })}</TooltipContent>
