@@ -146,14 +146,15 @@ is reloaded by the other when it is idle, and the projects follow the same way.
 The top of the sidebar has the **New conversation** button and a search field (placeholder
 **Search...**). Hovering or focusing them reveals the shortcut that does the same thing
 (Ctrl/Cmd+Shift+O and Ctrl/Cmd+K), except on touch devices and in the embedded widget, where the
-hints are not shown. Below, the list is split into **Pinned** at the top, then one collapsible
-section per [project](#projects), then the conversations that belong to no project, in a last group
-named **Other conversations**. While you have no project, that group reads **Recent** and holds every
-conversation, newest first. With no conversation the list reads **No conversations**.
+hints are not shown. Below, the list is split into **Pinned** at the top, then **Projects**, with
+one collapsible section per [project](#projects), then the conversations that belong to no project,
+in a last group named **Other conversations**. While you have no project, that group reads
+**Recent** and holds every conversation, newest first. With no conversation the list reads **No
+conversations**.
 
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/dark/sidebar.png">
-    <img alt="Conversation list: a pinned conversation on top, project sections (the third one folded, with an activity dot), the conversations under Other conversations, and the hover card of a conversation whose background generation finished, reading Generation complete — click to view" src="images/light/sidebar.png" width="578">
+    <img alt="Conversation list: a pinned conversation on top, the Projects heading with its New project button, project sections (the third one folded, with an activity dot), the conversations under Other conversations, and the hover card of a conversation whose background generation finished, reading Generation complete — click to view" src="images/light/sidebar.png" width="578">
 </picture>
 
 Hovering a row for a moment opens a card to its right with the title (up to two lines) and,
@@ -191,7 +192,7 @@ the title or a long press on the row opens the same menu. It opens:
 
 | Entry                 | Effect                                                                                                                                                                                                                                                                                                                                                                     |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Rename**            | Turns the row into an input; Enter or leaving the field confirms, Escape cancels.                                                                                                                                                                                                                                                                                          |
+| **Rename**            | Turns the row into an input with the title selected, so typing replaces it; Enter or leaving the field confirms, Escape cancels.                                                                                                                                                                                                                                           |
 | **Pin** / **Unpin**   | Moves the conversation to or from the **Pinned** group.                                                                                                                                                                                                                                                                                                                    |
 | **Move to a project** | Puts the conversation in a [project](#projects), or takes it out of every project. On desktop it opens a searchable picker; on touch devices and in a narrow window the entry is named **Move to** and the menu itself shows the list. Not offered in an [embed](embed.md#what-the-widget-leaves-out).                                                                     |
 | **Copy link**         | Copies a link to this conversation alone, in the single-chat view (`?chat=<id>`, any comparison is dropped from the address).                                                                                                                                                                                                                                              |
@@ -214,11 +215,42 @@ kept in the browser, like conversations, and listed in the order they were creat
 
 #### Creating and organising
 
-A first project appears from a conversation: **Move to a project** offers **New project**, which
-creates a project with that name and moves the conversation into it. While you have conversations
-but no project yet, the sidebar also shows a box that says so, with a **Create a project** button
-that only creates an empty project named **New project**. Rename the project afterwards, or open
-its settings.
+The folder button at the right of the **Projects** heading, always visible, creates a project. It
+opens a **New project** dialog with a single **Name** field, filled with a free name (**New
+project**, or **New project 2** when that one is taken, and so on) and selected, so typing replaces
+it. Enter, Ctrl/Cmd+Enter or **Create** creates the project; Escape, **Cancel** or the close button
+create nothing. A name another project already has, ignoring case and accents, shows "A project
+already has this name." under the field, without blocking the creation. Once created, the header of
+the project takes the focus; when the sidebar is folded, a "Project "{name}" created" notice
+confirms it. The same dialog opens from the **New project** action of the
+[command palette](#command-palette), and from the box the sidebar shows while you have
+conversations but no project yet, with its **Create a project** button.
+
+A project can also start from a conversation: **Move to a project** ends with **New project…**,
+which opens the same dialog, saying "“{title}” will be moved into this project." over a **Create and
+move** button. In the picker of a wide window, typing a name that no project has turns that row into
+**Create "{name}"**, which creates the project at once and moves the conversation into it; the row
+is hidden when the typed name is the one of a listed project.
+
+In a wide window, a conversation can also be dragged with the mouse: press on its title and move. A
+card follows the pointer with the title and what a drop would do (**Move to “{name}”**, **Take out
+of the project** or **New project…**), the row fades, and the place where it would land is
+outlined. Drop it on a project, header or rows, to move it there; a folded project stays folded and
+only its header lights. Drop it on **Other conversations** to take it out of its project; while that
+group is empty, a dashed place reading "Drop here to take it out of the project" stands in for it.
+Drop it on the **Projects** heading, or on the box shown while you have no project, to open the
+**New project** dialog in its **Create and move** form. The row that landed is tinted for a moment,
+and a notice says "Moved to “{name}”" or "Taken out of “{name}”" with an **Undo** button. A pinned
+conversation keeps its pin and only changes project, as **Pinned** is no target, and a conversation
+dropped on its own project stays put. The list scrolls when the pointer nears its top or bottom
+edge. Escape, leaving the window or folding the sidebar cancels the drag. On touch devices and in a
+narrow window the menus do the same: **Move to** on a conversation, **Add conversations…** on a
+project.
+
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/dark/sidebar-drag.png">
+    <img alt="A conversation dragged in the sidebar: the card under the pointer reads Tell me about HYOAI and Move to “Customer support”, the Customer support project is outlined, and the dragged row is faded under Other conversations" src="images/light/sidebar-drag.png" width="467">
+</picture>
 
 Each project is a section of the sidebar, headed by its name and the number of conversations it
 holds:
@@ -231,20 +263,27 @@ holds:
   **Pinned**, whatever their project, and show the name of their project next to the title. A
   project whose conversations are all pinned says "Its pinned conversations are at the top of the
   list."
-- An empty project reads "This project has no conversation yet." with a **New conversation** link.
-- The **+** button of the header, shown on hover or focus and not on touch devices, starts a
+- An empty project reads "This project has no conversation yet." with a **New conversation** link
+  and an **Add conversations…** link.
+- The pen button of the header, shown on hover or focus and not on touch devices, starts a
   conversation in the project, like the first entry of its menu.
 
 The **…** button of the header opens the project menu, always visible on touch devices where it is a
 bottom drawer:
 
-| Entry                                | Effect                                                                                                                                                                                                                                                                                  |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **New conversation in this project** | Starts an empty conversation that is indexed in the project on its first message. It starts on the default model of the project when there is one.                                                                                                                                      |
-| **Search in this project**           | Limits the sidebar search to the project, see [Search](#search).                                                                                                                                                                                                                        |
-| **Project settings**                 | Opens the settings dialog: **Name**, **Project instructions**, **Default model**, a **Context** entry that opens the [context pages](#project-context), and a **Danger zone** with **Delete project**. **Save** applies the draft, closing discards it.                                 |
-| **Rename**                           | Turns the header into an input; Enter or leaving the field confirms, Escape cancels. A blank name is ignored.                                                                                                                                                                           |
-| **Delete project**                   | Asks "Delete "{name}"?" and what becomes of the conversations: **Keep the conversations** (they leave the project and become loose), **Delete everything** (they go with it, a running answer is aborted) or **Cancel**. A project without conversation has a single **Delete** button. |
+| Entry                                | Effect                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **New conversation in this project** | Starts an empty conversation that is indexed in the project on its first message. It starts on the default model of the project when there is one.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Add conversations…**               | Opens **Add to “{name}”**: a search field over every conversation outside the project, those without project under **No project**, then those of other projects under **In another project** with the name of their project, newest first. Enter or a click checks a row, and the checks stay while you search. **Add ({count})**, or Ctrl/Cmd+Enter, moves the checked conversations into the project, and a notice says how many were added, with an **Undo** button that puts them back where they were. When every conversation is already in the project, the list says so. On a phone the picker fills the screen, with its buttons at the bottom. |
+| **Search in this project**           | Limits the sidebar search to the project, see [Search](#search).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **Project settings**                 | Opens the settings dialog: **Name**, **Project instructions**, **Default model**, a **Context** entry that opens the [context pages](#project-context), and a **Danger zone** with **Delete project**. **Save** applies the draft, closing discards it.                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Rename**                           | Turns the header into an input with the name selected, so typing replaces it; Enter or leaving the field confirms, Escape cancels. A blank name is ignored.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Delete project**                   | Asks "Delete "{name}"?" and what becomes of the conversations: **Keep the conversations** (they leave the project and become loose), **Delete everything** (they go with it, a running answer is aborted) or **Cancel**. A project without conversation has a single **Delete** button.                                                                                                                                                                                                                                                                                                                                                                  |
+
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/dark/project-add.png">
+    <img alt="The Add to “Research notes” picker: a search field, two conversations checked under No project, the others under In another project with the name of their project, and an Add (2) button" src="images/light/project-add.png" width="470">
+</picture>
 
 A conversation of a project keeps it when you [fork](#forking) it. A conversation whose project no
 longer exists reads as having none.
@@ -455,16 +494,17 @@ field of the sidebar, which is then a button. The embedded widget has no palette
     <img alt="Command palette searching theme: the Change theme action, two matching titles with their project names and two matching messages with the term highlighted" src="images/light/palette.png" width="566">
 </picture>
 
-With an empty field it offers three actions, **New conversation**, **Settings** and **Change
-theme** (which shows the current theme), followed by every conversation under **Recent**. As soon
-as you type, the actions whose name matches stay, ignoring case and accents (typing "theme" keeps
-**Change theme**), and the palette shows the same two kinds of result as the sidebar, with the same
-rules: matching titles under **Recent**, matching messages under **Messages**. The searched word is
-highlighted in the titles as well as in the message excerpts, and a conversation that belongs to a
-project shows its name on its row, at the right of the title or, on a phone, under it. The palette
-always searches every conversation, whatever the limit of the sidebar search. Choose a result with
-the arrow keys and Enter, or click it; Escape closes the palette. In [compare mode](compare.md) a
-conversation that is already in a pane focuses that pane; otherwise it opens in the focused pane.
+With an empty field it offers four actions, **New conversation**, **New project** (which asks for
+the name of the [project](#creating-and-organising)), **Settings** and **Change theme** (which shows
+the current theme), followed by every conversation under **Recent**. As soon as you type, the
+actions whose name matches stay, ignoring case and accents (typing "theme" keeps **Change theme**),
+and the palette shows the same two kinds of result as the sidebar, with the same rules: matching
+titles under **Recent**, matching messages under **Messages**. The searched word is highlighted in
+the titles as well as in the message excerpts, and a conversation that belongs to a project shows
+its name on its row, at the right of the title or, on a phone, under it. The palette always searches
+every conversation, whatever the limit of the sidebar search. Choose a result with the arrow keys
+and Enter, or click it; Escape closes the palette. In [compare mode](compare.md) a conversation that
+is already in a pane focuses that pane; otherwise it opens in the focused pane.
 
 - **Change theme** replaces the list with a page: **Back**, then **Light**, **Dark** and
   **System**, with a check on the current one. Choosing a theme applies it and leaves the palette
@@ -1032,8 +1072,9 @@ width.
   menu button; at 768 px and above, including a landscape touch tablet, the sidebar stays docked.
   The rest follows the coarse pointer, whatever the width: the rows and buttons are larger, a row's
   **…** button is always visible, a long press on the row opens its menu, and the hover card is not
-  used. The menu of a project is a drawer too, the **+** button of its header is left out (the menu
-  has the same entry), and **Move to** drills into the list of projects inside the menu. The search
+  used. The menu of a project is a drawer too, the pen button of its header is left out (the menu
+  has the same entry), and **Move to** drills into the list of projects inside the menu. Dragging a
+  conversation onto a project needs a mouse and a wide window; the menus do the same. The search
   field of the sidebar opens the [command palette](#command-palette).
 - **Header.** A **Search** button opens the [command palette](#command-palette) on a coarse pointer, and
   the header buttons are larger. **Compare** is hidden below the `md` breakpoint (while compare is on, **Single

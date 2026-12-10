@@ -551,17 +551,19 @@ compare and availability, tool calling and MCP, and the model and reasoning opti
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark/sidebar.png">
-  <img alt="Conversations sidebar: a pinned conversation on top, collapsible project sections (one folded, with an activity dot), then the other conversations, which belong to no project, and the hover card of a finished generation" src="docs/images/light/sidebar.png" width="578">
+  <img alt="Conversations sidebar: a pinned conversation on top, the Projects heading with its New project button, collapsible project sections (one folded, with an activity dot), then the other conversations, which belong to no project, and the hover card of a finished generation" src="docs/images/light/sidebar.png" width="578">
 </picture>
 
 - Projects: a project groups conversations that share instructions and a model. It has a name, optional
   instructions (a system prompt that replaces the global one for its conversations, unless a conversation
   has its own system message) and an optional default model for the conversations started in it. The
-  sidebar shows one collapsible section per project, with the pinned conversations on top; a conversation
-  moves to a project from its menu, and the search can be limited to one project. The header reads
-  "Project / Conversation", and the instructions can be read from there and from the **+** menu of the
-  composer. Projects stay in the browser and are not part of the conversation exports; the embed has none
-  (see [docs/features.md](docs/features.md#projects))
+  sidebar lists them under a **Projects** heading whose button creates a project after asking for its
+  name, one collapsible section per project, with the pinned conversations on top; a conversation moves to
+  a project from its menu, which can also create the project, or by dragging it there with the mouse, the
+  menu of a project adds several conversations at once, and the search can be limited to one project. The
+  header reads "Project / Conversation", and the instructions can be read from there and from the **+**
+  menu of the composer. Projects stay in the browser and are not part of the conversation exports; the
+  embed has none (see [docs/features.md](docs/features.md#projects))
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark/project.png">
@@ -669,10 +671,10 @@ compare and availability, tool calling and MCP, and the model and reasoning opti
   applies its own defaults); parameter names are adapted to the endpoint `type`
   (`repetition_penalty` for vLLM, `repeat_penalty` and `dry_*` for llama.cpp)
 - Command palette: Ctrl/Cmd+K jumps to a conversation by title or message content, with the searched word
-  highlighted and the project name on each row, and offers the quick actions (new conversation, settings,
-  change theme). When nothing matches, it offers to start a conversation about the typed text. On touch
-  devices it also opens from a search button in the header and from the sidebar search field, and on a
-  phone the field sits at the bottom with a **Cancel** button (see
+  highlighted and the project name on each row, and offers the quick actions (new conversation, new
+  project, settings, change theme). When nothing matches, it offers to start a conversation about the
+  typed text. On touch devices it also opens from a search button in the header and from the sidebar
+  search field, and on a phone the field sits at the bottom with a **Cancel** button (see
   [docs/features.md](docs/features.md#command-palette))
 
 <picture>
