@@ -41,8 +41,10 @@ const LANDED_MS = 1200;
  *
  * In a wide window, a conversation dragged with the mouse drops onto a project, or onto
  * "Other conversations" to leave its project; a dashed place stands in for that group while
- * it is empty. A drop tints the row that landed and shows a toast that can undo it. The
- * pinned group is no target: a pinned conversation dropped on a project stays pinned.
+ * it is empty. Dropped on the Projects heading or on the "no project yet" box, it asks for the
+ * name of a new project to move it into. A drop tints the row that landed and shows a toast
+ * that can undo it. The pinned group is no target: a pinned conversation dropped on a project
+ * stays pinned.
  *
  * @param onScope - Limit the search to a project; the menu entry is hidden without it
  */
@@ -148,6 +150,7 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
 
     const target = drag?.target ?? null;
     const looseLit = target?.kind === "loose";
+    const newLit = target?.kind === "new";
     const outZone =
         drag !== null &&
         sections.loose.length === 0 &&
@@ -195,7 +198,13 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
                     </p>
                 )}
                 {noProject && (
-                    <div className="mb-1 space-y-2 rounded-lg border border-dashed p-3">
+                    <div
+                        data-drop="new"
+                        className={cn(
+                            "mb-1 space-y-2 rounded-lg border border-dashed p-3",
+                            newLit && "border-primary/60 bg-primary/5",
+                        )}
+                    >
                         <p className="text-xs text-muted-foreground">{t("noProjects")}</p>
                         <Button
                             type="button"
@@ -221,7 +230,13 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
                     )}
                 {projects.length > 0 && (
                     <section aria-label={t("projects")} className="pt-3 first:pt-1">
-                        <div className="-mt-1 -mb-0.5 flex items-center justify-between pr-1 pb-0.5">
+                        <div
+                            data-drop="new"
+                            className={cn(
+                                "-mt-1 -mb-0.5 flex items-center justify-between rounded-lg pr-1 pb-0.5",
+                                newLit && LIT_TARGET,
+                            )}
+                        >
                             <h3 className="px-2 text-xs font-medium text-muted-foreground">
                                 {t("projects")}
                             </h3>
@@ -232,7 +247,10 @@ export function ConversationList({ onScope }: { onScope?: (projectId: string) =>
                                         variant="ghost"
                                         size="icon-xs"
                                         aria-label={t("newProject.title")}
-                                        className="text-muted-foreground pointer-coarse:size-9"
+                                        className={cn(
+                                            "text-muted-foreground pointer-coarse:size-9",
+                                            newLit && "text-primary",
+                                        )}
                                         onClick={() => openNewProject()}
                                     >
                                         <FolderPlus className="size-3.5" aria-hidden="true" />
