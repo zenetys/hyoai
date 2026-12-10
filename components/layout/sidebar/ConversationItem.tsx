@@ -64,37 +64,11 @@ import {
     stopConversation,
 } from "@/lib/stores/live";
 import { focusComposer, setMobileSidebarOpen, uiStore } from "@/lib/stores/ui";
+import { refocusSidebarItem } from "@/lib/ui/focus";
 import { conversationShareUrl } from "@/lib/url";
 import { cn } from "@/lib/utils";
 import type { ConversationMeta } from "@/types/chat";
 import type { Project } from "@/types/projects";
-
-/**
- * Give the focus back to a conversation row after it moved to another section. The
- * row remounts there and takes its menu and dialog with it, so the focus would fall
- * back on the page. Does nothing when the focus already sits on an element. When the
- * row is not drawn, because the section it moved to is folded or shows only a preview,
- * the focus goes to the header of that section instead.
- *
- * @param id - Id of the conversation that moved
- * @param projectId - Project it moved to, if any
- */
-function refocusRow(id: string, projectId?: string) {
-    window.setTimeout(() => {
-        if (document.activeElement && document.activeElement !== document.body) return;
-        const row = document.querySelector<HTMLElement>(
-            `[data-conversation-id="${CSS.escape(id)}"]`,
-        );
-        if (row) {
-            row.focus();
-            return;
-        }
-        if (!projectId) return;
-        document
-            .querySelector<HTMLElement>(`[data-project-id="${CSS.escape(projectId)}"]`)
-            ?.focus();
-    }, 100);
-}
 
 /**
  * Sidebar row of one conversation: opens it on click, with inline rename, pin, move to a
@@ -173,12 +147,12 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
 
     const pickProject = (projectId: string | undefined) => {
         moveConversationToProject(meta.id, projectId ?? null);
-        refocusRow(meta.id, projectId);
+        refocusSidebarItem({ conversationId: meta.id, projectId });
     };
 
     const moveToNewProject = () => {
         const created = createProjectAndMove(t("newProjectName"), meta.id);
-        refocusRow(meta.id, created?.id);
+        refocusSidebarItem({ conversationId: meta.id, projectId: created?.id });
     };
 
     const handleExport = async () => {
