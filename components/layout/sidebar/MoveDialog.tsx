@@ -2,6 +2,7 @@
 
 import { FolderPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import {
     CommandDialog,
@@ -12,7 +13,7 @@ import {
     CommandList,
     CommandSeparator,
 } from "@/components/ui/command";
-import { displayName } from "@/lib/conversations/projects";
+import { displayName, isProjectNameTaken } from "@/lib/conversations/projects";
 import type { Project } from "@/types/projects";
 
 /**
@@ -34,14 +35,17 @@ function matchNames(_value: string, search: string, keywords: string[] = []): nu
  * project created on the spot. Wide-window surface of the "Move to a project" entry: a
  * command dialog with the search field on top; the compact menu (touch devices and narrow
  * windows) drills into a list instead. Choosing an entry runs its callback, then closes the
- * dialog.
+ * dialog. The last row stays whatever the search: with an empty field it asks for the name
+ * of a new project, with a name no project carries it creates that project at once, and it
+ * is hidden when the name typed is the one of a project listed above.
  *
  * @param open - Whether the dialog is shown
  * @param conversationTitle - Title of the conversation being moved, for the description
  * @param projects - Projects to choose from, in creation order
  * @param currentId - Project the conversation is in, if any
  * @param onPick - Move to the chosen project, or out of every project when undefined
- * @param onCreate - Create a project and move the conversation into it
+ * @param onCreate - Ask for the name of a new project that receives the conversation
+ * @param onCreateNamed - Create a project with the name typed and move the conversation into it
  * @param onClose - Called when the dialog is dismissed or an entry was chosen
  */
 export function MoveDialog({
@@ -51,6 +55,7 @@ export function MoveDialog({
     currentId,
     onPick,
     onCreate,
+    onCreateNamed,
     onClose,
 }: {
     open: boolean;
@@ -59,10 +64,14 @@ export function MoveDialog({
     currentId: string | undefined;
     onPick: (projectId: string | undefined) => void;
     onCreate: () => void;
+    onCreateNamed: (name: string) => void;
     onClose: () => void;
 }) {
     const t = useTranslations("sidebar.move");
     const ts = useTranslations("sidebar");
+    const [search, setSearch] = useState("");
+    const typed = search.trim();
+    const taken = isProjectNameTaken(projects, typed);
 
     return (
         <CommandDialog
@@ -74,7 +83,7 @@ export function MoveDialog({
             description={t("description", { title: conversationTitle })}
             filter={matchNames}
         >
-            <CommandInput placeholder={t("search")} />
+            <CommandInput placeholder={t("search")} value={search} onValueChange={setSearch} />
             <CommandList>
                 <CommandEmpty>{t("empty")}</CommandEmpty>
                 <CommandGroup heading={t("heading")}>
@@ -107,20 +116,27 @@ export function MoveDialog({
                         );
                     })}
                 </CommandGroup>
-                <CommandSeparator />
-                <CommandGroup>
-                    <CommandItem
-                        value="move:create"
-                        keywords={[t("create")]}
-                        onSelect={() => {
-                            onCreate();
-                            onClose();
-                        }}
-                    >
-                        <FolderPlus aria-hidden="true" />
-                        {t("create")}
-                    </CommandItem>
-                </CommandGroup>
+                {!taken && (
+                    <>
+                        <CommandSeparator alwaysRender />
+                        <CommandGroup forceMount>
+                            <CommandItem
+                                forceMount
+                                value="move:create"
+                                onSelect={() => {
+                                    if (typed) onCreateNamed(typed);
+                                    else onCreate();
+                                    onClose();
+                                }}
+                            >
+                                <FolderPlus aria-hidden="true" />
+                                <span className="truncate">
+                                    {typed ? t("createNamed", { name: typed }) : t("create")}
+                                </span>
+                            </CommandItem>
+                        </CommandGroup>
+                    </>
+                )}
             </CommandList>
         </CommandDialog>
     );

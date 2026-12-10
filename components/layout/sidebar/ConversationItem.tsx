@@ -63,7 +63,7 @@ import {
     liveStore,
     stopConversation,
 } from "@/lib/stores/live";
-import { focusComposer, setMobileSidebarOpen, uiStore } from "@/lib/stores/ui";
+import { focusComposer, openNewProject, setMobileSidebarOpen, uiStore } from "@/lib/stores/ui";
 import { refocusSidebarItem } from "@/lib/ui/focus";
 import { conversationShareUrl } from "@/lib/url";
 import { cn } from "@/lib/utils";
@@ -150,8 +150,8 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
         refocusSidebarItem({ conversationId: meta.id, projectId });
     };
 
-    const moveToNewProject = () => {
-        const created = createProjectAndMove(t("newProjectName"), meta.id);
+    const moveToNamedProject = (name: string) => {
+        const created = createProjectAndMove(name, meta.id);
         refocusSidebarItem({ conversationId: meta.id, projectId: created?.id });
     };
 
@@ -319,7 +319,7 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
                         currentId={meta.projectId}
                         onBack={() => setDrilled(false)}
                         onPick={pickProject}
-                        onCreate={moveToNewProject}
+                        onCreate={() => openNewProject(meta.id)}
                     />
                 ) : (
                     <>
@@ -392,7 +392,8 @@ export function ConversationItem({ meta, project }: { meta: ConversationMeta; pr
                     projects={projects}
                     currentId={meta.projectId}
                     onPick={pickProject}
-                    onCreate={moveToNewProject}
+                    onCreate={() => openNewProject(meta.id)}
+                    onCreateNamed={moveToNamedProject}
                     onClose={() => setMoveOpen(false)}
                 />
             )}

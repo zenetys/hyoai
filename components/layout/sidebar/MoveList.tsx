@@ -18,7 +18,7 @@ import type { Project } from "@/types/projects";
  * @param currentId - Project the conversation is in, if any
  * @param onBack - Return to the rows of the menu
  * @param onPick - Move to the chosen project, or out of every project when undefined
- * @param onCreate - Create a project and move the conversation into it
+ * @param onCreate - Ask for the name of a new project that receives the conversation
  */
 export function MoveList({
     projects,
