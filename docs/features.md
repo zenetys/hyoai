@@ -1023,17 +1023,17 @@ intercepted even while the cursor is in the composer.
 
 ## Appearance and display
 
-| Setting (Settings → Appearance)                                               | Values and default                                                            |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| **Theme**                                                                     | **Light**, **Dark** or **System**, which follows the operating system         |
-| **Style** (skin)                                                              | **Soft** (default), **Flat**, **Contrast**, **Warm**, **Forest** or **Dim**   |
-| **Interface language**                                                        | Français or English; the saved choice, else the browser language, else French |
-| **Chat width**                                                                | **Medium** (default), **Large** or **Extra large**; not available on mobile   |
-| **Compact input**                                                             | Off by default; not available at narrow window widths                         |
-| **Animations**                                                                | On by default                                                                 |
-| **Message statistics**                                                        | On by default                                                                 |
-| **Project context in the model menu**                                         | On by default                                                                 |
-| **Expand reasoning**, **Expand search and tool activity**, **Expand sources** | Off by default, under **Expand after the answer**                             |
+| Setting (Settings → Appearance)                                               | Values and default                                                             |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **Theme**                                                                     | **Light**, **Dark** or **System**, which follows the operating system          |
+| **Style** (skin)                                                              | **Soft** (default), **Flat**, **Contrast**, **Warm**, **Forest** or **Dim**    |
+| **Interface language**                                                        | Français or English; the saved choice, else the browser language, else English |
+| **Chat width**                                                                | **Medium** (default), **Large** or **Extra large**; not available on mobile    |
+| **Compact input**                                                             | Off by default; not available at narrow window widths                          |
+| **Animations**                                                                | On by default                                                                  |
+| **Message statistics**                                                        | On by default                                                                  |
+| **Project context in the model menu**                                         | On by default                                                                  |
+| **Expand reasoning**, **Expand search and tool activity**, **Expand sources** | Off by default, under **Expand after the answer**                              |
 
 **Animations** eases what changes in the interface: blocks that fold, menus and dialogs, hovers, the
 icon of a tool call, and the fade between two themes. Turned off, everything changes at once, as it
