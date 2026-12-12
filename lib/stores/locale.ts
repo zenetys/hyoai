@@ -3,8 +3,11 @@ import { createStore } from "@/lib/store";
 import { type Locale, LOCALES } from "@/types/settings";
 import { STORAGE_KEYS } from "@/types/storage";
 
-// First declared locale, used as the fallback when nothing else matches.
+// First declared locale: held until the language is resolved, and the default of the embed.
 const FALLBACK_LOCALE: Locale = LOCALES[0].id;
+
+// Language of a browser whose own language is not offered, the one most readers can follow.
+const UNSUPPORTED_BROWSER_LOCALE: Locale = "en";
 
 // UI locale, persisted to lc:locale as a raw string by setLocale.
 interface LocaleState {
@@ -24,15 +27,35 @@ function asLocale(value: string | null | undefined): Locale | null {
 }
 
 /**
- * Resolve the active locale at mount: the persisted value, else the browser
- * language, else the fallback. Updates the store and the document language.
+ * Pick the interface language: the saved choice, else the browser language when it is offered,
+ * else English.
+ *
+ * @param stored - Value saved by the language switcher, if any
+ * @param browserLanguage - Language of the browser, such as "de-CH"
+ * @returns The locale to show
+ */
+export function resolveLocale(
+    stored: string | null | undefined,
+    browserLanguage: string | null | undefined,
+): Locale {
+    return (
+        asLocale(stored) ??
+        asLocale((browserLanguage ?? "").slice(0, 2)) ??
+        UNSUPPORTED_BROWSER_LOCALE
+    );
+}
+
+/**
+ * Resolve the active locale at mount, see resolveLocale. Updates the store and the document
+ * language.
  */
 export async function hydrateLocale(): Promise<void> {
     if (typeof document === "undefined") return;
 
-    const stored = asLocale(await localStorageAdapter.get(STORAGE_KEYS.locale));
-    const browser = asLocale((navigator.language || "").slice(0, 2));
-    const locale = stored ?? browser ?? FALLBACK_LOCALE;
+    const locale = resolveLocale(
+        await localStorageAdapter.get(STORAGE_KEYS.locale),
+        navigator.language,
+    );
 
     localeStore.setState({ locale });
     document.documentElement.lang = locale;
