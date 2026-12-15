@@ -5,6 +5,7 @@ import { isValidElement } from "react";
 
 import { CopyButton } from "@/components/common/CopyButton";
 import { MermaidBlock } from "@/components/markdown/MermaidBlock";
+import { SvgBlock } from "@/components/markdown/SvgBlock";
 
 /**
  * Recursively extract the plain text of a React node tree, used to feed the
@@ -43,6 +44,10 @@ export function CodeBlock({ children, ...props }: React.ComponentProps<"pre">) {
 
     if (language === "mermaid") {
         return <MermaidBlock source={text} />;
+    }
+
+    if (language === "svg") {
+        return <SvgBlock source={text} />;
     }
 
     if (text.trim() === "") return null;
