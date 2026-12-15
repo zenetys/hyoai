@@ -13,7 +13,9 @@
         "linkCopied": "Link copied",
         "edit": "Edit",
         "loading": "Loading",
-        "downloadSvg": "Download SVG"
+        "downloadSvg": "Download SVG",
+        "showSvgImage": "Show image",
+        "showSvgCode": "Show code"
     },
     "sidebar": {
         "newChat": "New conversation",
