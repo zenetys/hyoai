@@ -814,6 +814,19 @@ drawing follows the light or dark theme. While the source is still streaming, re
 250 ms of quiet, and the last good drawing stays visible for a moment if the half-written source
 stops parsing; a diagram that cannot be rendered falls back to its source as plain text.
 
+An `svg` code block holds a drawing, and a **Show image** button in its header draws it. Nothing is
+drawn until the button is pressed, and the same button, now **Show code**, goes back to the source;
+the choice is not kept, so a drawing is code again when the conversation is reopened. The block has
+the same frame as a code block, headed `svg`, with a **Copy** button for the source and, once the
+drawing is complete and valid, a **Download SVG** button that saves it as `image.svg`.
+
+The drawing is loaded as an image and never inserted into the page. The browser then runs no
+script, follows no link and fetches no external resource, so a `<script>`, a tracking pixel or a
+`javascript:` link inside an SVG does nothing. The `xmlns` attribute that browsers require is added
+when a model leaves it out. The drawing sits on a white sheet in both themes, because models draw
+for a light page, and is at most 24 rem high. While the fence is still streaming, or when its markup
+is not a valid SVG, the source stays as plain text and no button is offered.
+
 ## Writing a message
 
 ### Sending
