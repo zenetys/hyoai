@@ -820,6 +820,11 @@ the choice is not kept, so a drawing is code again when the conversation is reop
 the same frame as a code block, headed `svg`, with a **Copy** button for the source and, once the
 drawing is complete and valid, a **Download SVG** button that saves it as `image.svg`.
 
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/dark/svg.png">
+    <img alt="An answer with a bar chart of the latency by percentile, drawn from an svg code block whose header has a Show code button, a download button and a copy button" src="images/light/svg.png" width="820">
+</picture>
+
 The drawing is loaded as an image and never inserted into the page. The browser then runs no
 script, follows no link and fetches no external resource, so a `<script>`, a tracking pixel or a
 `javascript:` link inside an SVG does nothing. The `xmlns` attribute that browsers require is added
