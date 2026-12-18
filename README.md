@@ -657,8 +657,9 @@ compare and availability, tool calling and MCP, and the model and reasoning opti
   alongside the per-message stats
 - Math & diagrams: KaTeX renders `$...$`, `$$...$$`, `\(...\)` and `\[...\]`
   formulas, and `mermaid` code blocks render as diagrams with a copy button for
-  the source and an SVG download; `svg` code blocks draw an image once you ask
-  for it, loaded as a picture so that no script in it can run
+  the source and an SVG download; `svg` code blocks, or any block that holds a
+  valid SVG document, draw an image once you ask for it, loaded as a picture so
+  that no script in it can run
 
 - Images: paste/drag-and-drop, resized client-side before sending (OpenAI
   vision format)

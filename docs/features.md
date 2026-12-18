@@ -820,6 +820,11 @@ the choice is not kept, so a drawing is code again when the conversation is reop
 the same frame as a code block, headed `svg`, with a **Copy** button for the source and, once the
 drawing is complete and valid, a **Download SVG** button that saves it as `image.svg`.
 
+Some models write their drawings in an `xml` or `html` block, so the label is not required: a code
+block with any label, or none, is taken for a drawing when its whole content is one valid SVG
+document. A fragment of SVG or markup that is not valid stays an ordinary code block, with its own
+label and its highlighting.
+
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/dark/svg.png">
     <img alt="An answer with a bar chart of the latency by percentile, drawn from an svg code block whose header has a Show code button, a download button and a copy button" src="images/light/svg.png" width="820">
@@ -830,7 +835,7 @@ script, follows no link and fetches no external resource, so a `<script>`, a tra
 `javascript:` link inside an SVG does nothing. The `xmlns` attribute that browsers require is added
 when a model leaves it out. The drawing sits on a white sheet in both themes, because models draw
 for a light page, and is at most 24 rem high. While the fence is still streaming, or when its markup
-is not a valid SVG, the source stays as plain text and no button is offered.
+is not a valid SVG, the source stays as highlighted code and no button is offered.
 
 ## Writing a message
 
