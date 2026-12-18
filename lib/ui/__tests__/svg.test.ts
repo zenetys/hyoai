@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { type ParsedRoot, toImageSvg } from "../svg";
+import { isSvgFence, type ParsedRoot, toImageSvg } from "../svg";
 
 const NAMESPACE = "http://www.w3.org/2000/svg";
 
@@ -73,5 +73,45 @@ describe("toImageSvg", () => {
         });
 
         expect(toImageSvg(other, foreign)).toBeNull();
+    });
+});
+
+describe("isSvgFence", () => {
+    const drawing = `<svg xmlns="${NAMESPACE}" viewBox="0 0 10 10"><circle r="4"/></svg>`;
+
+    it("takes a fence labeled svg whatever its content", () => {
+        expect(isSvgFence("svg", drawing, parse)).toBe(true);
+        expect(isSvgFence("svg", "<svg><rect", parse)).toBe(true);
+    });
+
+    it("takes an xml or html fence that holds a complete svg document", () => {
+        expect(isSvgFence("xml", drawing, parse)).toBe(true);
+        expect(isSvgFence("html", drawing, parse)).toBe(true);
+    });
+
+    it("takes a fence with no language that holds a complete svg document", () => {
+        expect(isSvgFence("", `\n${drawing}\n`, parse)).toBe(true);
+    });
+
+    it("takes a drawing without a namespace, as the model wrote it", () => {
+        expect(isSvgFence("xml", '<svg viewBox="0 0 10 10"><circle r="4"/></svg>', parse)).toBe(
+            true,
+        );
+    });
+
+    it("leaves a fragment or malformed markup in an xml fence as ordinary code", () => {
+        const failing = (): ParsedRoot => ({ nodeName: "parsererror", namespaceURI: null });
+
+        expect(isSvgFence("xml", '<g><circle r="4"/></g>', parse)).toBe(false);
+        expect(isSvgFence("xml", "<div><svg></svg></div>", parse)).toBe(false);
+        expect(isSvgFence("xml", `<svg xmlns="${NAMESPACE}"><rect`, failing)).toBe(false);
+    });
+
+    it("does not parse a fence that does not start like an svg", () => {
+        const spy = vi.fn(parse);
+
+        expect(isSvgFence("python", "print('<svg>')", spy)).toBe(false);
+        expect(isSvgFence("", "", spy)).toBe(false);
+        expect(spy).not.toHaveBeenCalled();
     });
 });

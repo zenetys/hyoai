@@ -49,3 +49,23 @@ export function toImageSvg(source: string, parse: (markup: string) => ParsedRoot
 
     return withNamespace;
 }
+
+/**
+ * Tell whether a code fence holds an SVG drawing, whatever language the model gave it.
+ *
+ * A fence labeled svg always does. Models also write their drawings in xml or html
+ * fences, so any other fence counts when its whole content is one valid SVG document;
+ * a fragment or malformed markup stays an ordinary code block.
+ *
+ * @param language - Language of the fence, empty when it has none
+ * @param source - Text of the fence
+ * @param parse - Gives the root element of some markup, replaced in tests that have no DOM
+ * @returns True when the fence is to be offered as a drawing
+ */
+export function isSvgFence(
+    language: string,
+    source: string,
+    parse: (markup: string) => ParsedRoot = parseRoot,
+) {
+    return language === "svg" || toImageSvg(source, parse) !== null;
+}
