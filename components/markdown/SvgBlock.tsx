@@ -19,11 +19,13 @@ import { toImageSvg } from "@/lib/ui/svg";
  * It sits on a white sheet because models draw for a light page whatever the theme.
  * Nothing is drawn until the reader asks for it with the header button, which also
  * switches back to the source. Until the fence is complete and valid, only the source
- * is offered.
+ * is offered. The source is shown highlighted when the highlighted code element of the
+ * fence is given, and as plain text otherwise.
  *
  * @param source - SVG source extracted from the code fence
+ * @param code - The highlighted code element produced by react-markdown
  */
-export function SvgBlock({ source }: { source: string }) {
+export function SvgBlock({ source, code }: { source: string; code?: React.ReactNode }) {
     const t = useTranslations("common");
     const [shown, setShown] = useState(false);
     const svg = useMemo(() => toImageSvg(source), [source]);
@@ -84,7 +86,7 @@ export function SvgBlock({ source }: { source: string }) {
                     <img src={url} alt="" className="h-auto max-h-96 max-w-full" />
                 </div>
             ) : (
-                <pre className="overflow-x-auto p-3">{source}</pre>
+                <pre className="overflow-x-auto p-3">{code ?? source}</pre>
             )}
         </div>
     );

@@ -6,6 +6,7 @@ import { isValidElement } from "react";
 import { CopyButton } from "@/components/common/CopyButton";
 import { MermaidBlock } from "@/components/markdown/MermaidBlock";
 import { SvgBlock } from "@/components/markdown/SvgBlock";
+import { isSvgFence } from "@/lib/ui/svg";
 
 /**
  * Recursively extract the plain text of a React node tree, used to feed the
@@ -26,7 +27,8 @@ function extractText(node: React.ReactNode): string {
 /**
  * Fenced code block chrome: header with the language label and a copy
  * button, wrapping the highlighted pre/code emitted by react-markdown.
- * Mermaid fences are delegated to MermaidBlock instead of being highlighted.
+ * Mermaid fences are delegated to MermaidBlock instead of being highlighted, and so are
+ * the fences that hold an SVG drawing, to SvgBlock.
  * An empty fence renders nothing: models that nest code blocks leave a stray
  * closing fence that would otherwise open an empty box at the end of the reply.
  *
@@ -46,8 +48,8 @@ export function CodeBlock({ children, ...props }: React.ComponentProps<"pre">) {
         return <MermaidBlock source={text} />;
     }
 
-    if (language === "svg") {
-        return <SvgBlock source={text} />;
+    if (isSvgFence(language, text)) {
+        return <SvgBlock source={text} code={children} />;
     }
 
     if (text.trim() === "") return null;
