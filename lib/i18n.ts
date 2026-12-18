@@ -3,12 +3,13 @@ import { type AbstractIntlMessages, createTranslator } from "next-intl";
 import { getInstalledPlugins } from "@/lib/plugins/registry";
 import { localeStore } from "@/lib/stores/locale";
 import en from "@/messages/en.json";
+import de from "@/messages/de.json";
 import fr from "@/messages/fr.json";
 
-type Locale = "fr" | "en";
+type Locale = "fr" | "en" | "de";
 
 // The app's own catalogs: the typed source of keys for getTranslator.
-const CORE_MESSAGES = { fr, en } as const;
+const CORE_MESSAGES = { fr, en, de } as const;
 
 /**
  * The core catalog of a locale plus the catalogs of the installed plugins,
@@ -34,6 +35,7 @@ function catalogFor(locale: Locale): AbstractIntlMessages {
 export const MESSAGES: Record<Locale, AbstractIntlMessages> = {
     fr: catalogFor("fr"),
     en: catalogFor("en"),
+    de: catalogFor("de"),
 };
 
 /**

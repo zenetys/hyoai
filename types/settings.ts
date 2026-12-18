@@ -10,6 +10,7 @@ export type SkinId = (typeof SKIN_IDS)[number];
 export const LOCALES = [
     { id: "fr", label: "Français" },
     { id: "en", label: "English" },
+    { id: "de", label: "Deutsch" },
 ] as const;
 export type Locale = (typeof LOCALES)[number]["id"];
 

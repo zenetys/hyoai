@@ -297,7 +297,7 @@ export function getEmbedConfig(): EmbedConfig | null {
         id,
         theme: theme === "light" || theme === "dark" || theme === "system" ? theme : undefined,
         skin: SKIN_IDS.includes(skin as SkinId) ? (skin as SkinId) : undefined,
-        locale: lang === "fr" || lang === "en" ? lang : undefined,
+        locale: lang === "fr" || lang === "en" || lang === "de" ? lang : undefined,
         modelEntryId: params.get("model") ?? undefined,
         upstreamModel: params.get("upstream") ?? undefined,
         modelLock: boolParam(params.get("lock")),
